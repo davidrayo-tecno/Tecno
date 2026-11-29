@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Corriente alterna · IES Palomares</title>
-<meta name="description" content="Unidad de corriente alterna de Tecnología e Ingeniería II (2º de Bachillerato), IES Palomares.">
+<meta name="description" content="Unidad 4 de Tecnología e Ingeniería II (2º de Bachillerato): corriente alterna monofásica y trifásica, fasores, potencias, impedancia, circuitos RLC y motores de corriente alterna, con animaciones y calculadoras interactivas.">
 <meta name="author" content="David Rayo Torres">
 <link rel="icon" href="logo-ies-palomares.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
 :root{
   --brand:#1B5F7E; --brand-ink:#FFFFFF; --brand-soft:#E3EEF3;
   --bg:#F4F6F7; --surface:#FFFFFF; --ink:#16232B; --muted:#55636D; --line:#D5DDE2;
-  --hot:#B93A21; --hot-bg:#FBEAE5; --cold:#2160A8; --cold-bg:#E6EEF8; --work:#2B7547; --work-bg:#E4F2E9;
+  --hot:#B93A21; --hot-bg:#FBEAE5; --cold:#2160A8; --cold-bg:#E6EEF8; --work:#2B7547; --work-bg:#E4F2E9; --def:#8A5A00; --def-bg:#FFF5DC;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -27,12 +27,12 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --brand:#174E67; --brand-soft:#17303C;
   --bg:#11171B; --surface:#182127; --ink:#E4EAEE; --muted:#9AA8B2; --line:#2A363E;
-  --hot:#FF8466; --hot-bg:#3A221B; --cold:#74AAF0; --cold-bg:#17263A; --work:#62C68D; --work-bg:#17301F;
+  --hot:#FF8466; --hot-bg:#3A221B; --cold:#74AAF0; --cold-bg:#17263A; --work:#62C68D; --work-bg:#17301F; --def:#F2C46B; --def-bg:#30260F;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --brand:#174E67; --brand-soft:#17303C;
   --bg:#11171B; --surface:#182127; --ink:#E4EAEE; --muted:#9AA8B2; --line:#2A363E;
-  --hot:#FF8466; --hot-bg:#3A221B; --cold:#74AAF0; --cold-bg:#17263A; --work:#62C68D; --work-bg:#17301F;
+  --hot:#FF8466; --hot-bg:#3A221B; --cold:#74AAF0; --cold-bg:#17263A; --work:#62C68D; --work-bg:#17301F; --def:#F2C46B; --def-bg:#30260F;
   color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -120,13 +120,20 @@ h3{font-family:var(--display);font-weight:600;font-size:24px;margin:1.5em 0 .45e
 p{margin:0 0 1em}
 ul{padding-left:1.2em}
 li{margin-bottom:4px}
-.f{font-family:var(--mono);font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:4px 8px 8px 4px;padding:14px 18px;margin:0 0 1.1em;overflow-x:auto;white-space:nowrap}
-.f > span:not(.ov){color:var(--muted);font-family:var(--body);font-size:14px;white-space:normal;display:block;margin-top:6px;line-height:1.5}
+.f{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--ink);background:var(--brand-soft);border:1.5px solid var(--brand);border-left-width:6px;border-radius:4px 10px 10px 4px;padding:14px 18px;margin:0 0 1.1em;overflow-x:auto;white-space:nowrap;box-shadow:0 2px 0 rgba(27,95,126,.12)}
+.f::before{content:"Fórmula";display:block;font:700 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .f{border-color:var(--cold)}:root:not([data-theme="light"]) .f::before{color:var(--cold)}}
+:root[data-theme="dark"] .f{border-color:var(--cold)}:root[data-theme="dark"] .f::before{color:var(--cold)}
+.def{background:var(--def-bg);border:1.5px solid var(--def);border-left-width:6px;border-radius:4px 10px 10px 4px;padding:12px 16px;margin:0 0 1.1em}
+.def::before{content:"Definición";display:block;font:700 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--def);margin-bottom:4px}
+.def strong,.def dfn{font-style:normal;font-weight:700;color:var(--def)}
+.f > span:not(.ov){color:var(--muted);font-weight:400;font-family:var(--body);font-size:14px;white-space:normal;display:block;margin-top:6px;line-height:1.5}
 code{font-family:var(--mono);font-size:.92em;background:var(--surface);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
 .hot{color:var(--hot);font-weight:600}.cold{color:var(--cold);font-weight:600}.work{color:var(--work);font-weight:600}
 .note{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;color:var(--muted);margin:0 0 1em;font-size:15.5px}
 figure{margin:0 0 1.3em}
 figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:6px}
 main figure{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
 figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .strokes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 1.3em;list-style:none;padding:0}
@@ -134,6 +141,10 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .strokes li:nth-child(3){border-top-color:var(--hot)}
 .strokes b{font-family:var(--display);font-size:21px;display:block;font-weight:600;margin-bottom:2px}
 .strokes small{font-family:var(--mono);font-size:12.5px;color:var(--muted);display:block;margin-bottom:6px}
+.anim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0 0 1.3em}
+.anim a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;min-height:44px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;color:var(--ink);text-decoration:none}
+.anim a:hover{border-color:var(--brand)}.anim a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.anim b{font-size:17px}.anim span{font-size:14.5px;color:var(--muted)}
 .tbl{overflow-x:auto;margin:0 0 1.3em;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:15px;min-width:480px}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -170,65 +181,8 @@ ol.steps li{margin-bottom:6px;font-variant-numeric:tabular-nums}
 .totop.show{opacity:1;pointer-events:auto}
 .totop svg{width:20px;height:20px}
 
-
-/* ---------- Problemas tipo selectividad ---------- */
-.prob .enun{font-size:16.5px}
-.prob ol.aps{list-style:none;padding:0;margin:0 0 6px}
-.prob ol.aps > li{margin:0 0 4px}
-.prob .q{font-weight:500}
-.prob .q b{color:var(--brand);margin-right:4px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .prob .q b{color:var(--cold)}}
-:root[data-theme="dark"] .prob .q b{color:var(--cold)}
-.datos{background:var(--bg);border-radius:8px;padding:10px 14px;font-size:15px;margin:0 0 14px}
-.datos b{font-weight:600}
-.ap{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
-.ap h4{font-family:var(--display);font-size:21px;font-weight:600;margin:0 0 8px;line-height:1.2}
-.ap h4 span{color:var(--brand);margin-right:6px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ap h4 span{color:var(--cold)}}
-:root[data-theme="dark"] .ap h4 span{color:var(--cold)}
-.ap .lbl{font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px;display:block}
-.ap ol.steps{margin-bottom:6px}
-.ap ol.steps li{margin-bottom:10px}
-.ap .eq{display:block;font-family:var(--mono);font-size:15px;background:var(--bg);border-radius:6px;padding:6px 10px;margin-top:4px;overflow-x:auto;white-space:nowrap}
-.res{background:var(--work-bg);border-left:4px solid var(--work);border-radius:4px 8px 8px 4px;padding:8px 12px;margin:8px 0 0;font-weight:500}
-.res::before{content:none}
-.prob .com{margin-top:16px}
-.prob .com::before{content:"Comentario. ";font-weight:600;color:var(--ink)}
-.pts{color:var(--muted);font-weight:400;font-size:.92em;white-space:nowrap}
-
-/* ---------- Ilustraciones de ensayos ---------- */
-svg.art{display:block;width:100%;height:auto}
-.hero figure.art-fig{border-radius:14px;overflow:hidden;border:1px solid var(--line);max-width:460px;margin-left:auto}
-.hero figure.art-fig svg{max-width:none;margin:0}
-
-/* ---------- Portada de Materiales ---------- */
-.hub{padding:40px 0 72px}
-.hub > h2{font-family:var(--display);font-size:38px;font-weight:600;margin:0 0 6px}
-.hub > p.sub{color:var(--muted);margin:0 0 24px;max-width:60ch}
-.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;list-style:none;margin:0 0 48px;padding:0}
-.tests li{margin:0}
-.test{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
-.test:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,30,40,.16);border-color:var(--brand)}
-@media (prefers-reduced-motion:reduce){.test,.test:hover{transition:none;transform:none}}
-.test .pic{border-bottom:1px solid var(--line)}
-.test .body{padding:18px 22px 22px;display:grid;gap:6px}
-.test h3{font-family:var(--display);font-size:30px;font-weight:700;margin:0;line-height:1}
-.test p{margin:0;color:var(--muted);font-size:15.5px}
-.test .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .test .meta{color:var(--cold)}}
-:root[data-theme="dark"] .test .meta{color:var(--cold)}
-.test .meta i{font-style:normal;color:var(--muted);font-weight:500}
-@media (max-width:700px){.tests{grid-template-columns:minmax(0,1fr)}}
-
-/* Otros ensayos al pie de cada subpágina */
-.others{margin-top:8px;padding-top:28px;border-top:1px solid var(--line)}
-.others h2{font-size:28px}
-.others ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
-.others li{margin:0}
-.others a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--surface)}
-.others a:hover{border-color:var(--brand)}
-.others a span{display:block;padding:8px 12px;font-weight:600;font-size:15px}
-@media (max-width:620px){.others ul{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 6;animation:flow 1.6s linear infinite}}
+@keyframes flow{to{stroke-dashoffset:-24}}
 
 
 /* ---------- Ajustes para convivir con Bootstrap ---------- */
@@ -257,6 +211,8 @@ details.prob > summary::after{margin-left:auto}
 .badge-prog.some{background:var(--cold-bg);color:var(--cold);border-color:transparent}
 .badge-prog.complete{background:var(--work-bg);color:var(--work);border-color:transparent}
 
+.toc .tools a.tool-link{font-size:14px;color:var(--muted);padding:6px 10px;border-radius:6px;text-decoration:none}
+.toc .tools a.tool-link:hover{color:var(--ink);background:var(--surface)}
 .units .tnum{display:inline-block;min-width:76px;font-size:14px;font-weight:700;color:var(--brand);margin-right:4px}
 .units li.sep{border-top:1px solid var(--line);margin:6px 4px;padding-top:4px;font-size:12px;color:var(--muted);padding-left:8px}
 /* ---------- Pie ---------- */
@@ -306,6 +262,55 @@ details.prob > summary::after{margin-left:auto}
   details.prob > *{display:block}
   section{break-inside:avoid-page}
 }
+
+/* ---------- Unidad 4: elementos interactivos ---------- */
+.viz{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 1.4em}
+.viz canvas{width:100%;height:auto;display:block;touch-action:pan-y}
+.viz .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 18px;margin-top:14px}
+.viz .ctl label{display:grid;gap:4px}
+.viz .ctl output{font:500 15px var(--mono);color:var(--ink);float:right}
+input[type=range]{padding:0;border:0;background:none;box-shadow:none;accent-color:var(--brand);height:28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) input[type=range]{accent-color:var(--cold)}}
+:root[data-theme="dark"] input[type=range]{accent-color:var(--cold)}
+.viz .out{margin-top:14px}
+.viz .cap{font-size:15px;color:var(--muted);margin:12px 0 0;min-height:1.5em}
+.viz .cap b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 12px}
+.seg button{all:unset;cursor:pointer;padding:8px 14px;font-size:14.5px;font-weight:500;color:var(--muted);border-right:1px solid var(--line);min-height:24px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--cold);outline-offset:-3px}
+.chk{display:flex!important;align-items:center;gap:8px!important;margin-top:10px;font-size:15px}
+.chk input{width:18px;height:18px;padding:0;accent-color:var(--brand)}
+.yd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.yd svg{width:100%;height:auto;display:block}
+.yd .rel{font:500 17px var(--mono);background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+@media (max-width:640px){.yd{grid-template-columns:1fr}}
+.meter{height:12px;border-radius:99px;background:var(--hot-bg);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:var(--work);transition:width .2s}
+ul.pw{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:0 0 1.3em}
+ul.pw li{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--work);border-radius:8px;padding:14px;font-size:14.5px;line-height:1.5;margin:0}
+ul.pw li:nth-child(2){border-top-color:var(--hot)}ul.pw li:nth-child(3){border-top-color:var(--cold)}
+ul.pw b{font-family:var(--display);font-size:21px;display:block;font-weight:600}
+ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:block;margin:2px 0 6px}
+.pflow{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:0 0 16px;font:600 13px var(--body);color:#fff}
+.pflow span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:width .25s}
+.pflow span:first-child{background:var(--work)}.pflow span:last-child{background:var(--hot)}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:0 0 1.6em}
+.sumgrid div{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px 10px 10px 6px;padding:12px 16px}
+.sumgrid h3{margin:0 0 4px;font-size:21px}
+.sumgrid p{margin:0;font:400 14.5px/1.7 var(--mono)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+.q p{font-weight:600;margin:0 0 8px}
+.q label{display:flex;align-items:flex-start;gap:10px;padding:7px 10px;border-radius:6px;font-size:15.5px;color:var(--ink);cursor:pointer}
+.q label:hover{background:var(--bg)}
+.q input{width:18px;height:18px;padding:0;margin-top:3px;flex:none;accent-color:var(--brand)}
+.q label.ok{background:var(--work-bg)}.q label.ko{background:var(--hot-bg)}
+.q .fb{font-size:15px;margin:8px 0 0;color:var(--muted)}
+.q .fb b{color:var(--ink)}
+.score{font-weight:600}
+@media print{.viz canvas{max-width:560px}.seg,.viz .ctl{display:none}}
 </style>
 </head>
 <body>
@@ -350,33 +355,336 @@ details.prob > summary::after{margin-left:auto}
     <div>
       <p class="crumbs"><a href="tecnologia-ingenieria.html">Tecnología e Ingeniería II</a> / Unidad 4</p>
       <h1>Corriente alterna</h1>
-      <p class="lead">Magnitudes de la corriente alterna, impedancia, potencia y circuitos RLC.</p>
+      <p class="lead">Cómo es la señal que llega a los enchufes, cómo se calculan las potencias y las impedancias de un circuito y cómo funcionan los motores que la convierten en movimiento.</p>
       <ul class="quick">
-        <li><a class="primary" href="corriente-alterna-presentacion.html">Ver la presentación</a></li>
+        <li><a class="primary" href="#monotri">Empezar la unidad</a></li>
+        <li><a href="corriente-alterna-presentacion.html">Presentación interactiva</a></li>
+        <li><a href="#test">Ponte a prueba</a></li>
       </ul>
     </div>
-
+    <figure aria-label="Tres tensiones senoidales desfasadas 120°">
+    <svg viewBox="0 0 320 220" role="img"><title>Sistema trifásico</title><desc>Tres ondas senoidales iguales, desfasadas un tercio de periodo.</desc>
+      <rect x="0" y="0" width="320" height="220" rx="10" style="fill:var(--bg)"/>
+      <line x1="16" y1="110" x2="304" y2="110" style="stroke:var(--muted)"/>
+      <path d="M16 110 C40 30 72 30 96 110 S152 190 176 110 S232 30 256 110 S296 170 304 150" style="fill:none;stroke:var(--hot);stroke-width:4"/>
+      <path d="M16 179 C30 196 52 190 69 150 S100 30 122 50 S160 150 176 179 S212 196 229 150 S260 30 282 50 S300 90 304 110" style="fill:none;stroke:var(--work);stroke-width:4;opacity:.9"/>
+      <path d="M16 41 C30 24 52 30 69 70 S100 190 122 170 S160 70 176 41 S212 24 229 70 S260 190 282 170 S300 130 304 110" style="fill:none;stroke:var(--cold);stroke-width:4;opacity:.9"/>
+      <g style="font:600 14px var(--mono)"><text x="24" y="24" style="fill:var(--hot)">R</text><text x="44" y="24" style="fill:var(--work)">S</text><text x="64" y="24" style="fill:var(--cold)">T</text></g>
+    </svg>
+    <figcaption>Tres fases iguales, desfasadas 120°.</figcaption>
+    </figure>
   </div>
 </div>
 
-<div class="container hub" id="contenido" style="padding-top:40px;padding-bottom:72px">
-  <main style="max-width:none">
-    <h2>La señal senoidal y su fasor</h2>
-    <p style="max-width:70ch">Presentación interactiva para empezar la unidad: los parámetros de la señal senoidal y su representación vectorial, matemática y gráficamente, con animaciones, un ejemplo resuelto y un ejercicio.</p>
-    <div style="position:relative;width:100%;max-width:960px;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0E1418;margin:0 0 14px">
-      <iframe src="corriente-alterna-presentacion.html" title="Presentación: la señal senoidal y su fasor" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
-    </div>
-    <p class="note" style="max-width:960px">Avanza con las flechas del teclado, pulsando sobre la diapositiva o deslizando en el móvil. En la diapositiva del fasor puedes cambiar V₀, f y φ con los controles. <a href="corriente-alterna-presentacion.html">Abrir a pantalla completa</a>.</p>
-    <h3>Contenido</h3>
-    <ol style="max-width:70ch">
-      <li>Qué es la corriente alterna y de dónde sale</li>
-      <li>Expresión matemática: v(t) = V₀ · sen(ωt + φ) y sus parámetros</li>
-      <li>Representación gráfica y fase inicial</li>
-      <li>El fasor, la notación compleja y el desfase</li>
-      <li>Ejemplo resuelto (red doméstica) y ejercicio con solución</li>
+<nav class="chips" aria-label="Secciones de la unidad"><ol></ol></nav>
+
+<div class="container layout">
+  <nav class="toc" aria-label="Índice de la unidad">
+    <h2>Contenido de la unidad</h2>
+    <ol>
+      <li><a href="#monotri">Monofásica y trifásica</a></li>
+      <li><a href="#parametros">Parámetros y fasores</a></li>
+      <li><a href="#potencias">Balance de potencias</a></li>
+      <li><a href="#ohm">Ley de Ohm en alterna</a></li>
+      <li><a href="#maquinas">Máquinas eléctricas</a></li>
+      <li><a href="#motores">Motores de alterna</a></li>
+      <li><a href="#trifasicos">Motor asíncrono trifásico</a></li>
+      <li><a href="#resumen">Resumen y autoevaluación</a></li>
     </ol>
-    <p class="note" style="max-width:70ch;margin-top:1.5em">Próximamente: impedancia, potencia y circuitos RLC.</p>
-  </main>
+    <div class="tools">
+      <a class="tool-link" href="corriente-alterna-presentacion.html">Presentación interactiva</a>
+      <button type="button" data-act="print">Imprimir o guardar en PDF</button>
+    </div>
+  </nav>
+
+  <main id="contenido">
+
+<!-- ===================== 1 ===================== -->
+<section id="monotri">
+  <h2><span class="n">1</span>Corriente monofásica y trifásica</h2>
+  <p class="def">La <strong>corriente alterna</strong> es una corriente que cambia de valor y de sentido de forma periódica. En la red eléctrica esa variación sigue una función seno.</p>
+  <p>Se usa en la red porque los <strong>transformadores</strong> suben y bajan su tensión con facilidad. El transporte se hace a muy alta tensión, para que la intensidad y las pérdidas en los cables sean pequeñas. Después se baja hasta los 230 V de las viviendas. Las centrales la generan con <strong>alternadores</strong>: bobinas que giran dentro de un campo magnético o, al revés, un imán que gira dentro de unas bobinas.</p>
+  <ul>
+    <li><b>Monofásica:</b> una sola tensión senoidal, entre un conductor de <em>fase</em> y el <em>neutro</em>. Es la de las viviendas: 230 V y 50 Hz.</li>
+    <li><b>Trifásica:</b> tres tensiones de igual valor y frecuencia, desfasadas 120° (un tercio de periodo). Se llaman fases R, S y T, y además puede haber neutro (N). Es la de la industria: 400 V entre fases.</li>
+  </ul>
+  <div class="viz" id="v3f">
+    <div class="seg" role="group" aria-label="Tipo de sistema">
+      <button type="button" data-mode="1" aria-pressed="false">Monofásica</button>
+      <button type="button" data-mode="3" aria-pressed="true">Trifásica</button>
+    </div>
+    <canvas id="c3f" aria-label="Fasores giratorios y ondas de las fases"></canvas>
+    <label class="chk"><input type="checkbox" id="sum3f"> Mostrar la suma de las tres fases</label>
+    <p class="cap" id="t3f"></p>
+  </div>
+  <p>La trifásica tiene ventajas claras. Con el mismo cobre transporta más potencia que la monofásica, la potencia que entrega es constante (no «late») y crea con facilidad un <strong>campo magnético giratorio</strong>, que es la base de los motores trifásicos (apartado 6).</p>
+
+  <h3>Conexión en estrella y en triángulo</h3>
+  <p>Los tres receptores de un sistema trifásico (por ejemplo, las tres bobinas de un motor) se pueden conectar de dos formas. Hay que distinguir entre magnitudes <strong>de línea</strong> (V<sub>L</sub>, I<sub>L</sub>: entre dos cables o por un cable de la red) y <strong>de fase</strong> (V<sub>F</sub>, I<sub>F</sub>: en cada receptor).</p>
+  <div class="viz" id="vYD">
+    <div class="seg" role="group" aria-label="Tipo de conexión">
+      <button type="button" data-c="Y" aria-pressed="true">Estrella (Y)</button>
+      <button type="button" data-c="D" aria-pressed="false">Triángulo (Δ)</button>
+    </div>
+    <div class="yd">
+      <svg viewBox="0 0 360 230" role="img" aria-label="Esquema de la conexión"><title>Esquema de la conexión</title>
+        <g style="font:600 14px var(--mono);fill:var(--ink)">
+          <g id="gY">
+            <text x="8" y="35">R</text><text x="8" y="85">S</text><text x="8" y="135">T</text><text x="8" y="220">N</text>
+            <g style="fill:none;stroke:var(--ink);stroke-width:2">
+              <path d="M26 30 H250 V110"/><path d="M26 80 H170 V170 H190 L250 110"/><path d="M26 130 H120 V200 H330 V170 H310 L250 110"/><path d="M26 215 H250 V110"/>
+            </g>
+            <g style="fill:var(--surface);stroke:var(--hot);stroke-width:2.5"><rect x="241" y="46" width="18" height="40" rx="3"/><rect x="211" y="120" width="18" height="40" rx="3" transform="rotate(45 220 140)"/><rect x="271" y="120" width="18" height="40" rx="3" transform="rotate(-45 280 140)"/></g>
+            <circle cx="250" cy="110" r="4.5" style="fill:var(--ink)"/>
+            <text x="266" y="72" style="fill:var(--hot)">V_F</text>
+            <path d="M40 34 V76" style="stroke:var(--cold);stroke-width:2;marker-end:url(#ah);marker-start:url(#ah)"/><text x="46" y="60" style="fill:var(--cold)">V_L</text>
+          </g>
+          <g id="gD" style="display:none">
+            <text x="8" y="35">R</text><text x="8" y="95">S</text><text x="8" y="195">T</text>
+            <g style="fill:none;stroke:var(--ink);stroke-width:2">
+              <path d="M26 30 H250"/><path d="M26 90 H160 V150 H190"/><path d="M26 190 H330 V150 H310"/>
+              <path d="M250 30 L190 150 H310 Z"/>
+            </g>
+            <g style="fill:var(--surface);stroke:var(--hot);stroke-width:2.5"><rect x="211" y="70" width="18" height="40" rx="3" transform="rotate(26.57 220 90)"/><rect x="271" y="70" width="18" height="40" rx="3" transform="rotate(-26.57 280 90)"/><rect x="230" y="141" width="40" height="18" rx="3"/></g>
+            <g style="fill:var(--ink)"><circle cx="250" cy="30" r="4.5"/><circle cx="190" cy="150" r="4.5"/><circle cx="310" cy="150" r="4.5"/></g>
+            <text x="296" y="84" style="fill:var(--hot)">V_F = V_L</text>
+            <path d="M40 34 V86" style="stroke:var(--cold);stroke-width:2;marker-end:url(#ah);marker-start:url(#ah)"/><text x="46" y="66" style="fill:var(--cold)">V_L</text>
+          </g>
+        </g>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--cold)"/></marker></defs>
+      </svg>
+      <div>
+        <p class="rel" id="ydRel"></p>
+        <div class="grid3">
+          <label><span>Tensión de línea V<sub>L</sub> (V)</span><input id="ydV" type="number" value="400" min="1" step="1"></label>
+          <label><span>Intensidad de línea I<sub>L</sub> (A)</span><input id="ydI" type="number" value="10" min="0" step="0.1"></label>
+          <label><span>cos φ</span><input id="ydC" type="number" value="0.85" min="0" max="1" step="0.01"></label>
+        </div>
+      </div>
+    </div>
+    <dl class="out" id="ydOut"></dl>
+  </div>
+  <p>En las dos conexiones la potencia total es la suma de la de las tres fases, y se expresa igual con magnitudes de línea:</p>
+  <div class="f">P = √3 · V<sub>L</sub> · I<sub>L</sub> · cos φ = 3 · V<sub>F</sub> · I<sub>F</sub> · cos φ<span>Igual para Q (con sen φ) y para S (sin coseno). Un motor con placa «400/230 V» se conecta en estrella a una red de 400 V y en triángulo a una de 230 V: la tensión menor corresponde siempre al triángulo, porque así cada bobina recibe la tensión de línea.</span></div>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section id="parametros">
+  <h2><span class="n">2</span>Parámetros de la señal y diagrama de Fresnel</h2>
+  <p>Una tensión o una intensidad alterna se escribe como una función seno del tiempo:</p>
+  <div class="f">v(t) = V<sub>máx</sub> · sen(ωt) &nbsp;&nbsp;|&nbsp;&nbsp; i(t) = I<sub>máx</sub> · sen(ωt ± φ)<span>v(t) e i(t) son los <b>valores instantáneos</b>: lo que vale la señal en cada momento.</span></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Parámetro</th><th>Qué indica</th><th>Unidad y relación</th></tr></thead>
+    <tbody>
+      <tr><td>Amplitud o valor máximo (V<sub>máx</sub>)</td><td>El mayor valor que alcanza la señal, en positivo o en negativo</td><td>V (o A)</td></tr>
+      <tr><td>Periodo (T)</td><td>El tiempo que tarda en repetirse un ciclo completo</td><td>s · T = 1/f</td></tr>
+      <tr><td>Frecuencia (f)</td><td>Los ciclos que se completan en un segundo</td><td>Hz · f = 1/T</td></tr>
+      <tr><td>Pulsación (ω)</td><td>La velocidad angular del fasor que genera la señal</td><td>rad/s · ω = 2π/T = 2πf</td></tr>
+      <tr><td>Desfase (φ)</td><td>El adelanto o el retraso de una señal respecto de otra</td><td>rad o grados</td></tr>
+      <tr><td>Valor eficaz (V<sub>ef</sub>)</td><td>El valor de continua que produciría el mismo calor en una resistencia</td><td>V<sub>ef</sub> = V<sub>máx</sub>/√2 · I<sub>ef</sub> = I<sub>máx</sub>/√2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>Los 230 V del enchufe son un valor eficaz.</b> La tensión llega en realidad a picos de 230 · √2 ≈ 325 V. Voltímetros y amperímetros miden siempre valores eficaces. Si un enunciado no dice otra cosa, los datos de tensión e intensidad son eficaces.</p>
+  <p class="def">El <strong>diagrama de Fresnel</strong> representa cada señal senoidal con un vector giratorio llamado <strong>fasor</strong>. Su longitud es el valor máximo (o el eficaz), gira en sentido antihorario con velocidad angular ω y su proyección vertical da el valor instantáneo. El ángulo entre dos fasores es su desfase.</p>
+  <div class="viz" id="vFr">
+    <canvas id="cFr" aria-label="Fasores de tensión e intensidad y sus ondas"></canvas>
+    <div class="ctl">
+      <label><span>V<sub>máx</sub>  <output id="oFrV"></output></span><input type="range" id="sFrV" min="10" max="400" step="5" value="325"></label>
+      <label><span>Frecuencia f  <output id="oFrF"></output></span><input type="range" id="sFrF" min="10" max="100" step="5" value="50"></label>
+      <label><span>Desfase de la intensidad φ  <output id="oFrP"></output></span><input type="range" id="sFrP" min="-90" max="90" step="5" value="40"></label>
+    </div>
+    <dl class="out" id="frOut"></dl>
+    <p class="cap" id="tFr"></p>
+  </div>
+  <p>El desfase depende de lo que haya en el circuito. Con solo resistencias, tensión e intensidad van <b>en fase</b>. En un circuito <b>inductivo</b> (con bobinas, como los motores) la intensidad va <b>retrasada</b>. En uno <b>capacitivo</b> (con condensadores) va <b>adelantada</b>.</p>
+  <div class="anim">
+    <a href="corriente-alterna-presentacion.html"><b>Presentación: la señal senoidal y su fasor</b><span>11 diapositivas con animaciones, un ejemplo resuelto y un ejercicio.</span></a>
+  </div>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section id="potencias">
+  <h2><span class="n">3</span>Balance de potencias</h2>
+  <p>En alterna, la potencia que «sale» del enchufe no se convierte entera en trabajo. Como tensión e intensidad pueden estar desfasadas, se distinguen tres potencias.</p>
+  <ul class="pw">
+    <li><b>Potencia activa · P</b><small>P = V · I · cos φ &nbsp;[W]</small>La que se transforma de verdad en calor, luz o trabajo mecánico. Es la que se paga y la que cuenta para el rendimiento.</li>
+    <li><b>Potencia reactiva · Q</b><small>Q = V · I · sen φ &nbsp;[VAr]</small>La que necesitan bobinas y condensadores para crear sus campos magnéticos o eléctricos. Va y viene entre la red y el receptor sin hacer trabajo útil.</li>
+    <li><b>Potencia aparente · S</b><small>S = V · I = √(P² + Q²) &nbsp;[VA]</small>La total que debe suministrar la red. Sirve para dimensionar cables, transformadores y generadores.</li>
+  </ul>
+  <p>Las tres forman el <strong>triángulo de potencias</strong>: P en el eje real, Q en el imaginario y S como hipotenusa. El ángulo entre P y S es el desfase φ.</p>
+  <div class="viz" id="vPot">
+    <canvas id="cPot" aria-label="Triángulo de potencias"></canvas>
+    <div class="ctl">
+      <label><span>V<sub>ef</sub>  <output id="oPV"></output></span><input type="range" id="sPV" min="50" max="400" step="5" value="230"></label>
+      <label><span>I<sub>ef</sub>  <output id="oPI"></output></span><input type="range" id="sPI" min="1" max="20" step="0.5" value="10"></label>
+      <label><span>Desfase φ  <output id="oPP"></output></span><input type="range" id="sPP" min="-90" max="90" step="1" value="37"></label>
+    </div>
+    <dl class="out" id="potOut"></dl>
+    <div class="meter" aria-hidden="true"><i id="potBar"></i></div>
+    <p class="cap" id="tPot"></p>
+  </div>
+  <p class="def">El <strong>factor de potencia</strong> es el cociente entre la potencia activa y la aparente: f.d.p. = cos φ = P/S. Indica qué parte de la potencia suministrada se aprovecha. Su valor ideal es 1.</p>
+  <p>Un factor de potencia bajo es un problema. Para dar la misma potencia activa hace falta más intensidad, y con ella cables más gruesos, más pérdidas por efecto Joule y generadores y transformadores más grandes. Por eso las compañías penalizan la energía reactiva.</p>
+  <h3>Corrección del factor de potencia</h3>
+  <p>Las instalaciones con motores son inductivas. Para mejorar su cos φ se conecta un <strong>condensador en paralelo</strong>: su reactiva capacitiva compensa parte de la inductiva. La potencia activa no cambia, pero bajan Q, S y la intensidad de la línea.</p>
+  <div class="f">Q<sub>C</sub> = P · (tg φ<sub>1</sub> − tg φ<sub>2</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; C = P · (tg φ<sub>1</sub> − tg φ<sub>2</sub>) / (ω · V²)<span>φ<sub>1</sub> es el desfase inicial, φ<sub>2</sub> el deseado y ω = 2πf. C sale en faradios.</span></div>
+  <div class="calc" id="kComp">
+    <div class="grid">
+      <label><span>Potencia activa P (W)</span><input id="cpP" type="number" value="3000" min="1"></label>
+      <label><span>Tensión V (V)</span><input id="cpV" type="number" value="230" min="1"></label>
+      <label><span>Frecuencia f (Hz)</span><input id="cpF" type="number" value="50" min="1"></label>
+      <label><span>cos φ inicial</span><input id="cp1" type="number" value="0.7" min="0.05" max="1" step="0.01"></label>
+      <label><span>cos φ deseado</span><input id="cp2" type="number" value="0.95" min="0.05" max="1" step="0.01"></label>
+    </div>
+    <dl class="out" id="cpOut"></dl>
+    <p class="err" id="cpErr"></p>
+  </div>
+</section>
+
+<!-- ===================== 4 ===================== -->
+<section id="ohm">
+  <h2><span class="n">4</span>La ley de Ohm en corriente alterna</h2>
+  <p>La ley de Ohm se sigue cumpliendo, pero la «resistencia» se sustituye por la <strong>impedancia</strong> Z, que también se mide en ohmios. Se puede aplicar con valores máximos o con valores eficaces, sin mezclarlos:</p>
+  <div class="f">V<sub>máx</sub> = Z · I<sub>máx</sub> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>ef</sub> = Z · I<sub>ef</sub></div>
+  <p>Cada uno de los tres componentes básicos se comporta de una forma distinta. Elige uno para ver cómo quedan su tensión y su intensidad:</p>
+  <div class="viz" id="vEl">
+    <div class="seg" role="group" aria-label="Componente">
+      <button type="button" data-e="R" aria-pressed="true">Resistencia</button>
+      <button type="button" data-e="L" aria-pressed="false">Bobina</button>
+      <button type="button" data-e="C" aria-pressed="false">Condensador</button>
+    </div>
+    <canvas id="cEl" aria-label="Tensión e intensidad en el componente elegido"></canvas>
+    <p class="cap" id="tEl"></p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Componente</th><th>Oposición a la corriente</th><th>Desfase de i respecto de v</th></tr></thead>
+    <tbody>
+      <tr><td>Resistencia (R)</td><td>R, no depende de la frecuencia</td><td>En fase (0°)</td></tr>
+      <tr><td>Bobina (L, en henrios)</td><td>Reactancia inductiva X<sub>L</sub> = ω · L, crece con la frecuencia</td><td>Retrasada 90°</td></tr>
+      <tr><td>Condensador (C, en faradios)</td><td>Reactancia capacitiva X<sub>C</sub> = 1/(ω · C), baja con la frecuencia</td><td>Adelantada 90°</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>¿Por qué?</b> La bobina se opone a los cambios de corriente por autoinducción, y cuanto más rápidos son esos cambios (más frecuencia), más se opone. El condensador se carga y se descarga en cada ciclo, y cuanto más rápido ocurre, más corriente deja pasar. En continua (f = 0) la bobina es un cable y el condensador, un circuito abierto. La capacidad de un condensador es C = Q/V: la carga que almacena por cada voltio.</p>
+  <h3>Circuito RLC en serie</h3>
+  <p>Con los tres componentes en serie, sus oposiciones no se suman sin más: R está «en el eje real» y las reactancias en el imaginario, con signos opuestos. Se forma el <strong>triángulo de impedancias</strong>:</p>
+  <div class="f">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) &nbsp;&nbsp;|&nbsp;&nbsp; cos φ = R/Z &nbsp;&nbsp;|&nbsp;&nbsp; φ = arc cos (R/Z)</div>
+  <div class="viz" id="vRLC">
+    <canvas id="cZ" aria-label="Triángulo de impedancias del circuito"></canvas>
+    <div class="ctl">
+      <label><span>R  <output id="oR"></output></span><input type="range" id="sR" min="1" max="200" step="1" value="40"></label>
+      <label><span>L  <output id="oL"></output></span><input type="range" id="sL" min="0" max="500" step="5" value="200"></label>
+      <label><span>C  <output id="oC"></output></span><input type="range" id="sC" min="5" max="500" step="5" value="100"></label>
+      <label><span>f  <output id="oF"></output></span><input type="range" id="sF" min="10" max="200" step="1" value="50"></label>
+      <label><span>V<sub>ef</sub>  <output id="oV"></output></span><input type="range" id="sV" min="10" max="400" step="5" value="230"></label>
+    </div>
+    <dl class="out" id="zOut"></dl>
+    <p class="cap" id="tZ"></p>
+  </div>
+  <ul>
+    <li><b>Inductivo</b> si X<sub>L</sub> &gt; X<sub>C</sub>: la intensidad va retrasada.</li>
+    <li><b>Capacitivo</b> si X<sub>C</sub> &gt; X<sub>L</sub>: la intensidad va adelantada.</li>
+    <li><b>Resistivo</b> si X<sub>L</sub> = X<sub>C</sub>: es la <em>resonancia</em>. Z = R es mínima y la intensidad, máxima. Ocurre a la frecuencia f<sub>0</sub> = 1/(2π√(L·C)). Prueba a buscarla con el deslizador de f.</li>
+  </ul>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section id="maquinas">
+  <h2><span class="n">5</span>Máquinas eléctricas: conceptos previos</h2>
+  <p>Una máquina eléctrica es un circuito eléctrico que aprovecha fenómenos magnéticos. Según qué energía transforma, puede ser un <strong>generador</strong> (de mecánica a eléctrica: dinamos y alternadores), un <strong>motor</strong> (de eléctrica a mecánica) o un <strong>transformador</strong> (de eléctrica a eléctrica, cambiando tensión e intensidad).</p>
+  <h3>Magnetismo y electricidad</h3>
+  <p class="def">El <strong>campo magnético</strong> B describe las fuerzas que aparecen alrededor de imanes y corrientes. Es un vector y se mide en teslas (T). También se llama <strong>inducción magnética</strong>.</p>
+  <p>En 1820 Oersted vio que una corriente desviaba una brújula: <b>una corriente eléctrica crea un campo magnético</b>. Por eso hay fuerzas entre imanes, entre corrientes y entre corrientes e imanes. Gracias a ellas gira un motor.</p>
+  <h3>Fuerza electromotriz inducida</h3>
+  <p>El efecto contrario también existe: <b>un campo magnético que cambia induce una tensión</b>. Si acercas o alejas un imán de una bobina cerrada, aparece una fuerza electromotriz (f.e.m., en voltios) y circula corriente. Si el imán se queda quieto, no hay corriente. En esto se basan los generadores.</p>
+  <div class="viz" id="vFar">
+    <canvas id="cFar" aria-label="Imán que se acerca y se aleja de una bobina conectada a un amperímetro"></canvas>
+    <p class="cap" id="tFar"></p>
+  </div>
+  <h3>Fuerza contraelectromotriz</h3>
+  <p class="def">Cuando el rotor de un motor gira, sus bobinas se mueven dentro del campo y se induce en ellas una tensión que se opone a la aplicada. Es la <strong>fuerza contraelectromotriz</strong> (ε′), la energía eléctrica que el motor convierte en mecánica por cada culombio de carga.</p>
+  <div class="f">ε′ = E/q = P/I &nbsp;&nbsp;⇒&nbsp;&nbsp; P = ε′ · I<span>Recuerda: la fuerza magnética es un vector y se mide en newtons; la fuerza electromotriz es un escalar y se mide en voltios, aunque se llame «fuerza».</span></div>
+</section>
+
+<!-- ===================== 6 ===================== -->
+<section id="motores">
+  <h2><span class="n">6</span>Motores de corriente alterna</h2>
+  <p>Son los motores más usados, porque se conectan directamente a la red. Como todo motor, tienen una parte fija, el <strong>estator</strong>, y una parte que gira, el <strong>rotor</strong>, separadas por un pequeño hueco de aire, el <strong>entrehierro</strong>. Los dos se fabrican con chapas de acero al silicio (acero magnético) para reducir pérdidas.</p>
+  <ul>
+    <li>El <b>estator</b> lleva los devanados que hacen de <b>inductor</b>. Se llaman <b>polos</b> y siempre van por pares (p = número de pares de polos).</li>
+    <li>El <b>rotor</b> es el <b>inducido</b>. En la mayoría de motores no hace falta alimentarlo: el campo del estator induce en él las corrientes.</li>
+  </ul>
+  <h3>El campo magnético giratorio</h3>
+  <p>Si tres bobinas separadas 120° se alimentan con corriente trifásica, cada una crea un campo que crece y decrece. Su suma es un campo de valor constante que <strong>gira</strong> a una velocidad fija, la <strong>velocidad de sincronismo</strong>. El rotor es arrastrado por ese campo.</p>
+  <div class="viz" id="vCampo">
+    <div class="seg" role="group" aria-label="Tipo de rotor">
+      <button type="button" data-r="s" aria-pressed="false">Rotor síncrono</button>
+      <button type="button" data-r="a" aria-pressed="true">Rotor asíncrono</button>
+    </div>
+    <canvas id="cCampo" aria-label="Campo magnético giratorio creado por tres bobinas"></canvas>
+    <p class="cap" id="tCampo"></p>
+  </div>
+  <div class="f">n<sub>s</sub> = 60 · f / p<span>n<sub>s</sub> en revoluciones por minuto (rpm), f en hercios y p en pares de polos. A 50 Hz: 3 000 rpm con 1 par, 1 500 rpm con 2 pares, 1 000 rpm con 3 pares, 750 rpm con 4 pares.</span></div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Motor de corriente continua</th><th>Motor de corriente alterna</th></tr></thead>
+    <tbody>
+      <tr><td>Alimentación</td><td>Necesita convertir la corriente de la red, y alimentar inductor e inducido</td><td>Se conecta a la red directamente y solo se alimenta el inductor</td></tr>
+      <tr><td>Velocidad</td><td>Se regula fácilmente cambiando la tensión</td><td>Casi constante; para regularla hacen falta equipos electrónicos (variadores de frecuencia)</td></tr>
+      <tr><td>Par de arranque</td><td>Alto</td><td>Bajo</td></tr>
+      <tr><td>Mantenimiento</td><td>Mayor (escobillas y colector)</td><td>Menor, y son más robustos</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Motores monofásicos</h3>
+  <p>Se usan donde solo hay red monofásica, como en las viviendas: electrodomésticos, ventiladores, bombas pequeñas.</p>
+  <ul>
+    <li><b>Síncrono:</b> el rotor gira exactamente a la velocidad del campo. Necesita una corriente de excitación adicional en el rotor para «engancharse» al campo. Es poco usado. El llamado <b>motor universal</b> (parecido a uno de continua con excitación serie) funciona con alterna y con continua y está en batidoras y taladros.</li>
+    <li><b>Asíncrono:</b> el rotor gira algo más despacio que el campo. Como una sola fase no crea un campo giratorio, el estator tiene dos bobinas y una de ellas lleva un <b>condensador</b> que desfasa su corriente. El resto funciona como el trifásico.</li>
+  </ul>
+</section>
+
+<!-- ===================== 7 ===================== -->
+<section id="trifasicos">
+  <h2><span class="n">7</span>Motor asíncrono trifásico</h2>
+  <p>Es el motor industrial por excelencia. El campo giratorio del estator induce corrientes en el rotor, y estas corrientes, dentro del campo, producen el par que lo hace girar. El rotor nunca alcanza la velocidad del campo, porque entonces no habría variación de flujo, ni corriente inducida, ni par. Por eso se llama <strong>asíncrono</strong> o de inducción.</p>
+  <ul>
+    <li><b>Rotor en jaula de ardilla:</b> barras de aluminio o cobre unidas por dos anillos. Es sencillo, barato y casi sin mantenimiento. Es el más común.</li>
+    <li><b>Rotor bobinado:</b> lleva devanados conectados a anillos rozantes. Permite añadir resistencias para mejorar el arranque. Es más caro.</li>
+  </ul>
+  <p class="def">El <strong>deslizamiento</strong> (d) es la diferencia relativa entre la velocidad de sincronismo n<sub>s</sub> y la velocidad real del rotor n<sub>r</sub>. A plena carga suele estar entre el 2 % y el 6 %.</p>
+  <div class="f">d = (n<sub>s</sub> − n<sub>r</sub>) / n<sub>s</sub> · 100 &nbsp;&nbsp;|&nbsp;&nbsp; η = P<sub>útil</sub> / P<sub>absorbida</sub> &nbsp;&nbsp;|&nbsp;&nbsp; M = P<sub>útil</sub> / ω<span>P<sub>absorbida</sub> = √3 · V<sub>L</sub> · I<sub>L</sub> · cos φ (solo la activa cuenta para el rendimiento). El par M sale en N·m con ω en rad/s: ω = 2π · n / 60.</span></div>
+  <p>El motor no aprovecha toda la potencia que absorbe: se pierde algo en el cobre de los devanados (efecto Joule en estator y rotor), en el hierro (histéresis y corrientes parásitas) y en rozamientos (pérdidas mecánicas). Calcula un motor completo:</p>
+  <div class="calc" id="kMot">
+    <div class="grid">
+      <label><span>Tensión de línea V<sub>L</sub> (V)</span><input id="mV" type="number" value="400" min="1"></label>
+      <label><span>Intensidad de línea I<sub>L</sub> (A)</span><input id="mI" type="number" value="15" min="0" step="0.1"></label>
+      <label><span>cos φ</span><input id="mC" type="number" value="0.85" min="0" max="1" step="0.01"></label>
+      <label><span>Rendimiento η (%)</span><input id="mE" type="number" value="88" min="1" max="100"></label>
+      <label><span>Frecuencia f (Hz)</span><input id="mF" type="number" value="50" min="1"></label>
+      <label><span>Pares de polos p</span><input id="mP" type="number" value="2" min="1" step="1"></label>
+      <label><span>Deslizamiento d (%)</span><input id="mD" type="number" value="4" min="0" max="100" step="0.1"></label>
+    </div>
+    <div class="pflow" aria-hidden="true"><span id="flowU"></span><span id="flowL"></span></div>
+    <dl class="out" id="mOut"></dl>
+    <p class="err" id="mErr"></p>
+  </div>
+  <p class="note"><b>Arranque estrella-triángulo.</b> Al arrancar, un motor asíncrono absorbe varias veces su intensidad nominal. Para limitarla, se arranca en estrella (cada bobina recibe V<sub>L</sub>/√3) y, cuando coge velocidad, se pasa a triángulo. En estrella la intensidad y el par de arranque se reducen a un tercio.</p>
+</section>
+
+<!-- ===================== 8 ===================== -->
+<section id="resumen">
+  <h2><span class="n">8</span>Resumen y autoevaluación</h2>
+  <div class="sumgrid">
+    <div><h3>Señal</h3><p>f = 1/T · ω = 2πf<br>V<sub>ef</sub> = V<sub>máx</sub>/√2<br>v = V<sub>máx</sub> sen(ωt)</p></div>
+    <div><h3>Potencias</h3><p>P = VI cos φ · Q = VI sen φ<br>S = VI = √(P² + Q²)<br>cos φ = P/S</p></div>
+    <div><h3>Impedancias</h3><p>X<sub>L</sub> = ωL · X<sub>C</sub> = 1/(ωC)<br>Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)<br>V = Z · I &nbsp;·&nbsp; cos φ = R/Z</p></div>
+    <div><h3>Trifásica</h3><p>Estrella: V<sub>L</sub> = √3·V<sub>F</sub>, I<sub>L</sub> = I<sub>F</sub><br>Triángulo: V<sub>L</sub> = V<sub>F</sub>, I<sub>L</sub> = √3·I<sub>F</sub><br>P = √3·V<sub>L</sub>·I<sub>L</sub>·cos φ</p></div>
+    <div><h3>Motores</h3><p>n<sub>s</sub> = 60f/p<br>d = (n<sub>s</sub> − n<sub>r</sub>)/n<sub>s</sub> · 100<br>η = P<sub>útil</sub>/P<sub>abs</sub> · M = P<sub>útil</sub>/ω</p></div>
+  </div>
+  <h3 id="test">Ponte a prueba</h3>
+  <p>Elige una respuesta en cada pregunta. Verás al momento si es correcta y por qué.</p>
+  <div id="quiz"></div>
+  <p class="score" id="qScore" aria-live="polite"></p>
+</section>
+</main>
 </div>
 
 <footer class="site-footer">
@@ -413,7 +721,7 @@ details.prob > summary::after{margin-left:auto}
 
   // Índice: copia para móvil y enlace "Siguiente" al final de cada sección
   const tocLinks=[...document.querySelectorAll('.toc ol a')];
-  const chipsOl=document.querySelector('.chips ol')||document.createElement('ol');
+  const chipsOl=document.querySelector('.chips ol');
   tocLinks.forEach((a,i)=>{
     const li=document.createElement('li'),c=document.createElement('a');
     c.href=a.getAttribute('href');c.textContent=(i+1)+'. '+a.textContent;li.appendChild(c);chipsOl.appendChild(li);
@@ -442,7 +750,7 @@ details.prob > summary::after{margin-left:auto}
       tocLinks.forEach((a,i)=>{a.classList.toggle('active',i===idx);a.toggleAttribute('aria-current',i===idx);});
       chipLinks.forEach((a,i)=>a.classList.toggle('active',i===idx));
       const c=chipLinks[idx];
-      if(c&&chipsOl.parentNode&&getComputedStyle(chipsOl.parentNode).display!=='none'){
+      if(c&&getComputedStyle(chipsOl.parentNode).display!=='none'){
         chipsOl.scrollTo({left:c.offsetLeft-16,behavior:'smooth'});
       }
     }
@@ -458,8 +766,7 @@ details.prob > summary::after{margin-left:auto}
     probs.forEach(d=>d.open=!allOpen);
     openBtn.textContent=allOpen?'Mostrar todas las soluciones':'Ocultar todas las soluciones';
   });
-  const printBtn=document.querySelector('[data-act="print"]');
-  if(printBtn)printBtn.addEventListener('click',()=>{probs.forEach(d=>d.open=true);print();});
+  document.querySelector('[data-act="print"]').addEventListener('click',()=>{probs.forEach(d=>d.open=true);print();});
   // Abrir un problema enlazado directamente (#p1, #p2…)
   function openHash(){const t=location.hash&&document.querySelector(location.hash);if(t&&t.tagName==='DETAILS')t.open=true;}
   addEventListener('hashchange',openHash);openHash();
@@ -538,6 +845,224 @@ details.prob > summary::after{margin-left:auto}
 
   // Tooltips de Bootstrap donde se pidan
   if(window.bootstrap)document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el=>new bootstrap.Tooltip(el));
+})();
+</script>
+<script>
+/* Unidad 4 · Corriente alterna: animaciones y calculadoras */
+(function(){
+const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const TAU=Math.PI*2,D2R=Math.PI/180;
+const nf=(v,d)=>isFinite(v)?v.toLocaleString('es-ES',{maximumFractionDigits:d==null?2:d,minimumFractionDigits:0}):'—';
+function col(){const s=getComputedStyle(document.documentElement),g=n=>s.getPropertyValue('--'+n).trim();
+  return{ink:g('ink'),mu:g('muted'),line:g('line'),bg:g('bg'),surf:g('surface'),hot:g('hot'),cold:g('cold'),work:g('work'),brand:g('brand')};}
+function canvas(id,w,h){const c=$(id);c.width=w*DPR;c.height=h*DPR;const x=c.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);return{c,x,w,h};}
+const F=(px,wt)=>(wt||400)+' '+px+'px "IBM Plex Sans",system-ui,sans-serif';
+const FM=px=>'500 '+px+'px "IBM Plex Mono",ui-monospace,monospace';
+function ln(x,a,b,c,d,s,w,dash){x.save();x.strokeStyle=s;x.lineWidth=w||1.5;if(dash)x.setLineDash(dash);x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.restore();}
+function arr(x,a,b,c,d,s,w,both){ln(x,a,b,c,d,s,w);const hd=(p,q,r,t)=>{const g=Math.atan2(t-q,r-p),L=9+(w||2)*1.6;x.fillStyle=s;x.beginPath();x.moveTo(r,t);x.lineTo(r-L*Math.cos(g-.4),t-L*Math.sin(g-.4));x.lineTo(r-L*Math.cos(g+.4),t-L*Math.sin(g+.4));x.closePath();x.fill();};
+  if(Math.hypot(c-a,d-b)>4){hd(a,b,c,d);if(both)hd(c,d,a,b);}}
+function tx(x,s,a,b,c,f,al,bl){x.fillStyle=c;x.font=f;x.textAlign=al||'left';x.textBaseline=bl||'alphabetic';x.fillText(s,a,b);}
+function curve(x,x0,w,fn,s,lw){x.strokeStyle=s;x.lineWidth=lw||3;x.beginPath();for(let i=0;i<=w;i+=2){const y=fn(i);i?x.lineTo(x0+i,y):x.moveTo(x0+i,y);}x.stroke();}
+function seg(el,cb){const bs=[...el.querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(o=>o.setAttribute('aria-pressed',o===b));cb(b);}));}
+
+/* Bucle de animación: solo dibuja lo que está en pantalla */
+const W=[];
+function reg(id,draw){const o={el:$(id),draw,vis:false};W.push(o);
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>{o.vis=e[0].isIntersecting;},{rootMargin:'100px'}).observe(o.el);else o.vis=true;return o;}
+let T0=performance.now();
+function loop(now){const t=RM.matches?2.2:(now-T0)/1000;W.forEach(o=>{if(o.vis)o.draw(t);});requestAnimationFrame(loop);}
+function redrawAll(){W.forEach(o=>o.draw(RM.matches?2.2:(performance.now()-T0)/1000));}
+
+/* ---------- 1. Monofásica / trifásica ---------- */
+(function(){const K=canvas('c3f',720,300),x=K.x;let mode=3;
+  seg(document.querySelector('#v3f .seg'),b=>{mode=+b.dataset.mode;$('sum3f').closest('label').style.visibility=mode===3?'visible':'hidden';text();});
+  function text(){$('t3f').innerHTML=mode===1?'<b>Monofásica:</b> una sola tensión entre fase y neutro. Su valor pasa por cero dos veces en cada ciclo.':'<b>Trifásica:</b> tres fasores iguales separados 120° que giran juntos. En cada instante la suma de las tres tensiones es cero.';}
+  text();
+  reg('c3f',t=>{const C=col(),ox=140,cy=150,R=110,gx=300,gw=400,w=TAU/4,s=gw/6;x.clearRect(0,0,K.w,K.h);
+    x.strokeStyle=C.line;x.lineWidth=1.5;x.beginPath();x.arc(ox,cy,R,0,TAU);x.stroke();
+    ln(x,ox-R-14,cy,ox+R+14,cy,C.mu,1);ln(x,ox,cy-R-14,ox,cy+R+14,C.mu,1);ln(x,gx,cy,gx+gw+8,cy,C.mu,1);ln(x,gx,cy-R-14,gx,cy+R+14,C.mu,1);
+    tx(x,'t',gx+gw+6,cy-8,C.mu,F(14));
+    const cs=[C.hot,C.work,C.cold],nm=['R','S','T'],n=mode;
+    for(let k=0;k<n;k++){const off=k*TAU/3;curve(x,gx,gw,i=>cy-R*Math.sin(w*(t-i/s)-off),cs[k],3);}
+    if(mode===3&&$('sum3f').checked){ln(x,gx,cy,gx+gw,cy,C.ink,4,[10,6]);tx(x,'suma = 0',gx+gw-6,cy+24,C.ink,F(15,600),'right');}
+    for(let k=0;k<n;k++){const th=w*t-k*TAU/3,px=ox+R*Math.cos(th),py=cy-R*Math.sin(th);
+      ln(x,px,py,gx,py,C.line,1,[4,5]);arr(x,ox,cy,px,py,cs[k],4);
+      tx(x,nm[k],ox+(R+18)*Math.cos(th),cy-(R+18)*Math.sin(th)+5,cs[k],FM(15),'center');
+      x.fillStyle=cs[k];x.beginPath();x.arc(gx,py,5,0,TAU);x.fill();}
+    if(mode===1)tx(x,'230 V · 50 Hz (fase–neutro)',gx+8,22,C.mu,F(14));else tx(x,'400 V entre fases · 230 V fase–neutro',gx+8,22,C.mu,F(14));
+  });
+  $('sum3f').addEventListener('change',redrawAll);
+})();
+
+/* ---------- Estrella / triángulo ---------- */
+(function(){let c='Y';
+  seg(document.querySelector('#vYD .seg'),b=>{c=b.dataset.c;$('gY').style.display=c==='Y'?'':'none';$('gD').style.display=c==='D'?'':'none';calc();});
+  function calc(){const V=+$('ydV').value,I=+$('ydI').value,cf=Math.min(1,Math.max(0,+$('ydC').value)),sn=Math.sqrt(1-cf*cf);
+    const VF=c==='Y'?V/Math.sqrt(3):V,IF=c==='Y'?I:I/Math.sqrt(3),P=Math.sqrt(3)*V*I*cf,Q=Math.sqrt(3)*V*I*sn,S=Math.sqrt(3)*V*I;
+    $('ydRel').innerHTML=c==='Y'?'V<sub>L</sub> = √3 · V<sub>F</sub> &nbsp; I<sub>L</sub> = I<sub>F</sub>':'V<sub>L</sub> = V<sub>F</sub> &nbsp; I<sub>L</sub> = √3 · I<sub>F</sub>';
+    $('ydOut').innerHTML=[['Tensión en cada fase V<sub>F</sub>',nf(VF,1)+' V'],['Intensidad en cada fase I<sub>F</sub>',nf(IF,2)+' A'],['Potencia activa P',nf(P,0)+' W'],['Potencia reactiva Q',nf(Q,0)+' VAr'],['Potencia aparente S',nf(S,0)+' VA']].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');}
+  ['ydV','ydI','ydC'].forEach(i=>$(i).addEventListener('input',calc));calc();
+})();
+
+/* ---------- 2. Fresnel ---------- */
+(function(){const K=canvas('cFr',720,320),x=K.x;
+  function vals(){return{V:+$('sFrV').value,f:+$('sFrF').value,p:+$('sFrP').value};}
+  function out(){const v=vals();$('oFrV').textContent=v.V+' V';$('oFrF').textContent=v.f+' Hz';$('oFrP').textContent=v.p+'°';
+    $('frOut').innerHTML=[['Periodo T',nf(1000/v.f,1)+' ms'],['Pulsación ω',nf(TAU*v.f,1)+' rad/s'],['Valor eficaz',nf(v.V/Math.SQRT2,1)+' V']].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
+    $('tFr').innerHTML=v.p===0?'<b>En fase:</b> tensión e intensidad pasan por cero y por el máximo a la vez. Comportamiento resistivo.':v.p>0?'<b>Circuito inductivo:</b> la intensidad va <b>retrasada '+v.p+'°</b> respecto de la tensión; llega a su máximo después.':'<b>Circuito capacitivo:</b> la intensidad va <b>adelantada '+(-v.p)+'°</b> respecto de la tensión; llega a su máximo antes.';}
+  ['sFrV','sFrF','sFrP'].forEach(i=>$(i).addEventListener('input',()=>{out();redrawAll();}));out();
+  reg('cFr',t=>{const C=col(),v=vals(),ox=150,cy=165,Rm=120,R=Rm*v.V/400,Ri=R*0.62,gx=320,gw=380,w=TAU/5,s=gw/10,ph=v.p*D2R;x.clearRect(0,0,K.w,K.h);
+    x.strokeStyle=C.line;x.lineWidth=1.5;x.beginPath();x.arc(ox,cy,R,0,TAU);x.stroke();
+    ln(x,ox-Rm-14,cy,ox+Rm+14,cy,C.mu,1);ln(x,ox,cy-Rm-14,ox,cy+Rm+14,C.mu,1);ln(x,gx,cy,gx+gw+8,cy,C.mu,1);ln(x,gx,cy-Rm-14,gx,cy+Rm+14,C.mu,1);
+    curve(x,gx,gw,i=>cy-R*Math.sin(w*(t-i/s)),C.cold,3.5);curve(x,gx,gw,i=>cy-Ri*Math.sin(w*(t-i/s)-ph),C.hot,3);
+    const a=w*t,b=a-ph,vx=ox+R*Math.cos(a),vy=cy-R*Math.sin(a),ix=ox+Ri*Math.cos(b),iy=cy-Ri*Math.sin(b);
+    if(Math.abs(ph)>.02){x.strokeStyle=C.ink;x.lineWidth=1.5;x.beginPath();x.arc(ox,cy,34,-a,-b,ph<0);x.stroke();const m=a-ph/2;tx(x,'φ',ox+52*Math.cos(m),cy-52*Math.sin(m)+5,C.ink,F(16,600),'center');}
+    ln(x,vx,vy,gx,vy,C.line,1,[4,5]);ln(x,ix,iy,gx,iy,C.line,1,[4,5]);
+    arr(x,ox,cy,vx,vy,C.cold,4);arr(x,ox,cy,ix,iy,C.hot,4);
+    tx(x,'V',vx+10*Math.cos(a)-4,vy-10*Math.sin(a)+5,C.cold,FM(16));tx(x,'I',ix+12*Math.cos(b)-3,iy-12*Math.sin(b)+5,C.hot,FM(16));
+    tx(x,'v(t)',gx+gw-110,22,C.cold,FM(15));tx(x,'i(t)',gx+gw-50,22,C.hot,FM(15));
+    tx(x,'Fasores (a cámara lenta)',ox,22,C.mu,F(14),'center');tx(x,'2 periodos: '+nf(2000/v.f,0)+' ms',gx+4,cy+Rm+36,C.mu,F(14));});
+})();
+
+/* ---------- 3. Triángulo de potencias ---------- */
+(function(){const K=canvas('cPot',720,300),x=K.x;
+  function vals(){const V=+$('sPV').value,I=+$('sPI').value,p=+$('sPP').value,S=V*I;return{V,I,p,S,P:S*Math.cos(p*D2R),Q:S*Math.sin(p*D2R)};}
+  function out(){const v=vals(),cf=Math.cos(v.p*D2R);$('oPV').textContent=v.V+' V';$('oPI').textContent=nf(v.I,1)+' A';$('oPP').textContent=v.p+'°';
+    $('potOut').innerHTML=[['Activa P',nf(v.P,0)+' W'],['Reactiva Q',nf(v.Q,0)+' VAr'],['Aparente S',nf(v.S,0)+' VA'],['cos φ',nf(cf,3)]].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
+    $('potBar').style.width=(cf*100)+'%';
+    $('tPot').innerHTML='Se aprovecha el <b>'+nf(cf*100,0)+' %</b> de la potencia aparente (barra verde). '+(v.p>0?'Q positiva: carga <b>inductiva</b>.':v.p<0?'Q negativa: carga <b>capacitiva</b>.':'Sin reactiva: carga <b>resistiva</b>.');}
+  ['sPV','sPI','sPP'].forEach(i=>$(i).addEventListener('input',()=>{out();redrawAll();}));out();
+  reg('cPot',()=>{const C=col(),v=vals(),ox=110,oy=150,k=440/8000,P=v.P*k,Q=v.Q*k;x.clearRect(0,0,K.w,K.h);
+    ln(x,ox-20,oy,ox+500,oy,C.mu,1);ln(x,ox,14,ox,286,C.mu,1);tx(x,'real',ox+500,oy+20,C.mu,F(13),'right');tx(x,'imaginaria',ox+8,22,C.mu,F(13));
+    x.fillStyle=C.bg;x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+P,oy);x.lineTo(ox+P,oy-Q);x.closePath();x.fill();
+    arr(x,ox,oy,ox+P,oy,C.work,5);arr(x,ox+P,oy,ox+P,oy-Q,C.hot,5);arr(x,ox,oy,ox+P,oy-Q,C.cold,5);
+    const a=-v.p*D2R;if(Math.abs(v.p)>1){x.strokeStyle=C.ink;x.lineWidth=1.5;x.beginPath();x.arc(ox,oy,46,0,a,v.p>0);x.stroke();tx(x,'φ',ox+62*Math.cos(a/2),oy+62*Math.sin(a/2)+6,C.ink,F(16,600),'center');}
+    tx(x,'P = '+nf(v.P,0)+' W',ox+P/2,oy+(v.p<0?-12:26),C.work,FM(15),'center');
+    if(Math.abs(Q)>14)tx(x,'Q = '+nf(v.Q,0)+' VAr',ox+P+12,oy-Q/2+5,C.hot,FM(15));
+    tx(x,'S = '+nf(v.S,0)+' VA',ox+P/2-14,oy-Q/2+(v.p>=0?-12:24),C.cold,FM(15),'right');});
+})();
+
+/* ---------- Compensación del factor de potencia ---------- */
+(function(){function calc(){const P=+$('cpP').value,V=+$('cpV').value,f=+$('cpF').value,c1=+$('cp1').value,c2=+$('cp2').value;
+  if(!(P>0&&V>0&&f>0&&c1>0&&c1<=1&&c2>0&&c2<=1)){$('cpErr').textContent='Revisa los datos: los cos φ deben estar entre 0 y 1.';$('cpOut').innerHTML='';return;}
+  if(c2<=c1){$('cpErr').textContent='El cos φ deseado debe ser mayor que el inicial.';$('cpOut').innerHTML='';return;}
+  $('cpErr').textContent='';const t1=Math.tan(Math.acos(c1)),t2=Math.tan(Math.acos(c2)),Qc=P*(t1-t2),Cf=Qc/(TAU*f*V*V),I1=P/(V*c1),I2=P/(V*c2);
+  $('cpOut').innerHTML=[['Q antes',nf(P*t1,0)+' VAr'],['Q después',nf(P*t2,0)+' VAr'],['Q del condensador',nf(Qc,0)+' VAr'],['Capacidad C',nf(Cf*1e6,1)+' µF'],['Intensidad antes → después',nf(I1,2)+' → '+nf(I2,2)+' A'],['Reducción de intensidad',nf((1-I2/I1)*100,1)+' %']].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');}
+  ['cpP','cpV','cpF','cp1','cp2'].forEach(i=>$(i).addEventListener('input',calc));calc();})();
+
+/* ---------- 4. R, L y C ---------- */
+(function(){const K=canvas('cEl',720,260),x=K.x;let e='R';
+  const info={R:['<b>Resistencia:</b> tensión e intensidad van <b>en fase</b>. Su oposición, R, no depende de la frecuencia. Toda la potencia es activa.',0],
+    L:['<b>Bobina:</b> la intensidad va <b>90° retrasada</b>. Reactancia X<sub>L</sub> = ω·L: si se duplica la frecuencia, se duplica su oposición. Solo consume potencia reactiva.',90],
+    C:['<b>Condensador:</b> la intensidad va <b>90° adelantada</b>. Reactancia X<sub>C</sub> = 1/(ω·C): si se duplica la frecuencia, su oposición se reduce a la mitad. Solo consume potencia reactiva.',-90]};
+  seg(document.querySelector('#vEl .seg'),b=>{e=b.dataset.e;$('tEl').innerHTML=info[e][0];redrawAll();});$('tEl').innerHTML=info.R[0];
+  reg('cEl',t=>{const C=col(),ox=120,cy=130,R=95,Ri=62,gx=270,gw=430,w=TAU/5,s=gw/10,ph=info[e][1]*D2R;x.clearRect(0,0,K.w,K.h);
+    x.strokeStyle=C.line;x.lineWidth=1.5;x.beginPath();x.arc(ox,cy,R,0,TAU);x.stroke();ln(x,ox-R-12,cy,ox+R+12,cy,C.mu,1);ln(x,ox,cy-R-12,ox,cy+R+12,C.mu,1);
+    ln(x,gx,cy,gx+gw+8,cy,C.mu,1);ln(x,gx,cy-R-12,gx,cy+R+12,C.mu,1);
+    curve(x,gx,gw,i=>cy-R*Math.sin(w*(t-i/s)),C.cold,3.5);curve(x,gx,gw,i=>cy-Ri*Math.sin(w*(t-i/s)-ph),C.hot,3);
+    const a=w*t,b=a-ph;arr(x,ox,cy,ox+R*Math.cos(a),cy-R*Math.sin(a),C.cold,4);arr(x,ox,cy,ox+Ri*Math.cos(b),cy-Ri*Math.sin(b),C.hot,4);
+    tx(x,'v',gx+gw-80,20,C.cold,FM(16));tx(x,'i',gx+gw-40,20,C.hot,FM(16));
+    tx(x,e==='R'?'φ = 0°':e==='L'?'i retrasada 90°':'i adelantada 90°',ox,250,C.ink,F(15,600),'center');});
+})();
+
+/* ---------- RLC en serie ---------- */
+(function(){const K=canvas('cZ',720,300),x=K.x;
+  function vals(){const R=+$('sR').value,L=+$('sL').value/1000,Cc=+$('sC').value*1e-6,f=+$('sF').value,V=+$('sV').value,w=TAU*f,XL=w*L,XC=1/(w*Cc),X=XL-XC,Z=Math.hypot(R,X);return{R,L,Cc,f,V,XL,XC,X,Z,I:V/Z,phi:Math.atan2(X,R),f0:1/(TAU*Math.sqrt((L||1e-9)*Cc))};}
+  function out(){const v=vals();$('oR').textContent=v.R+' Ω';$('oL').textContent=nf(v.L*1000,0)+' mH';$('oC').textContent=nf(v.Cc*1e6,0)+' µF';$('oF').textContent=v.f+' Hz';$('oV').textContent=v.V+' V';
+    $('zOut').innerHTML=[['X<sub>L</sub>',nf(v.XL,1)+' Ω'],['X<sub>C</sub>',nf(v.XC,1)+' Ω'],['Impedancia Z',nf(v.Z,1)+' Ω'],['Intensidad I',nf(v.I,2)+' A'],['Desfase φ',nf(v.phi/D2R,1)+'°'],['cos φ',nf(Math.cos(v.phi),3)]].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
+    const res=Math.abs(v.X)<Math.max(0.5,v.R*0.02);
+    $('tZ').innerHTML=(res?'<b>Resonancia:</b> X<sub>L</sub> = X<sub>C</sub>, Z = R y la intensidad es máxima. ':v.X>0?'<b>Inductivo:</b> X<sub>L</sub> &gt; X<sub>C</sub>, la intensidad va retrasada. ':'<b>Capacitivo:</b> X<sub>C</sub> &gt; X<sub>L</sub>, la intensidad va adelantada. ')+(v.L>0?'Frecuencia de resonancia: f<sub>0</sub> = '+nf(v.f0,1)+' Hz.':'Sin bobina no hay resonancia.');}
+  ['sR','sL','sC','sF','sV'].forEach(i=>$(i).addEventListener('input',()=>{out();redrawAll();}));out();
+  reg('cZ',()=>{const C=col(),v=vals(),ox=90,oy=150,m=Math.max(v.R,Math.abs(v.X),1),k=Math.min(6,440/v.R,125/Math.max(Math.abs(v.X),1),440/m),r=v.R*k,X=Math.max(-135,Math.min(135,v.X*k));x.clearRect(0,0,K.w,K.h);
+    ln(x,ox-20,oy,ox+560,oy,C.mu,1);ln(x,ox,10,ox,290,C.mu,1);
+    x.fillStyle=C.bg;x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+r,oy);x.lineTo(ox+r,oy-X);x.closePath();x.fill();
+    arr(x,ox,oy,ox+r,oy,C.work,5);if(Math.abs(X)>3)arr(x,ox+r,oy,ox+r,oy-X,v.X>0?C.hot:C.cold,5);arr(x,ox,oy,ox+r,oy-X,C.ink,4);
+    tx(x,'R',ox+r/2,oy+(X<0?-12:26),C.work,FM(16),'center');if(Math.abs(X)>16)tx(x,v.X>0?'X = X_L − X_C':'X = X_L − X_C (negativa)',ox+r+12,oy-X/2+5,v.X>0?C.hot:C.cold,FM(14));
+    tx(x,'Z',ox+r/2-12,oy-X/2+(X>=0?-10:22),C.ink,FM(17),'right');
+    if(Math.abs(v.phi)>.03){x.strokeStyle=C.ink;x.lineWidth=1.5;x.beginPath();x.arc(ox,oy,40,0,-Math.atan2(X,r),X>0);x.stroke();}
+    tx(x,'Triángulo de impedancias',ox+560,24,C.mu,F(14),'right');});
+})();
+
+/* ---------- 5. Inducción: imán y bobina ---------- */
+(function(){const K=canvas('cFar',720,260),x=K.x;
+  const pos=t=>{const c=t%8,sm=u=>u*u*(3-2*u);if(c<2)return sm(c/2);if(c<4)return 1;if(c<6)return 1-sm((c-4)/2);return 0;};
+  let last='';
+  reg('cFar',t=>{const C=col(),p=pos(t),v=(pos(t+.02)-pos(t-.02))/.04,xm=30+p*215,cy=100;x.clearRect(0,0,K.w,K.h);
+    /* bobina */
+    const bx=400,bw=170;x.strokeStyle=C.hot;x.lineWidth=3;for(let i=0;i<9;i++){const xx=bx+i*bw/8;x.beginPath();x.ellipse(xx,cy,10,46,0,0,TAU);x.stroke();}
+    ln(x,bx,cy+46,bx,215,C.ink,2);ln(x,bx+bw,cy+46,bx+bw,215,C.ink,2);ln(x,bx,215,bx+bw/2-34,215,C.ink,2);ln(x,bx+bw/2+34,215,bx+bw,215,C.ink,2);
+    /* amperímetro */
+    const gx=bx+bw/2,gy=215;x.fillStyle=C.surf;x.strokeStyle=C.ink;x.lineWidth=2;x.beginPath();x.arc(gx,gy,34,0,TAU);x.fill();x.stroke();
+    for(let a=-60;a<=60;a+=20){const r=a*D2R;ln(x,gx+26*Math.sin(r),gy-26*Math.cos(r)+6,gx+31*Math.sin(r),gy-31*Math.cos(r)+6,C.mu,1.5);}
+    const ang=Math.max(-1,Math.min(1,v*0.9))*60*D2R;ln(x,gx,gy+8,gx+26*Math.sin(ang),gy+8-26*Math.cos(ang),C.cold,3);tx(x,'A',gx,gy+26,C.ink,F(13,600),'center');
+    /* imán */
+    x.fillStyle=C.hot;x.fillRect(xm,cy-22,70,44);x.fillStyle=C.cold;x.fillRect(xm+70,cy-22,70,44);
+    tx(x,'S',xm+35,cy+7,'#fff',F(20,700),'center');tx(x,'N',xm+105,cy+7,'#fff',F(20,700),'center');
+    if(Math.abs(v)>.05)arr(x,xm+70-30*Math.sign(v),cy-40,xm+70+30*Math.sign(v),cy-40,C.ink,2.5);
+    const st=Math.abs(v)<.05?'stop':v>0?'in':'out';
+    if(st!==last){last=st;$('tFar').innerHTML=st==='stop'?'<b>Imán quieto:</b> el flujo no cambia, no se induce tensión y la aguja vuelve a cero.':st==='in'?'<b>Imán acercándose:</b> el flujo en la bobina aumenta y se induce una corriente; la aguja se desvía.':'<b>Imán alejándose:</b> el flujo disminuye y la corriente inducida cambia de sentido.';}
+  });
+})();
+
+/* ---------- 6. Campo magnético giratorio ---------- */
+(function(){const K=canvas('cCampo',720,320),x=K.x;let mode='a',rot=0,lastT=null;
+  seg(document.querySelector('#vCampo .seg'),b=>{mode=b.dataset.r;text();});
+  function text(){$('tCampo').innerHTML=mode==='s'?'<b>Síncrono:</b> el rotor (imán gris) gira exactamente a la velocidad del campo, con un pequeño ángulo de retraso fijo.':'<b>Asíncrono:</b> el rotor gira algo más despacio que el campo (aquí, con un deslizamiento exagerado del 25 % para que se vea). Sin esa diferencia no se inducirían corrientes en él.';}
+  text();
+  reg('cCampo',t=>{const C=col(),ox=180,cy=182,R=104,w=TAU/6,cs=[C.hot,C.work,C.cold];x.clearRect(0,0,K.w,K.h);
+    const dt=lastT==null?0:Math.min(.1,Math.max(0,t-lastT));lastT=t;
+    x.strokeStyle=C.line;x.lineWidth=16;x.beginPath();x.arc(ox,cy,R+14,0,TAU);x.stroke();
+    let bx=0,by=0;
+    for(let k=0;k<3;k++){const ax=(90+k*120)*D2R,i=Math.sin(w*t-k*TAU/3);
+      for(const sgn of [1,-1]){const a=ax+(sgn<0?Math.PI:0),px=ox+(R+14)*Math.cos(a),py=cy-(R+14)*Math.sin(a);x.save();x.translate(px,py);x.rotate(-a);x.fillStyle=cs[k];x.globalAlpha=.35+.65*Math.abs(i);x.fillRect(-10,-20,20,40);x.restore();}
+      const L=62*i;arr(x,ox,cy,ox+L*Math.cos(ax),cy-L*Math.sin(ax),cs[k],2.5);bx+=i*Math.cos(ax);by+=i*Math.sin(ax);}
+    const B=Math.atan2(by,bx),BL=62*Math.hypot(bx,by);
+    if(mode==='s')rot=B-0.35;else rot+=w*0.75*dt;
+    /* rotor: barra imantada gris */
+    x.save();x.translate(ox,cy);x.rotate(-rot);x.fillStyle=C.mu;x.globalAlpha=.55;x.fillRect(-52,-9,104,18);x.globalAlpha=1;x.fillStyle=C.surf;x.beginPath();x.arc(0,0,7,0,TAU);x.fill();x.restore();
+    arr(x,ox,cy,ox+BL*Math.cos(B),cy-BL*Math.sin(B),C.ink,5);tx(x,'B',ox+(BL+16)*Math.cos(B),cy-(BL+16)*Math.sin(B)+6,C.ink,FM(17),'center');
+    /* corrientes de las tres fases */
+    const gx=400,gw=300,gy=176,A=80,s=gw/12;ln(x,gx,gy,gx+gw,gy,C.mu,1);ln(x,gx,gy-A-14,gx,gy+A+14,C.mu,1);
+    for(let k=0;k<3;k++)curve(x,gx,gw,i=>gy-A*Math.sin(w*(t-i/s)-k*TAU/3),cs[k],2.5);
+    ln(x,gx,gy-A-14,gx,gy+A+14,C.ink,2);
+    tx(x,'Corrientes en las bobinas',gx,26,C.mu,F(14));tx(x,'Bobinas a 120° y campo resultante B',ox,26,C.mu,F(14),'center');
+    tx(x,'B tiene siempre el mismo valor y gira',gx+gw/2,300,C.ink,F(14,600),'center');});
+})();
+
+/* ---------- 7. Motor asíncrono trifásico ---------- */
+(function(){function calc(){const V=+$('mV').value,I=+$('mI').value,cf=+$('mC').value,e=+$('mE').value/100,f=+$('mF').value,p=Math.round(+$('mP').value),d=+$('mD').value/100;
+  if(!(V>0&&I>=0&&cf>=0&&cf<=1&&e>0&&e<=1&&f>0&&p>=1&&d>=0&&d<1)){$('mErr').textContent='Revisa los datos: cos φ entre 0 y 1, rendimiento entre 1 y 100 % y al menos 1 par de polos.';$('mOut').innerHTML='';return;}
+  $('mErr').textContent='';const Pa=Math.sqrt(3)*V*I*cf,Pu=Pa*e,ns=60*f/p,nr=ns*(1-d),w=TAU*nr/60,M=w>0?Pu/w:NaN;
+  $('flowU').style.width=(e*100)+'%';$('flowU').textContent='Útil '+nf(e*100,0)+' %';$('flowL').style.width=((1-e)*100)+'%';$('flowL').textContent=(1-e)>.08?'Pérdidas '+nf((1-e)*100,0)+' %':'';
+  $('mOut').innerHTML=[['P absorbida',nf(Pa,0)+' W'],['P útil',nf(Pu,0)+' W'],['P útil en CV',nf(Pu/735,2)+' CV'],['Pérdidas',nf(Pa-Pu,0)+' W'],['n de sincronismo',nf(ns,0)+' rpm'],['n del rotor',nf(nr,0)+' rpm'],['ω del rotor',nf(w,2)+' rad/s'],['Par motor M',nf(M,2)+' N·m']].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');}
+  ['mV','mI','mC','mE','mF','mP','mD'].forEach(i=>$(i).addEventListener('input',calc));calc();})();
+
+/* ---------- 8. Autoevaluación ---------- */
+(function(){const Q=[
+  ['Un voltímetro marca 230 V en una red alterna. ¿Cuál es el valor máximo de la tensión?',['230 V','≈ 163 V','≈ 325 V','460 V'],2,'Los aparatos miden valores eficaces: V<sub>máx</sub> = 230 · √2 ≈ 325 V.'],
+  ['Una señal tiene una frecuencia de 60 Hz. ¿Cuál es su periodo?',['60 s','≈ 16,7 ms','≈ 377 ms','20 ms'],1,'T = 1/f = 1/60 ≈ 0,0167 s = 16,7 ms. (20 ms corresponde a 50 Hz.)'],
+  ['En una bobina ideal conectada a alterna, la intensidad…',['va en fase con la tensión','va 90° adelantada','va 90° retrasada','no circula'],2,'La autoinducción se opone a los cambios de corriente: la intensidad queda 90° retrasada.'],
+  ['Si se duplica la frecuencia, la reactancia de un condensador…',['se duplica','se reduce a la mitad','no cambia','se cuadruplica'],1,'X<sub>C</sub> = 1/(2πfC): es inversamente proporcional a f.'],
+  ['Un receptor consume P = 1 600 W y Q = 1 200 VAr. ¿Cuánto vale su factor de potencia?',['0,6','0,75','0,8','1,33'],2,'S = √(1 600² + 1 200²) = 2 000 VA; cos φ = P/S = 1 600/2 000 = 0,8.'],
+  ['¿Para qué se conecta un condensador en paralelo con un motor?',['Para aumentar la potencia útil','Para mejorar el factor de potencia','Para subir la tensión','Para frenarlo'],1,'Compensa la reactiva inductiva: baja Q, S y la intensidad de línea, con la misma P.'],
+  ['Un motor de 3 pares de polos se conecta a 50 Hz. ¿Velocidad de sincronismo?',['3 000 rpm','1 500 rpm','1 000 rpm','750 rpm'],2,'n<sub>s</sub> = 60 · f / p = 60 · 50 / 3 = 1 000 rpm.'],
+  ['Ese mismo motor gira a 960 rpm. ¿Cuál es su deslizamiento?',['4 %','40 %','0,96 %','96 %'],0,'d = (1 000 − 960)/1 000 · 100 = 4 %.'],
+  ['En una conexión en estrella a una red de 400 V, cada fase del receptor soporta…',['400 V','≈ 231 V','≈ 693 V','133 V'],1,'En estrella V<sub>F</sub> = V<sub>L</sub>/√3 = 400/√3 ≈ 231 V.'],
+  ['¿Por qué el rotor de un motor asíncrono nunca alcanza la velocidad de sincronismo?',['Por el rozamiento del aire','Porque sin diferencia de velocidad no se inducen corrientes ni hay par','Porque la red no lo permite','Sí la alcanza en vacío'],1,'Si girara a n<sub>s</sub>, el flujo en el rotor no variaría: no habría corriente inducida ni par.']];
+  const box=$('quiz');let ok=0,done=0;
+  Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p>'+(i+1)+'. '+q[0]+'</p>'+q[1].map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> <span>'+o+'</span></label>').join('')+'<p class="fb" hidden></p>';
+    box.appendChild(d);
+    d.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{
+      const j=+inp.value,right=j===q[2];d.querySelectorAll('label').forEach((l,k)=>{l.classList.toggle('ok',k===q[2]);l.classList.toggle('ko',k===j&&!right);});
+      d.querySelectorAll('input').forEach(n=>n.disabled=true);const fb=d.querySelector('.fb');fb.hidden=false;fb.innerHTML=(right?'<b>¡Correcto!</b> ':'<b>No es esa.</b> ')+q[3];
+      done++;if(right)ok++;$('qScore').textContent='Llevas '+ok+' de '+done+' correctas'+(done===Q.length?(ok===Q.length?'. ¡Pleno!':'. Repasa los apartados de las que has fallado.'):'.');}));});
+})();
+
+requestAnimationFrame(loop);
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
 </script>
 </body>
