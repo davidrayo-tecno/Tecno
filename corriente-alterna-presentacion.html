@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentación: la señal senoidal y su fasor · Corriente alterna · IES Palomares</title>
+<meta name="description" content="Presentación interactiva de la Unidad 4 (Corriente alterna) de Tecnología e Ingeniería II: parámetros de la señal senoidal y su representación vectorial.">
+<meta name="author" content="David Rayo Torres">
+<link rel="icon" href="logo-ies-palomares.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --brand:#1B5F7E; --brand-soft:#E3EEF3; --ink:#16232B; --muted:#55636D; --line:#D5DDE2;
+  --bg:#F4F6F7; --surface:#FFFFFF; --dark:#16232B; --soft:#B9CBD6;
+  --v:#2B7547; --v-ink:#22603A; --v-soft:#E4F2E9; --i:#B93A21;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0E1418;overflow:hidden;font-family:var(--body);color:var(--ink)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;padding:128px;background:var(--bg);display:flex;flex-direction:column;gap:40px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+.slide.dark{background:var(--dark);color:#F4F6F7}
+.slide.paper{background:#E9EEF0}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.02}
+h1{font-size:136px;font-weight:700}
+h2{font-size:84px;font-weight:700}
+p{margin:0;font-size:32px;line-height:1.4;color:var(--muted)}
+b{color:var(--ink);font-weight:600}
+.dark p{color:var(--soft)} .dark b{color:#fff}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--brand)}
+.dark .eyebrow{color:#7FC3A0}
+.lead{font-size:44px;line-height:1.3}
+.formula{font-family:var(--mono);font-size:72px;font-weight:600;color:var(--ink);line-height:1.2}
+.dark .formula{color:#fff}
+.fbox{background:var(--surface);border:2px solid var(--line);border-left:10px solid var(--brand);border-radius:12px 24px 24px 12px;padding:32px 64px;display:flex;justify-content:center}
+.key{color:var(--ink);font-weight:600;background:var(--v-soft);padding:20px 28px;border-radius:16px;border-left:8px solid var(--v)}
+.col{width:600px;display:flex;flex-direction:column;gap:30px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:36px 40px;display:flex;flex-direction:column;gap:14px}
+.card .sym{font-family:var(--mono);font-size:44px;font-weight:600;color:var(--v-ink)}
+.card .val{font-family:var(--mono);font-size:44px;font-weight:600;color:var(--ink)}
+.card .lbl{font-size:24px;font-weight:600;color:var(--muted);letter-spacing:1px}
+.card .txt{font-size:32px}
+table.params{border-collapse:collapse;font-size:32px;width:100%;background:var(--surface);border-radius:16px;overflow:hidden}
+.params th,.params td{text-align:left;padding:14px 24px;border-bottom:2px solid var(--line)}
+.params th{background:var(--brand);color:#fff;font-weight:600}
+.params td:first-child,.params td:last-child{font-family:var(--mono)}
+.params tr:last-child td{border-bottom:0}
+.answer{color:#fff;font-family:var(--mono);font-size:32px;background:#24394A;padding:26px 36px;border-radius:16px}
+canvas.anim{position:absolute;left:800px;top:232px;width:992px;height:720px}
+.frag{opacity:0;transform:translateY(24px);transition:opacity .4s ease,transform .4s ease}
+.frag.on{opacity:1;transform:none}
+.ctrl{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:20px 26px;display:grid;gap:12px}
+.ctrl label{display:grid;grid-template-columns:150px 1fr 130px;align-items:center;gap:16px;font-size:26px;color:var(--muted)}
+.ctrl output{font-family:var(--mono);font-size:26px;color:var(--ink);text-align:right}
+.ctrl input{width:100%;accent-color:var(--v);height:32px}
+.wave{position:absolute;left:0;top:620px}
+/* Barra de control */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font:500 15px var(--body);opacity:0;transition:opacity .3s}
+body:hover #ui,#ui:focus-within,body.touch #ui{opacity:1}
+#ui a,#ui button{color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;text-decoration:none}
+#ui button:hover,#ui a:hover{background:rgba(255,255,255,.26)}
+#ui .sp{flex:1}
+#prog{position:fixed;left:0;top:0;height:4px;background:#7FC3A0;transition:width .3s}
+#num{font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1. Portada -->
+<section class="slide dark" data-title="Portada">
+<svg class="wave" width="1920" height="360" viewBox="0 0 1920 360" aria-hidden="true"><path d="M0 180 Q160 -60 320 180 T640 180 T960 180 T1280 180 T1600 180 T1920 180" fill="none" stroke="#2B7547" stroke-width="6"/><path d="M-160 180 Q0 20 160 180 T480 180 T800 180 T1120 180 T1440 180 T1760 180 T2080 180" fill="none" stroke="#B93A21" stroke-width="4" opacity=".85"/><line x1="0" y1="180" x2="1920" y2="180" stroke="#34495A" stroke-width="2"/></svg>
+<p class="eyebrow">Tecnología e Ingeniería II · Unidad 4</p>
+<h1>Corriente alterna</h1>
+<p class="lead" style="width:1200px">La señal senoidal: sus parámetros y su representación vectorial</p>
+</section>
+
+<!-- 2. Qué es -->
+<section class="slide" data-title="¿Qué es la corriente alterna?">
+<h2>¿Qué es la corriente alterna?</h2>
+<p class="lead" style="width:1400px">Una corriente cuyo valor y sentido cambian periódicamente con el tiempo.</p>
+<div class="cards two">
+<div class="card"><p class="lbl">Corriente continua · pila, batería</p>
+<svg width="680" height="140" viewBox="0 0 680 140" aria-label="Tensión constante"><line x1="20" y1="70" x2="660" y2="70" stroke="#9AA8B2" stroke-width="3"/><line x1="20" y1="10" x2="20" y2="130" stroke="#9AA8B2" stroke-width="3"/><line x1="20" y1="30" x2="660" y2="30" stroke="#16232B" stroke-width="6"/></svg>
+<p class="txt">Valor constante; los electrones avanzan siempre en el mismo sentido.</p></div>
+<div class="card frag"><p class="lbl">Corriente alterna · alternador, red eléctrica</p>
+<svg width="680" height="140" viewBox="0 0 680 140" aria-label="Tensión senoidal"><line x1="20" y1="70" x2="660" y2="70" stroke="#9AA8B2" stroke-width="3"/><line x1="20" y1="10" x2="20" y2="130" stroke="#9AA8B2" stroke-width="3"/><path d="M20 70 Q100 -50 180 70 T340 70 T500 70 T660 70" fill="none" stroke="#2B7547" stroke-width="6"/></svg>
+<p class="txt">Varía de forma senoidal: cambia de signo dos veces en cada ciclo.</p></div>
+</div>
+<p class="key frag">Origen: una espira que gira con velocidad ω en un campo B genera ε = N·B·S·ω·sen(ωt) (ley de Faraday).</p>
+</section>
+
+<!-- 3. Expresión -->
+<section class="slide" data-title="La señal senoidal">
+<p class="eyebrow">Expresión matemática</p>
+<h2>La señal senoidal</h2>
+<div class="fbox"><p class="formula">v(t) = V₀ · sen(ωt + φ)</p></div>
+<div class="cards four">
+<div class="card frag"><p class="sym">V₀</p><p class="txt">Amplitud o valor máximo</p></div>
+<div class="card frag"><p class="sym">ω</p><p class="txt">Pulsación o frecuencia angular</p></div>
+<div class="card frag"><p class="sym">ωt + φ</p><p class="txt">Fase: punto del ciclo en cada instante</p></div>
+<div class="card frag"><p class="sym">φ</p><p class="txt">Fase inicial: la fase en t = 0</p></div>
+</div>
+<p class="frag">Para la intensidad, igual: i(t) = I₀ · sen(ωt + φ).</p>
+</section>
+
+<!-- 4. Parámetros -->
+<section class="slide" data-title="Parámetros de la señal">
+<p class="eyebrow">Expresión matemática</p>
+<h2>Parámetros de la señal</h2>
+<table class="params">
+<tr><th style="width:12%">Símbolo</th><th style="width:34%">Magnitud</th><th style="width:14%">Unidad</th><th>Relación</th></tr>
+<tr><td>V₀</td><td>Amplitud (valor máximo)</td><td>V</td><td>Vₚₚ = 2V₀</td></tr>
+<tr><td>ω</td><td>Pulsación</td><td>rad/s</td><td>ω = 2πf = 2π/T</td></tr>
+<tr><td>f</td><td>Frecuencia</td><td>Hz</td><td>f = 1/T</td></tr>
+<tr><td>T</td><td>Periodo</td><td>s</td><td>T = 1/f = 2π/ω</td></tr>
+<tr><td>φ</td><td>Fase inicial</td><td>rad</td><td>v(0) = V₀ · sen φ</td></tr>
+<tr><td>V_ef</td><td>Valor eficaz</td><td>V</td><td>V_ef = V₀/√2 ≈ 0,707·V₀</td></tr>
+</table>
+<p class="key frag">El valor medio en un periodo completo es cero; por eso se usa el valor eficaz.</p>
+</section>
+
+<!-- 5. Gráfica -->
+<section class="slide" data-title="La senoide" data-anim="grafica">
+<p class="eyebrow">Representación gráfica</p>
+<h2>La senoide</h2>
+<div class="col">
+<p class="frag"><b>V₀</b>: altura máxima de la curva.</p>
+<p class="frag"><b>T</b>: tiempo entre dos máximos consecutivos.</p>
+<p class="frag"><b>Vₚₚ = 2V₀</b>: del mínimo al máximo.</p>
+<p class="frag"><b>V_ef ≈ 0,707·V₀</b>: lo que mide un voltímetro.</p>
+</div>
+<canvas class="anim" aria-label="Senoide con amplitud, periodo, valor pico a pico y valor eficaz"></canvas>
+</section>
+
+<!-- 6. Fase -->
+<section class="slide" data-title="La fase inicial" data-anim="fase">
+<p class="eyebrow">Representación gráfica</p>
+<h2>La fase inicial φ</h2>
+<div class="col">
+<p>Desplaza la curva en el tiempo sin cambiar su forma.</p>
+<p class="frag"><b>φ &gt; 0</b>: la señal va adelantada respecto a sen(ωt).</p>
+<p class="frag"><b>φ &lt; 0</b>: la señal va retrasada.</p>
+<p class="key frag">En t = 0: v(0) = V₀ · sen φ</p>
+</div>
+<canvas class="anim" aria-label="Senoide cuya fase inicial varía entre -90 y +90 grados"></canvas>
+</section>
+
+<!-- 7. Fasor (interactivo) -->
+<section class="slide" data-title="El fasor" data-anim="fasor">
+<p class="eyebrow">Representación vectorial</p>
+<h2>El fasor</h2>
+<div class="col">
+<p>Vector de módulo <b>V₀</b> que gira en sentido antihorario con velocidad <b>ω</b>. En t = 0 forma el ángulo <b>φ</b>.</p>
+<p class="key frag">Su proyección sobre el eje vertical es v(t).</p>
+<div class="ctrl frag" data-nonav>
+<label>V₀<input id="sV" type="range" min="2" max="10" step="1" value="10"><output id="oV"></output></label>
+<label>f<input id="sF" type="range" min="0.1" max="0.6" step="0.05" value="0.2"><output id="oF"></output></label>
+<label>φ<input id="sP" type="range" min="-180" max="180" step="15" value="30"><output id="oP"></output></label>
+</div>
+</div>
+<canvas class="anim" aria-label="Fasor que gira y su proyección, que dibuja la senoide"></canvas>
+</section>
+
+<!-- 8. Notación compleja -->
+<section class="slide paper" data-title="Notación compleja">
+<p class="eyebrow">Representación vectorial</p>
+<h2>Notación compleja</h2>
+<div class="fbox"><p class="formula">V = V₀ · e^(j(ωt + φ))</p></div>
+<p>Su parte imaginaria es la señal real: <b>v(t) = Im(V) = V₀ · sen(ωt + φ)</b></p>
+<div class="cards">
+<div class="card frag"><p class="lbl">Forma polar</p><p class="val">V₀ ∠ φ</p></div>
+<div class="card frag"><p class="lbl">Forma binómica</p><p class="val" style="font-size:32px">V₀·cos φ + j·V₀·sen φ</p></div>
+<div class="card frag"><p class="lbl">Forma exponencial</p><p class="val">V₀ · e^(jφ)</p></div>
+</div>
+<p class="key frag">Mismo ω para todos los fasores de un circuito: se dibujan «congelados» en t = 0.</p>
+</section>
+
+<!-- 9. Desfase -->
+<section class="slide" data-title="El desfase" data-anim="desfase">
+<p class="eyebrow">Representación vectorial</p>
+<h2>El desfase</h2>
+<div class="col">
+<p>El desfase <b>Δφ</b> es el ángulo entre los dos fasores.</p>
+<p class="frag">Como giran con el mismo ω, ese ángulo no cambia.</p>
+<p class="key frag">En una bobina ideal, i va 90° retrasada; en un condensador ideal, 90° adelantada.</p>
+</div>
+<canvas class="anim" aria-label="Fasores de tensión e intensidad con distintos desfases"></canvas>
+</section>
+
+<!-- 10. Ejemplo -->
+<section class="slide" data-title="Ejemplo: la red doméstica">
+<p class="eyebrow">Aplicación</p>
+<h2>Ejemplo: la red doméstica</h2>
+<div class="fbox"><p class="formula">v(t) = 325 · sen(100πt)  V</p></div>
+<div class="cards">
+<div class="card frag"><p class="lbl">Amplitud</p><p class="val">V₀ = 325 V</p></div>
+<div class="card frag"><p class="lbl">Pulsación</p><p class="val">ω = 100π rad/s</p></div>
+<div class="card frag"><p class="lbl">Frecuencia · f = ω/2π</p><p class="val">f = 50 Hz</p></div>
+<div class="card frag"><p class="lbl">Periodo · T = 1/f</p><p class="val">T = 20 ms</p></div>
+<div class="card frag"><p class="lbl">Valor eficaz · V₀/√2</p><p class="val">V_ef ≈ 230 V</p></div>
+<div class="card frag"><p class="lbl">Fasor (φ = 0)</p><p class="val">325 ∠ 0°</p></div>
+</div>
+</section>
+
+<!-- 11. Ejercicio -->
+<section class="slide dark" data-title="Ejercicio">
+<p class="eyebrow">Ahora tú</p>
+<h2>Ejercicio</h2>
+<p class="formula">i(t) = 5 · sen(200πt − π/3)  A</p>
+<p class="lead" style="width:1500px">Calcula I₀, ω, f, T e I_ef, y escribe el fasor en forma polar y binómica.</p>
+<p class="answer frag">I₀ = 5 A · ω = 200π rad/s · f = 100 Hz · T = 10 ms · I_ef ≈ 3,54 A</p>
+<p class="answer frag">Fasor: 5 ∠ −60° = 2,5 − 4,33 j  A  (retrasada 60° respecto a sen ωt)</p>
+</section>
+
+</div></div>
+
+<div id="ui">
+<a href="corriente-alterna.html">← Unidad 4</a>
+<button id="bPrev" type="button" aria-label="Anterior">‹</button>
+<button id="bNext" type="button" aria-label="Siguiente">›</button>
+<span id="num"></span>
+<span class="sp"></span>
+<button id="bFs" type="button">Pantalla completa</button>
+</div>
+
+<script>
+(function(){
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';stage.style.transformOrigin='center center';stage.style.left='50%';stage.style.top='50%';stage.style.marginLeft='0';}
+stage.style.transform='';fit();addEventListener('resize',fit);
+const frags=i=>[...slides[i].querySelectorAll('.frag')];
+const t0=[];
+function show(i,allOn){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  frags(cur).forEach(f=>f.classList.toggle('on',!!allOn));
+  t0[cur]=performance.now();
+  document.getElementById('num').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';
+  history.replaceState(null,'','#'+(cur+1));}
+function next(){const f=frags(cur).find(x=>!x.classList.contains('on'));if(f){f.classList.add('on');return}if(cur<slides.length-1)show(cur+1,false)}
+function prev(){const on=frags(cur).filter(x=>x.classList.contains('on'));if(on.length){on[on.length-1].classList.remove('on');return}if(cur>0)show(cur-1,true)}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0,false);else if(e.key==='End')show(slides.length-1,true);
+  else if(e.key==='f'||e.key==='F')fs();});
+document.getElementById('viewport').addEventListener('click',e=>{if(e.target.closest('[data-nonav]'))return;(e.clientX<innerWidth*0.25)?prev():next()});
+let tx=null;addEventListener('touchstart',e=>{document.body.classList.add('touch');if(e.target.closest('[data-nonav]'))return;tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50){dx<0?next():prev()}},{passive:true});
+document.getElementById('ui').addEventListener('click',e=>e.stopPropagation());
+document.getElementById('bNext').onclick=next;document.getElementById('bPrev').onclick=prev;
+function fs(){const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen().catch(()=>{})}
+document.getElementById('bFs').onclick=fs;
+const h=parseInt(location.hash.slice(1),10);show(isNaN(h)?0:h-1,false);
+
+/* ---------- Animaciones ---------- */
+const INK='#16232B',AX='#9AA8B2',V='#2B7547',VI='#22603A',I='#B93A21',MU='#55636D';
+const F='28px "IBM Plex Sans",system-ui,sans-serif',FB='600 30px "IBM Plex Sans",system-ui,sans-serif';
+const W=992,H=720,DPR=2;
+document.querySelectorAll('canvas.anim').forEach(c=>{c.width=W*DPR;c.height=H*DPR;c.getContext('2d').setTransform(DPR,0,0,DPR,0,0)});
+function arrow(x,x1,y1,x2,y2,col,lw,both){x.strokeStyle=col;x.fillStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();
+  const hd=(a,b,c,d)=>{const g=Math.atan2(d-b,c-a);x.beginPath();x.moveTo(c,d);x.lineTo(c-20*Math.cos(g-.38),d-20*Math.sin(g-.38));x.lineTo(c-20*Math.cos(g+.38),d-20*Math.sin(g+.38));x.closePath();x.fill()};
+  hd(x1,y1,x2,y2);if(both)hd(x2,y2,x1,y1)}
+function dash(x,on){x.setLineDash(on||[])}
+const cl=v=>Math.max(0,Math.min(1,v));
+const A={
+grafica(x,t){t=t%12;const gx=70,gw=880,P=440,cy=380,Am=240,p=Math.min(1,t/3);const yv=px=>cy-Am*Math.sin(2*Math.PI*(px-gx)/P);
+  x.lineWidth=2;x.strokeStyle=AX;x.beginPath();x.moveTo(gx,cy);x.lineTo(gx+gw+20,cy);x.moveTo(gx,cy-Am-60);x.lineTo(gx,cy+Am+40);x.stroke();
+  x.font=F;x.fillStyle=INK;x.fillText('t',gx+gw+20,cy-12);x.fillText('v',gx+12,cy-Am-36);
+  x.strokeStyle=V;x.lineWidth=6;x.beginPath();for(let i=0;i<=gw*p;i++){const px=gx+i;i?x.lineTo(px,yv(px)):x.moveTo(px,yv(px))}x.stroke();
+  if(p<1){const px=gx+gw*p;x.fillStyle=V;x.beginPath();x.arc(px,yv(px),9,0,7);x.fill()}
+  const xp=gx+P/4;x.globalAlpha=cl((t-3)/.8);dash(x,[6,6]);x.strokeStyle=AX;x.lineWidth=2;x.beginPath();x.moveTo(gx,cy-Am);x.lineTo(xp,cy-Am);x.stroke();dash(x);
+  arrow(x,xp,cy,xp,cy-Am+4,INK,3);x.fillStyle=INK;x.fillText('V₀',xp+14,cy-Am/2);
+  x.globalAlpha=cl((t-4.5)/.8);const yT=cy-Am-40;arrow(x,xp,yT,xp+P,yT,I,3,true);x.fillStyle=I;x.fillText('T',xp+P/2-8,yT-14);
+  dash(x,[4,6]);x.strokeStyle=I;x.lineWidth=2;x.beginPath();x.moveTo(xp+P,yT);x.lineTo(xp+P,cy-Am);x.stroke();dash(x);
+  x.globalAlpha=cl((t-6)/.8);const xt=gx+3*P/4;arrow(x,xt,cy+Am,xt,cy-Am,INK,3,true);x.fillStyle=INK;x.fillText('Vₚₚ = 2V₀',xt+16,cy-70);
+  x.globalAlpha=cl((t-7.5)/.8);const ye=cy-Am*Math.SQRT1_2;dash(x,[10,8]);x.strokeStyle=VI;x.lineWidth=3;x.beginPath();x.moveTo(gx,ye);x.lineTo(gx+gw,ye);x.stroke();dash(x);x.fillStyle=VI;x.fillText('V_ef = V₀/√2',gx+640,ye-14);
+  x.globalAlpha=1},
+fase(x,t){const gx=60,gw=900,P=450,cy=400,Am=220,ph=(Math.PI/2)*Math.sin(2*Math.PI*t/10),deg=Math.round(ph*180/Math.PI);
+  x.lineWidth=2;x.strokeStyle=AX;x.beginPath();x.moveTo(gx,cy);x.lineTo(gx+gw+20,cy);x.moveTo(gx,cy-Am-40);x.lineTo(gx,cy+Am+40);x.stroke();
+  x.font=F;x.fillStyle=INK;x.fillText('t',gx+gw+16,cy-12);
+  dash(x,[10,10]);x.strokeStyle=AX;x.lineWidth=4;x.beginPath();for(let i=0;i<=gw;i++){const y=cy-Am*Math.sin(2*Math.PI*i/P);i?x.lineTo(gx+i,y):x.moveTo(gx+i,y)}x.stroke();dash(x);
+  x.strokeStyle=V;x.lineWidth=6;x.beginPath();for(let i=0;i<=gw;i++){const y=cy-Am*Math.sin(2*Math.PI*i/P+ph);i?x.lineTo(gx+i,y):x.moveTo(gx+i,y)}x.stroke();
+  const y0=cy-Am*Math.sin(ph);x.fillStyle=V;x.beginPath();x.arc(gx,y0,11,0,7);x.fill();x.fillStyle=INK;x.fillText('v(0)',gx+20,y0+(ph>0?-16:36));
+  x.font=FB;x.fillText('φ = '+(deg>0?'+':'')+deg+'°',gx,80);x.font=F;x.fillStyle=VI;x.fillText(Math.abs(deg)<3?'en fase con sen(ωt)':(deg>0?'adelantada':'retrasada'),gx+220,80);
+  x.fillStyle=MU;x.fillText('- - -  sen(ωt) de referencia',gx+520,80)},
+fasor(x,t){const Vm=+sV.value,f=+sF.value,ph=+sP.value*Math.PI/180,ox=220,cy=380,R=180,r=R*Vm/10,gx=460,gw=500,w=2*Math.PI*f,s=100;
+  oV.value=Vm+' V';oF.value=f.toFixed(2)+' Hz';oP.value=sP.value+'°';
+  x.lineWidth=2;x.strokeStyle=AX;x.beginPath();x.arc(ox,cy,r,0,7);x.stroke();
+  x.beginPath();x.moveTo(ox-R-20,cy);x.lineTo(ox+R+20,cy);x.moveTo(ox,cy-R-20);x.lineTo(ox,cy+R+20);x.moveTo(gx,cy);x.lineTo(gx+gw+10,cy);x.moveTo(gx,cy-R-20);x.lineTo(gx,cy+R+20);x.stroke();
+  x.font=F;x.fillStyle=INK;x.fillText('t',gx+gw,cy-12);x.fillText('v(t)',gx+14,cy-R-30);x.fillStyle=MU;x.fillText('ω, sentido antihorario',ox-R,cy-R-50);
+  dash(x,[8,8]);x.strokeStyle=I;x.lineWidth=3;x.beginPath();x.moveTo(ox,cy);x.lineTo(ox+r*Math.cos(ph),cy-r*Math.sin(ph));x.stroke();dash(x);
+  x.fillStyle=I;x.fillText('φ (t = 0)',ox+r*Math.cos(ph)+12,cy-r*Math.sin(ph)-10);
+  x.strokeStyle=V;x.lineWidth=5;x.beginPath();for(let i=0;i<=gw;i++){const y=cy-r*Math.sin(w*(t-i/s)+ph);i?x.lineTo(gx+i,y):x.moveTo(gx+i,y)}x.stroke();
+  const th=w*t+ph,tx=ox+r*Math.cos(th),ty=cy-r*Math.sin(th),m=((th%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+  x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.arc(ox,cy,54,0,-m,true);x.stroke();
+  dash(x,[6,6]);x.strokeStyle=AX;x.beginPath();x.moveTo(tx,ty);x.lineTo(gx,ty);x.stroke();dash(x);
+  arrow(x,ox,cy,tx,ty,V,6);x.fillStyle=V;x.beginPath();x.arc(ox,ty,8,0,7);x.fill();x.beginPath();x.arc(gx,ty,10,0,7);x.fill();
+  x.fillStyle=INK;x.fillText('V₀',ox+.55*r*Math.cos(th)-40*Math.sin(th)-14,cy-.55*r*Math.sin(th)-40*Math.cos(th)+10);x.fillText('ωt + φ',ox+70,cy+44)},
+desfase(x,t){const ox=220,cy=400,R=180,RI=115,gx=460,gw=500,w=2*Math.PI/5,s=100;
+  const S=[[0,'Δφ = 0°: en fase (resistencia)'],[60,'i retrasada 60° respecto a v'],[90,'i retrasada 90° (bobina)'],[-90,'i adelantada 90° (condensador)']];
+  const k=Math.floor(t/6)%4,pk=(k+3)%4,u=Math.min(1,(t%6)/1.2),e=u*u*(3-2*u),D=(S[pk][0]+(S[k][0]-S[pk][0])*(t<6?1:e))*Math.PI/180;
+  x.lineWidth=2;x.strokeStyle=AX;x.beginPath();x.arc(ox,cy,R,0,7);x.stroke();
+  x.beginPath();x.moveTo(ox-R-20,cy);x.lineTo(ox+R+20,cy);x.moveTo(ox,cy-R-20);x.lineTo(ox,cy+R+20);x.moveTo(gx,cy);x.lineTo(gx+gw+10,cy);x.moveTo(gx,cy-R-20);x.lineTo(gx,cy+R+20);x.stroke();
+  x.font=FB;x.fillStyle=INK;x.fillText(S[k][1],0,70);x.font=F;x.fillStyle=V;x.fillText('v(t)',gx+gw-150,cy-R-30);x.fillStyle=I;x.fillText('i(t)',gx+gw-70,cy-R-30);x.fillStyle=INK;x.fillText('t',gx+gw,cy-12);
+  x.strokeStyle=V;x.lineWidth=5;x.beginPath();for(let i=0;i<=gw;i++){const y=cy-R*Math.sin(w*(t-i/s));i?x.lineTo(gx+i,y):x.moveTo(gx+i,y)}x.stroke();
+  x.strokeStyle=I;x.beginPath();for(let i=0;i<=gw;i++){const y=cy-RI*Math.sin(w*(t-i/s)-D);i?x.lineTo(gx+i,y):x.moveTo(gx+i,y)}x.stroke();
+  const th=w*t,ti=th-D,vx=ox+R*Math.cos(th),vy=cy-R*Math.sin(th),ix=ox+RI*Math.cos(ti),iy=cy-RI*Math.sin(ti);
+  if(Math.abs(D)>.02){x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.arc(ox,cy,60,-th,-ti,D<0);x.stroke();const md=th-D/2;x.fillStyle=INK;x.fillText('Δφ',ox+92*Math.cos(md)-20,cy-92*Math.sin(md)+10)}
+  dash(x,[6,6]);x.lineWidth=2;x.strokeStyle=AX;x.beginPath();x.moveTo(vx,vy);x.lineTo(gx,vy);x.moveTo(ix,iy);x.lineTo(gx,iy);x.stroke();dash(x);
+  arrow(x,ox,cy,vx,vy,V,6);arrow(x,ox,cy,ix,iy,I,6)}
+};
+const sV=document.getElementById('sV'),sF=document.getElementById('sF'),sP=document.getElementById('sP'),oV=document.getElementById('oV'),oF=document.getElementById('oF'),oP=document.getElementById('oP');
+function loop(now){const s=slides[cur],a=s.dataset.anim;now=Math.max(now,t0[cur]);
+  if(a){const c=s.querySelector('canvas.anim'),x=c.getContext('2d');x.clearRect(0,0,W,H);A[a](x,(now-t0[cur])/1000)}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
