@@ -682,15 +682,15 @@ svg.art{display:block;width:100%;height:auto}
           <span class="u-foot"><span data-progress="maquinas-termicas-problemas.html" data-total="112">112 problemas</span></span></span>
         </a>
       </div>
-      <div class="col" data-state="ok" data-name="corriente alterna impedancia, potencia y circuitos rlc.">
+      <div class="col" data-state="ok" data-name="corriente alterna trifásica, fasores, potencias, circuitos rlc y motores.">
         <a class="unit" href="corriente-alterna.html">
           <span class="u-body"><span class="u-top"><span class="st ok">Disponible</span></span>
           <span class="tema">Unidad 4</span><strong>Corriente alterna</strong><span class="u-pic"><svg class="u-art" viewBox="0 0 400 200" role="img" aria-label="Onda de corriente alterna" preserveAspectRatio="xMidYMid slice"><rect width="400" height="200" style="fill:var(--work-bg)"/>
 <line x1="20" y1="100" x2="380" y2="100" style="stroke:var(--muted)"/>
 <path d="M20 100 C60 20 100 20 140 100 S220 180 260 100 S340 20 380 100" style="fill:none;stroke:var(--work);stroke-width:5"/>
 <path d="M20 100 C60 60 100 60 140 100 S220 140 260 100 S340 60 380 100" style="fill:none;stroke:var(--hot);stroke-width:3;opacity:.6" transform="translate(30 0)"/>
-</svg></span><span class="u-desc">Impedancia, potencia y circuitos RLC.</span>
-          <span class="u-foot"><span>Presentación interactiva</span></span></span>
+</svg></span><span class="u-desc">Trifásica, fasores, potencias, circuitos RLC y motores.</span>
+          <span class="u-foot"><span>Teoría interactiva y presentación</span></span></span>
         </a>
       </div>
       <div class="col" data-state="soon" data-name="hidráulica presión, caudal y circuitos hidráulicos.">
@@ -942,7 +942,7 @@ svg.art{display:block;width:100%;height:auto}
   const q=document.getElementById('buscar'),cols=[...document.querySelectorAll('#lista > .col')],empty=document.getElementById('vacio');
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   // palabras clave extra para que la búsqueda encuentre temas, no solo nombres
-  const extra={'materiales.html':'traccion brinell vickers resiliencia charpy dureza probeta ensayo elasticidad','maquinas-termicas.html':'carnot motor otto diesel calor rendimiento frigorifica bomba','electronica-digital.html':'boole puertas logicas karnaugh binario hexadecimal nand nor morgan','corriente-alterna.html':'impedancia rlc potencia fasor','control-y-regulacion.html':'lazo sensor transferencia','hidraulica.html':'pascal caudal bernoulli presion','neumatica.html':'cilindro valvula compresor aire','estructuras.html':'esfuerzo traccion compresion flexion viga'};
+  const extra={'materiales.html':'traccion brinell vickers resiliencia charpy dureza probeta ensayo elasticidad','maquinas-termicas.html':'carnot motor otto diesel calor rendimiento frigorifica bomba','electronica-digital.html':'boole puertas logicas karnaugh binario hexadecimal nand nor morgan','corriente-alterna.html':'impedancia rlc potencia fasor trifasica estrella triangulo motor asincrono deslizamiento sincronismo','control-y-regulacion.html':'lazo sensor transferencia','hidraulica.html':'pascal caudal bernoulli presion','neumatica.html':'cilindro valvula compresor aire','estructuras.html':'esfuerzo traccion compresion flexion viga'};
   function apply(){
     const term=norm(q.value.trim()),f=document.querySelector('input[name=f]:checked').value;let shown=0;
     cols.forEach(c=>{const href=c.querySelector('a').getAttribute('href');const text=norm(c.dataset.name+' '+(extra[href]||''));
