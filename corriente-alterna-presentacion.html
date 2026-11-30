@@ -275,6 +275,9 @@ function arrow(x,x1,y1,x2,y2,col,lw,both){x.strokeStyle=col;x.fillStyle=col;x.li
   hd(x1,y1,x2,y2);if(both)hd(x2,y2,x1,y1)}
 function dash(x,on){x.setLineDash(on||[])}
 const cl=v=>Math.max(0,Math.min(1,v));
+function sweep(x,x0,w,t,Tw,fn,col,lw){const u=((t%Tw)+Tw)%Tw/Tw,pen=x0+u*w,y=i=>fn(i/w*Tw);x.strokeStyle=col;x.lineWidth=lw;
+  x.save();x.globalAlpha=.2;x.beginPath();for(let i=0;i<=w;i+=2){i?x.lineTo(x0+i,y(i)):x.moveTo(x0,y(0))}x.stroke();x.restore();
+  x.beginPath();for(let i=0;i<=u*w;i+=2){i?x.lineTo(x0+i,y(i)):x.moveTo(x0,y(0))}x.lineTo(pen,y(u*w));x.stroke();return pen}
 const A={
 grafica(x,t){t=t%12;const gx=70,gw=880,P=440,cy=380,Am=240,p=Math.min(1,t/3);const yv=px=>cy-Am*Math.sin(2*Math.PI*(px-gx)/P);
   x.lineWidth=2;x.strokeStyle=AX;x.beginPath();x.moveTo(gx,cy);x.lineTo(gx+gw+20,cy);x.moveTo(gx,cy-Am-60);x.lineTo(gx,cy+Am+40);x.stroke();
@@ -303,11 +306,11 @@ fasor(x,t){const Vm=+sV.value,f=+sF.value,ph=+sP.value*Math.PI/180,ox=220,cy=380
   x.font=F;x.fillStyle=INK;x.fillText('t',gx+gw,cy-12);x.fillText('v(t)',gx+14,cy-R-30);x.fillStyle=MU;x.fillText('ω, sentido antihorario',ox-R,cy-R-50);
   dash(x,[8,8]);x.strokeStyle=I;x.lineWidth=3;x.beginPath();x.moveTo(ox,cy);x.lineTo(ox+r*Math.cos(ph),cy-r*Math.sin(ph));x.stroke();dash(x);
   x.fillStyle=I;x.fillText('φ (t = 0)',ox+r*Math.cos(ph)+12,cy-r*Math.sin(ph)-10);
-  x.strokeStyle=V;x.lineWidth=5;x.beginPath();for(let i=0;i<=gw;i++){const y=cy-r*Math.sin(w*(t-i/s)+ph);i?x.lineTo(gx+i,y):x.moveTo(gx+i,y)}x.stroke();
+  const pen=sweep(x,gx,gw,t,2/f,u=>cy-r*Math.sin(w*u+ph),V,5);
   const th=w*t+ph,tx=ox+r*Math.cos(th),ty=cy-r*Math.sin(th),m=((th%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
   x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.arc(ox,cy,54,0,-m,true);x.stroke();
-  dash(x,[6,6]);x.strokeStyle=AX;x.beginPath();x.moveTo(tx,ty);x.lineTo(gx,ty);x.stroke();dash(x);
-  arrow(x,ox,cy,tx,ty,V,6);x.fillStyle=V;x.beginPath();x.arc(ox,ty,8,0,7);x.fill();x.beginPath();x.arc(gx,ty,10,0,7);x.fill();
+  dash(x,[6,6]);x.strokeStyle=AX;x.beginPath();x.moveTo(tx,ty);x.lineTo(pen,ty);x.stroke();dash(x);
+  arrow(x,ox,cy,tx,ty,V,6);x.fillStyle=V;x.beginPath();x.arc(ox,ty,8,0,7);x.fill();x.beginPath();x.arc(pen,ty,10,0,7);x.fill();
   x.fillStyle=INK;x.fillText('V₀',ox+.55*r*Math.cos(th)-40*Math.sin(th)-14,cy-.55*r*Math.sin(th)-40*Math.cos(th)+10);x.fillText('ωt + φ',ox+70,cy+44)},
 desfase(x,t){const ox=220,cy=400,R=180,RI=115,gx=460,gw=500,w=2*Math.PI/5,s=100;
   const S=[[0,'Δφ = 0°: en fase (resistencia)'],[60,'i retrasada 60° respecto a v'],[90,'i retrasada 90° (bobina)'],[-90,'i adelantada 90° (condensador)']];
@@ -315,11 +318,10 @@ desfase(x,t){const ox=220,cy=400,R=180,RI=115,gx=460,gw=500,w=2*Math.PI/5,s=100;
   x.lineWidth=2;x.strokeStyle=AX;x.beginPath();x.arc(ox,cy,R,0,7);x.stroke();
   x.beginPath();x.moveTo(ox-R-20,cy);x.lineTo(ox+R+20,cy);x.moveTo(ox,cy-R-20);x.lineTo(ox,cy+R+20);x.moveTo(gx,cy);x.lineTo(gx+gw+10,cy);x.moveTo(gx,cy-R-20);x.lineTo(gx,cy+R+20);x.stroke();
   x.font=FB;x.fillStyle=INK;x.fillText(S[k][1],0,70);x.font=F;x.fillStyle=V;x.fillText('v(t)',gx+gw-150,cy-R-30);x.fillStyle=I;x.fillText('i(t)',gx+gw-70,cy-R-30);x.fillStyle=INK;x.fillText('t',gx+gw,cy-12);
-  x.strokeStyle=V;x.lineWidth=5;x.beginPath();for(let i=0;i<=gw;i++){const y=cy-R*Math.sin(w*(t-i/s));i?x.lineTo(gx+i,y):x.moveTo(gx+i,y)}x.stroke();
-  x.strokeStyle=I;x.beginPath();for(let i=0;i<=gw;i++){const y=cy-RI*Math.sin(w*(t-i/s)-D);i?x.lineTo(gx+i,y):x.moveTo(gx+i,y)}x.stroke();
+  const pen=sweep(x,gx,gw,t,10,u=>cy-R*Math.sin(w*u),V,5);sweep(x,gx,gw,t,10,u=>cy-RI*Math.sin(w*u-D),I,5);
   const th=w*t,ti=th-D,vx=ox+R*Math.cos(th),vy=cy-R*Math.sin(th),ix=ox+RI*Math.cos(ti),iy=cy-RI*Math.sin(ti);
   if(Math.abs(D)>.02){x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.arc(ox,cy,60,-th,-ti,D<0);x.stroke();const md=th-D/2;x.fillStyle=INK;x.fillText('Δφ',ox+92*Math.cos(md)-20,cy-92*Math.sin(md)+10)}
-  dash(x,[6,6]);x.lineWidth=2;x.strokeStyle=AX;x.beginPath();x.moveTo(vx,vy);x.lineTo(gx,vy);x.moveTo(ix,iy);x.lineTo(gx,iy);x.stroke();dash(x);
+  dash(x,[6,6]);x.lineWidth=2;x.strokeStyle=AX;x.beginPath();x.moveTo(vx,vy);x.lineTo(pen,vy);x.moveTo(ix,iy);x.lineTo(pen,iy);x.stroke();dash(x);
   arrow(x,ox,cy,vx,vy,V,6);arrow(x,ox,cy,ix,iy,I,6)}
 };
 const sV=document.getElementById('sV'),sF=document.getElementById('sF'),sP=document.getElementById('sP'),oV=document.getElementById('oV'),oF=document.getElementById('oF'),oP=document.getElementById('oP');
