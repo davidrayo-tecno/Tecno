@@ -721,6 +721,10 @@ function arr(x,a,b,c,d,s,w,both){ln(x,a,b,c,d,s,w);const hd=(p,q,r,t)=>{const g=
   if(Math.hypot(c-a,d-b)>4){hd(a,b,c,d);if(both)hd(c,d,a,b);}}
 function tx(x,s,a,b,c,f,al,bl){x.fillStyle=c;x.font=f;x.textAlign=al||'left';x.textBaseline=bl||'alphabetic';x.fillText(s,a,b);}
 function curve(x,x0,w,fn,s,lw){x.strokeStyle=s;x.lineWidth=lw||3;x.beginPath();for(let i=0;i<=w;i+=2){const y=fn(i);i?x.lineTo(x0+i,y):x.moveTo(x0+i,y);}x.stroke();}
+/* Onda trazada de izquierda a derecha, como en un osciloscopio: devuelve la x del punto que se dibuja */
+function sweep(x,x0,w,t,Tw,fn,s,lw){const u=((t%Tw)+Tw)%Tw/Tw,pen=x0+u*w,y=i=>fn(i/w*Tw);
+  x.save();x.globalAlpha=.2;curve(x,x0,w,y,s,lw);x.restore();
+  x.strokeStyle=s;x.lineWidth=lw||3;x.beginPath();for(let i=0;i<=u*w;i+=2){i?x.lineTo(x0+i,y(i)):x.moveTo(x0,y(0));}x.lineTo(pen,y(u*w));x.stroke();return pen;}
 function seg(el,cb){const bs=[...el.querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(o=>o.setAttribute('aria-pressed',o===b));cb(b);}));}
 
 /* Bucle de animación: solo dibuja lo que está en pantalla */
@@ -738,10 +742,10 @@ function redrawAll(){W.forEach(o=>o.draw(RM.matches?2.2:(performance.now()-T0)/1
     x.strokeStyle=C.line;x.lineWidth=1.5;x.beginPath();x.arc(ox,cy,R,0,TAU);x.stroke();
     ln(x,ox-R-14,cy,ox+R+14,cy,C.mu,1);ln(x,ox,cy-R-14,ox,cy+R+14,C.mu,1);ln(x,gx,cy,gx+gw+8,cy,C.mu,1);ln(x,gx,cy-R-14,gx,cy+R+14,C.mu,1);
     tx(x,'t',gx+gw+6,cy-8,C.mu,F(14));
-    curve(x,gx,gw,i=>cy-R*Math.sin(w*(t-i/s)),C.cold,3.5);
+    const pen=sweep(x,gx,gw,t,8,u=>cy-R*Math.sin(w*u),C.cold,3.5);
     const th=w*t,px=ox+R*Math.cos(th),py=cy-R*Math.sin(th);
-    ln(x,px,py,gx,py,C.line,1,[4,5]);arr(x,ox,cy,px,py,C.cold,4);
-    x.fillStyle=C.cold;x.beginPath();x.arc(gx,py,5,0,TAU);x.fill();
+    ln(x,px,py,pen,py,C.line,1,[4,5]);arr(x,ox,cy,px,py,C.cold,4);
+    x.fillStyle=C.cold;x.beginPath();x.arc(pen,py,6,0,TAU);x.fill();
     tx(x,'230 V eficaces · 50 Hz (fase–neutro)',gx+8,22,C.mu,F(14));});
 })();
 
@@ -755,10 +759,10 @@ function redrawAll(){W.forEach(o=>o.draw(RM.matches?2.2:(performance.now()-T0)/1
   reg('cFr',t=>{const C=col(),v=vals(),ox=150,cy=165,Rm=120,R=Rm*v.V/400,Ri=R*0.62,gx=320,gw=380,w=TAU/5,s=gw/10,ph=v.p*D2R;x.clearRect(0,0,K.w,K.h);
     x.strokeStyle=C.line;x.lineWidth=1.5;x.beginPath();x.arc(ox,cy,R,0,TAU);x.stroke();
     ln(x,ox-Rm-14,cy,ox+Rm+14,cy,C.mu,1);ln(x,ox,cy-Rm-14,ox,cy+Rm+14,C.mu,1);ln(x,gx,cy,gx+gw+8,cy,C.mu,1);ln(x,gx,cy-Rm-14,gx,cy+Rm+14,C.mu,1);
-    curve(x,gx,gw,i=>cy-R*Math.sin(w*(t-i/s)),C.cold,3.5);curve(x,gx,gw,i=>cy-Ri*Math.sin(w*(t-i/s)-ph),C.hot,3);
+    const pen=sweep(x,gx,gw,t,10,u=>cy-R*Math.sin(w*u),C.cold,3.5);sweep(x,gx,gw,t,10,u=>cy-Ri*Math.sin(w*u-ph),C.hot,3);
     const a=w*t,b=a-ph,vx=ox+R*Math.cos(a),vy=cy-R*Math.sin(a),ix=ox+Ri*Math.cos(b),iy=cy-Ri*Math.sin(b);
     if(Math.abs(ph)>.02){x.strokeStyle=C.ink;x.lineWidth=1.5;x.beginPath();x.arc(ox,cy,34,-a,-b,ph<0);x.stroke();const m=a-ph/2;tx(x,'φ',ox+52*Math.cos(m),cy-52*Math.sin(m)+5,C.ink,F(16,600),'center');}
-    ln(x,vx,vy,gx,vy,C.line,1,[4,5]);ln(x,ix,iy,gx,iy,C.line,1,[4,5]);
+    ln(x,vx,vy,pen,vy,C.line,1,[4,5]);ln(x,ix,iy,pen,iy,C.line,1,[4,5]);x.fillStyle=C.cold;x.beginPath();x.arc(pen,vy,5,0,TAU);x.fill();x.fillStyle=C.hot;x.beginPath();x.arc(pen,iy,5,0,TAU);x.fill();
     arr(x,ox,cy,vx,vy,C.cold,4);arr(x,ox,cy,ix,iy,C.hot,4);
     tx(x,'V',vx+10*Math.cos(a)-4,vy-10*Math.sin(a)+5,C.cold,FM(16));tx(x,'I',ix+12*Math.cos(b)-3,iy-12*Math.sin(b)+5,C.hot,FM(16));
     tx(x,'v(t)',gx+gw-110,22,C.cold,FM(15));tx(x,'i(t)',gx+gw-50,22,C.hot,FM(15));
@@ -800,8 +804,9 @@ function redrawAll(){W.forEach(o=>o.draw(RM.matches?2.2:(performance.now()-T0)/1
   reg('cEl',t=>{const C=col(),ox=120,cy=130,R=95,Ri=62,gx=270,gw=430,w=TAU/5,s=gw/10,ph=info[e][1]*D2R;x.clearRect(0,0,K.w,K.h);
     x.strokeStyle=C.line;x.lineWidth=1.5;x.beginPath();x.arc(ox,cy,R,0,TAU);x.stroke();ln(x,ox-R-12,cy,ox+R+12,cy,C.mu,1);ln(x,ox,cy-R-12,ox,cy+R+12,C.mu,1);
     ln(x,gx,cy,gx+gw+8,cy,C.mu,1);ln(x,gx,cy-R-12,gx,cy+R+12,C.mu,1);
-    curve(x,gx,gw,i=>cy-R*Math.sin(w*(t-i/s)),C.cold,3.5);curve(x,gx,gw,i=>cy-Ri*Math.sin(w*(t-i/s)-ph),C.hot,3);
-    const a=w*t,b=a-ph;arr(x,ox,cy,ox+R*Math.cos(a),cy-R*Math.sin(a),C.cold,4);arr(x,ox,cy,ox+Ri*Math.cos(b),cy-Ri*Math.sin(b),C.hot,4);
+    const pen=sweep(x,gx,gw,t,10,u=>cy-R*Math.sin(w*u),C.cold,3.5);sweep(x,gx,gw,t,10,u=>cy-Ri*Math.sin(w*u-ph),C.hot,3);
+    const a=w*t,b=a-ph,vy=cy-R*Math.sin(a),iy=cy-Ri*Math.sin(b);ln(x,ox+R*Math.cos(a),vy,pen,vy,C.line,1,[4,5]);ln(x,ox+Ri*Math.cos(b),iy,pen,iy,C.line,1,[4,5]);
+    arr(x,ox,cy,ox+R*Math.cos(a),vy,C.cold,4);arr(x,ox,cy,ox+Ri*Math.cos(b),iy,C.hot,4);x.fillStyle=C.cold;x.beginPath();x.arc(pen,vy,5,0,TAU);x.fill();x.fillStyle=C.hot;x.beginPath();x.arc(pen,iy,5,0,TAU);x.fill();
     tx(x,'v',gx+gw-80,20,C.cold,FM(16));tx(x,'i',gx+gw-40,20,C.hot,FM(16));
     tx(x,e==='R'?'φ = 0°':e==='L'?'i retrasada 90°':'i adelantada 90°',ox,250,C.ink,F(15,600),'center');});
 })();
