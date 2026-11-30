@@ -504,26 +504,51 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
       <tr><td>Condensador (C, en faradios)</td><td>Reactancia capacitiva X<sub>C</sub> = 1/(ω · C), baja con la frecuencia</td><td>Adelantada 90°</td></tr>
     </tbody>
   </table></div>
-  <h3>Circuito RLC en serie</h3>
-  <p>Con los tres componentes en serie, sus oposiciones no se suman sin más: R está «en el eje real» y las reactancias en el imaginario, con signos opuestos. Se forma el <strong>triángulo de impedancias</strong>:</p>
-  <div class="f">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) &nbsp;&nbsp;|&nbsp;&nbsp; cos φ = R/Z &nbsp;&nbsp;|&nbsp;&nbsp; φ = arc cos (R/Z)</div>
+  <h3>Circuitos en serie: RL, RC y RLC</h3>
+  <p>En un circuito <strong>en serie</strong> la intensidad es la misma en todos los componentes, así que se toma como referencia. Cada componente tiene su propia tensión: V<sub>R</sub> = I·R va en fase con la intensidad, V<sub>L</sub> = I·X<sub>L</sub> va 90° adelantada a ella y V<sub>C</sub> = I·X<sub>C</sub>, 90° retrasada. Como están desfasadas, <b>la tensión total no es la suma aritmética</b> de las tensiones parciales, sino su suma vectorial.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Circuito</th><th>Impedancia</th><th>Tensión total</th><th>Desfase</th></tr></thead>
+    <tbody>
+      <tr><td><b>RL en serie</b><br><small>p. ej., el devanado de un motor</small></td><td>Z = √(R² + X<sub>L</sub>²)</td><td>V = √(V<sub>R</sub>² + V<sub>L</sub>²)</td><td>tg φ = X<sub>L</sub>/R · i retrasada (0° a 90°)</td></tr>
+      <tr><td><b>RC en serie</b></td><td>Z = √(R² + X<sub>C</sub>²)</td><td>V = √(V<sub>R</sub>² + V<sub>C</sub>²)</td><td>tg φ = X<sub>C</sub>/R · i adelantada (0° a 90°)</td></tr>
+      <tr><td><b>RLC en serie</b></td><td>Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</td><td>V = √(V<sub>R</sub>² + (V<sub>L</sub> − V<sub>C</sub>)²)</td><td>tg φ = (X<sub>L</sub> − X<sub>C</sub>)/R</td></tr>
+    </tbody>
+  </table></div>
+  <p>En todos los casos cos φ = R/Z y φ = arc cos (R/Z). R, X y Z forman el <strong>triángulo de impedancias</strong>, igual que V<sub>R</sub>, V<sub>X</sub> y V forman el de tensiones. En el RLC en serie, X<sub>L</sub> y X<sub>C</sub> se restan porque sus tensiones van en sentidos opuestos. El circuito es:</p>
+  <ul>
+    <li><b>Inductivo</b> si X<sub>L</sub> &gt; X<sub>C</sub>: la intensidad va retrasada.</li>
+    <li><b>Capacitivo</b> si X<sub>C</sub> &gt; X<sub>L</sub>: la intensidad va adelantada.</li>
+    <li><b>Resistivo</b> si X<sub>L</sub> = X<sub>C</sub>: es la <em>resonancia</em>, a la frecuencia f<sub>0</sub> = 1/(2π√(L·C)). Z = R es mínima y la intensidad, máxima. V<sub>L</sub> y V<sub>C</sub> pueden ser mucho mayores que la tensión de la red.</li>
+  </ul>
+
+  <h3>Circuito RLC en paralelo</h3>
+  <p>En un circuito <strong>en paralelo</strong> lo común es la <b>tensión</b>: todos los componentes reciben la misma, y se toma como referencia. Cada rama tiene su intensidad: I<sub>R</sub> = V/R en fase, I<sub>L</sub> = V/X<sub>L</sub> 90° retrasada e I<sub>C</sub> = V/X<sub>C</sub> 90° adelantada. La intensidad total es su suma vectorial:</p>
+  <div class="f">I = √(I<sub>R</sub>² + (I<sub>C</sub> − I<sub>L</sub>)²) &nbsp;&nbsp;|&nbsp;&nbsp; Z = V/I &nbsp;&nbsp;|&nbsp;&nbsp; 1/Z = √((1/R)² + (1/X<sub>C</sub> − 1/X<sub>L</sub>)²) &nbsp;&nbsp;|&nbsp;&nbsp; cos φ = I<sub>R</sub>/I = Z/R</div>
+  <ul>
+    <li>Aquí <b>manda la rama de menor reactancia</b>, porque es la que deja pasar más corriente. Si I<sub>L</sub> &gt; I<sub>C</sub> (X<sub>L</sub> &lt; X<sub>C</sub>), el circuito es inductivo; si I<sub>C</sub> &gt; I<sub>L</sub>, capacitivo.</li>
+    <li>En la <b>resonancia</b> (la misma f<sub>0</sub>), I<sub>L</sub> e I<sub>C</sub> se anulan: la intensidad total es mínima y la impedancia, máxima (Z = R).</li>
+    <li>Es la conexión real de los aparatos en una vivienda o una nave. Por eso el condensador que corrige el factor de potencia de un motor se conecta <b>en paralelo</b>: su I<sub>C</sub> compensa la I<sub>L</sub> del motor.</li>
+  </ul>
+
+  <p>Elige un circuito y cambia sus valores. Verás el esquema, el diagrama de fasores y todos los resultados:</p>
   <div class="viz" id="vRLC">
-    <canvas id="cZ" aria-label="Triángulo de impedancias del circuito"></canvas>
+    <div class="seg" role="group" aria-label="Tipo de circuito">
+      <button type="button" data-k="RL" aria-pressed="false">RL serie</button>
+      <button type="button" data-k="RC" aria-pressed="false">RC serie</button>
+      <button type="button" data-k="RLC" aria-pressed="true">RLC serie</button>
+      <button type="button" data-k="P" aria-pressed="false">RLC paralelo</button>
+    </div>
+    <canvas id="cZ" aria-label="Esquema y diagrama de fasores del circuito elegido"></canvas>
     <div class="ctl">
-      <label><span>R  <output id="oR"></output></span><input type="range" id="sR" min="1" max="200" step="1" value="40"></label>
-      <label><span>L  <output id="oL"></output></span><input type="range" id="sL" min="0" max="500" step="5" value="200"></label>
-      <label><span>C  <output id="oC"></output></span><input type="range" id="sC" min="5" max="500" step="5" value="100"></label>
-      <label><span>f  <output id="oF"></output></span><input type="range" id="sF" min="10" max="200" step="1" value="50"></label>
-      <label><span>V<sub>ef</sub>  <output id="oV"></output></span><input type="range" id="sV" min="10" max="400" step="5" value="230"></label>
+      <label><span>R <output id="oR"></output></span><input type="range" id="sR" min="1" max="200" step="1" value="40"></label>
+      <label id="lL"><span>L <output id="oL"></output></span><input type="range" id="sL" min="10" max="500" step="5" value="200"></label>
+      <label id="lC"><span>C <output id="oC"></output></span><input type="range" id="sC" min="5" max="500" step="5" value="100"></label>
+      <label><span>f <output id="oF"></output></span><input type="range" id="sF" min="10" max="200" step="1" value="50"></label>
+      <label><span>V<sub>ef</sub> <output id="oV"></output></span><input type="range" id="sV" min="10" max="400" step="5" value="230"></label>
     </div>
     <dl class="out" id="zOut"></dl>
     <p class="cap" id="tZ"></p>
   </div>
-  <ul>
-    <li><b>Inductivo</b> si X<sub>L</sub> &gt; X<sub>C</sub>: la intensidad va retrasada.</li>
-    <li><b>Capacitivo</b> si X<sub>C</sub> &gt; X<sub>L</sub>: la intensidad va adelantada.</li>
-    <li><b>Resistivo</b> si X<sub>L</sub> = X<sub>C</sub>: es la <em>resonancia</em>. Z = R es mínima y la intensidad, máxima. Ocurre a la frecuencia f<sub>0</sub> = 1/(2π√(L·C)). Prueba a buscarla con el deslizador de f.</li>
-  </ul>
   <p>El desfase que provocan bobinas y condensadores tiene una consecuencia importante: no toda la potencia que llega al circuito se aprovecha. Es lo que se estudia en el apartado siguiente.</p>
 </section>
 
@@ -871,22 +896,61 @@ function redrawAll(){W.forEach(o=>o.draw(RM.matches?2.2:(performance.now()-T0)/1
     tx(x,'X_L (bobina)',gx+gw-4,Y(TAU*fM*v.L)+(TAU*fM*v.L>yM*0.9?20:-10),C.hot,FM(14),'right');{const fx=Math.min(190,Math.max(6,1/(TAU*v.C*yM*0.75)));tx(x,'X_C (condensador)',X(fx)+12,Y(1/(TAU*fx*v.C))-6,C.cold,FM(14));}});
 })();
 
-/* ---------- RLC en serie ---------- */
-(function(){const K=canvas('cZ',720,300),x=K.x;
-  function vals(){const R=+$('sR').value,L=+$('sL').value/1000,Cc=+$('sC').value*1e-6,f=+$('sF').value,V=+$('sV').value,w=TAU*f,XL=w*L,XC=1/(w*Cc),X=XL-XC,Z=Math.hypot(R,X);return{R,L,Cc,f,V,XL,XC,X,Z,I:V/Z,phi:Math.atan2(X,R),f0:1/(TAU*Math.sqrt((L||1e-9)*Cc))};}
-  function out(){const v=vals();$('oR').textContent=v.R+' Ω';$('oL').textContent=nf(v.L*1000,0)+' mH';$('oC').textContent=nf(v.Cc*1e6,0)+' µF';$('oF').textContent=v.f+' Hz';$('oV').textContent=v.V+' V';
-    $('zOut').innerHTML=[['X<sub>L</sub>',nf(v.XL,1)+' Ω'],['X<sub>C</sub>',nf(v.XC,1)+' Ω'],['Impedancia Z',nf(v.Z,1)+' Ω'],['Intensidad I',nf(v.I,2)+' A'],['Desfase φ',nf(v.phi/D2R,1)+'°'],['cos φ',nf(Math.cos(v.phi),3)]].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
-    const res=Math.abs(v.X)<Math.max(0.5,v.R*0.02);
-    $('tZ').innerHTML=(res?'<b>Resonancia:</b> X<sub>L</sub> = X<sub>C</sub>, Z = R y la intensidad es máxima. ':v.X>0?'<b>Inductivo:</b> X<sub>L</sub> &gt; X<sub>C</sub>, la intensidad va retrasada. ':'<b>Capacitivo:</b> X<sub>C</sub> &gt; X<sub>L</sub>, la intensidad va adelantada. ')+(v.L>0?'Frecuencia de resonancia: f<sub>0</sub> = '+nf(v.f0,1)+' Hz.':'Sin bobina no hay resonancia.');}
+/* ---------- Circuitos RL, RC, RLC serie y RLC paralelo ---------- */
+(function(){const K=canvas('cZ',720,330),x=K.x;let k='RLC';
+  seg(document.querySelector('#vRLC .seg'),b=>{k=b.dataset.k;$('lL').style.display=k==='RC'?'none':'';$('lC').style.display=k==='RL'?'none':'';out();redrawAll();});
+  function vals(){const R=+$('sR').value,L=+$('sL').value/1000,Cc=+$('sC').value*1e-6,f=+$('sF').value,V=+$('sV').value,w=TAU*f;
+    const XL=k==='RC'?0:w*L,XC=k==='RL'?0:1/(w*Cc);const o={R,L,Cc,f,V,XL,XC,f0:1/(TAU*Math.sqrt(L*Cc))};
+    if(k==='P'){o.IR=V/R;o.IL=V/XL;o.IC=V/XC;o.I=Math.hypot(o.IR,o.IC-o.IL);o.Z=V/o.I;o.phi=Math.atan2(o.IL-o.IC,o.IR);}
+    else{const X=XL-XC;o.Z=Math.hypot(R,X);o.I=V/o.Z;o.VR=o.I*R;o.VL=o.I*XL;o.VC=o.I*XC;o.phi=Math.atan2(X,R);}
+    return o;}
+  function out(){const v=vals(),d=v.phi/D2R;$('oR').textContent=v.R+' Ω';$('oL').textContent=nf(v.L*1000,0)+' mH';$('oC').textContent=nf(v.Cc*1e6,0)+' µF';$('oF').textContent=v.f+' Hz';$('oV').textContent=v.V+' V';
+    const rows=[];if(k!=='RC')rows.push(['X<sub>L</sub>',nf(v.XL,1)+' Ω']);if(k!=='RL')rows.push(['X<sub>C</sub>',nf(v.XC,1)+' Ω']);
+    rows.push(['Impedancia Z',nf(v.Z,1)+' Ω'],['Intensidad total I',nf(v.I,2)+' A']);
+    if(k==='P')rows.push(['I<sub>R</sub>',nf(v.IR,2)+' A'],['I<sub>L</sub>',nf(v.IL,2)+' A'],['I<sub>C</sub>',nf(v.IC,2)+' A']);
+    else{rows.push(['V<sub>R</sub>',nf(v.VR,1)+' V']);if(k!=='RC')rows.push(['V<sub>L</sub>',nf(v.VL,1)+' V']);if(k!=='RL')rows.push(['V<sub>C</sub>',nf(v.VC,1)+' V']);}
+    rows.push(['Desfase φ',nf(Math.abs(d),1)+'°'],['cos φ',nf(Math.cos(v.phi),3)]);
+    $('zOut').innerHTML=rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
+    const res=Math.abs(d)<0.6&&(k==='RLC'||k==='P');let t;
+    if(res)t='<b>Resonancia:</b> las reactancias se compensan y el circuito se comporta como una resistencia. '+(k==='P'?'La intensidad total es mínima.':'La intensidad es máxima.');
+    else if(d>0)t='<b>Inductivo:</b> la intensidad va retrasada '+nf(d,1)+'° respecto de la tensión.';
+    else t='<b>Capacitivo:</b> la intensidad va adelantada '+nf(-d,1)+'° respecto de la tensión.';
+    if(k==='RLC'||k==='P')t+=' Resonancia a f<sub>0</sub> = '+nf(v.f0,1)+' Hz.';
+    if(k!=='P'&&!res)t+=' Fíjate en que '+(k==='RL'?'V<sub>R</sub> + V<sub>L</sub>':k==='RC'?'V<sub>R</sub> + V<sub>C</sub>':'V<sub>R</sub> + V<sub>L</sub> + V<sub>C</sub>')+' no suma '+v.V+' V: las tensiones se suman como vectores.';
+    $('tZ').innerHTML=t;}
   ['sR','sL','sC','sF','sV'].forEach(i=>$(i).addEventListener('input',()=>{out();redrawAll();}));out();
-  reg('cZ',()=>{const C=col(),v=vals(),ox=90,oy=150,m=Math.max(v.R,Math.abs(v.X),1),k=Math.min(6,440/v.R,125/Math.max(Math.abs(v.X),1),440/m),r=v.R*k,X=Math.max(-135,Math.min(135,v.X*k));x.clearRect(0,0,K.w,K.h);
-    ln(x,ox-20,oy,ox+560,oy,C.mu,1);ln(x,ox,10,ox,290,C.mu,1);
-    x.fillStyle=C.bg;x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+r,oy);x.lineTo(ox+r,oy-X);x.closePath();x.fill();
-    arr(x,ox,oy,ox+r,oy,C.work,5);if(Math.abs(X)>3)arr(x,ox+r,oy,ox+r,oy-X,v.X>0?C.hot:C.cold,5);arr(x,ox,oy,ox+r,oy-X,C.ink,4);
-    tx(x,'R',ox+r/2,oy+(X<0?-12:26),C.work,FM(16),'center');if(Math.abs(X)>16)tx(x,v.X>0?'X = X_L − X_C':'X = X_L − X_C (negativa)',ox+r+12,oy-X/2+5,v.X>0?C.hot:C.cold,FM(14));
-    tx(x,'Z',ox+r/2-12,oy-X/2+(X>=0?-10:22),C.ink,FM(17),'right');
-    if(Math.abs(v.phi)>.03){x.strokeStyle=C.ink;x.lineWidth=1.5;x.beginPath();x.arc(ox,oy,40,0,-Math.atan2(X,r),X>0);x.stroke();}
-    tx(x,'Triángulo de impedancias',ox+560,24,C.mu,F(14),'right');});
+  /* símbolos, dibujados en horizontal y centrados en (0,0) */
+  function sym(t,cx,cy,rot,C){x.save();x.translate(cx,cy);x.rotate(rot);x.strokeStyle=C.ink;x.lineWidth=2.5;
+    if(t==='R'){ln(x,-34,0,-18,0,C.ink,2.5);ln(x,18,0,34,0,C.ink,2.5);x.fillStyle=C.surf;x.fillRect(-18,-9,36,18);x.strokeStyle=C.work;x.strokeRect(-18,-9,36,18);}
+    if(t==='L'){ln(x,-34,0,-24,0,C.ink,2.5);ln(x,24,0,34,0,C.ink,2.5);x.strokeStyle=C.hot;x.beginPath();for(let i=0;i<4;i++)x.arc(-18+i*12,0,6,Math.PI,0);x.stroke();}
+    if(t==='C'){ln(x,-34,0,-5,0,C.ink,2.5);ln(x,5,0,34,0,C.ink,2.5);ln(x,-5,-14,-5,14,C.cold,3.5);ln(x,5,-14,5,14,C.cold,3.5);}
+    x.restore();
+    const lx=rot?cx+22:cx,ly=rot?cy+5:cy-20;tx(x,t,lx,ly,t==='R'?C.work:t==='L'?C.hot:C.cold,FM(15),rot?'left':'center');}
+  function source(cx,cy,C){x.fillStyle=C.surf;x.strokeStyle=C.ink;x.lineWidth=2.5;x.beginPath();x.arc(cx,cy,16,0,TAU);x.fill();x.stroke();
+    x.beginPath();for(let i=0;i<=20;i++){const a=-9+i*0.9,y=cy-5*Math.sin(i/20*TAU);i?x.lineTo(cx+a,y):x.moveTo(cx+a,y);}x.stroke();tx(x,'V',cx-34,cy+5,C.ink,FM(15),'center');}
+  reg('cZ',()=>{const C=col(),v=vals();x.clearRect(0,0,K.w,K.h);
+    /* esquema */
+    const L0=50,R0=300,T0=70,B0=260;
+    if(k==='P'){ln(x,L0,T0,270,T0,C.ink,2.5);ln(x,L0,B0,270,B0,C.ink,2.5);ln(x,L0,T0,L0,B0,C.ink,2.5);source(L0,(T0+B0)/2,C);
+      [['R',130],['L',200],['C',270]].forEach(([t,bx])=>{ln(x,bx,T0,bx,B0,C.ink,2.5);sym(t,bx,(T0+B0)/2,Math.PI/2,C);x.fillStyle=C.ink;x.beginPath();x.arc(bx,T0,3.5,0,TAU);x.arc(bx,B0,3.5,0,TAU);x.fill();});
+      tx(x,'Misma tensión en las tres ramas',160,305,C.mu,F(13),'center');}
+    else{const comps=k==='RL'?['R','L']:k==='RC'?['R','C']:['R','L','C'];ln(x,L0,T0,R0,T0,C.ink,2.5);ln(x,R0,T0,R0,B0,C.ink,2.5);ln(x,R0,B0,L0,B0,C.ink,2.5);ln(x,L0,B0,L0,T0,C.ink,2.5);source(L0,(T0+B0)/2,C);
+      comps.forEach((t,i)=>sym(t,L0+(R0-L0)*(i+1)/(comps.length+1),T0,0,C));arr(x,170,B0+18,130,B0+18,C.ink,2);tx(x,'I',150,B0+38,C.ink,FM(14),'center');
+      tx(x,'La misma intensidad por todos',175,312,C.mu,F(13),'center');}
+    /* fasores */
+    const ox=420,oy=165;ln(x,ox-10,oy,ox+280,oy,C.mu,1);ln(x,ox,oy-145,ox,oy+145,C.mu,1);
+    if(k==='P'){const m=Math.max(v.IR,v.IL,v.IC,v.I),s=140/m,a=v.IR*s,yl=v.IL*s,yc=v.IC*s,ty=(v.IC-v.IL)*s;
+      arr(x,ox,oy,ox+260,oy,C.mu,1.5);tx(x,'V (referencia)',ox+262,oy-8,C.mu,F(13),'right');
+      arr(x,ox,oy,ox+a,oy,C.work,4);arr(x,ox,oy,ox,oy+yl,C.hot,4);arr(x,ox,oy,ox,oy-yc,C.cold,4);
+      ln(x,ox+a,oy,ox+a,oy-ty,C.mu,1.5,[5,4]);arr(x,ox,oy,ox+a,oy-ty,C.ink,4.5);
+      tx(x,'I_R',ox+a/2,oy+20,C.work,FM(14),'center');tx(x,'I_L',ox+8,oy+yl-4,C.hot,FM(14));tx(x,'I_C',ox+8,oy-yc+14,C.cold,FM(14));tx(x,'I',ox+a+10,oy-ty+(ty>0?-6:16),C.ink,FM(16));}
+    else{const m=Math.max(v.VR,v.VL,v.VC,v.V),s=140/m,a=v.VR*s,yl=v.VL*s,yc=v.VC*s,ty=yl-yc;
+      arr(x,ox,oy,ox+260,oy,C.mu,1.5);tx(x,'I (referencia)',ox+262,oy-8,C.mu,F(13),'right');
+      arr(x,ox,oy,ox+a,oy,C.work,4);if(yl>1)arr(x,ox,oy,ox,oy-yl,C.hot,4);if(yc>1)arr(x,ox,oy,ox,oy+yc,C.cold,4);
+      ln(x,ox+a,oy,ox+a,oy-ty,C.mu,1.5,[5,4]);arr(x,ox,oy,ox+a,oy-ty,C.ink,4.5);
+      tx(x,'V_R',ox+a/2,oy+20,C.work,FM(14),'center');if(yl>1)tx(x,'V_L',ox+8,oy-yl+14,C.hot,FM(14));if(yc>1)tx(x,'V_C',ox+8,oy+yc-4,C.cold,FM(14));tx(x,'V',ox+a+10,oy-ty+(ty>0?-6:16),C.ink,FM(16));}
+    if(Math.abs(v.phi)>.03){x.strokeStyle=C.ink;x.lineWidth=1.5;x.beginPath();x.arc(ox,oy,34,0,k==='P'?v.phi:-v.phi,k==='P'?v.phi<0:v.phi>0);x.stroke();}
+    tx(x,'Diagrama de fasores',ox+280,22,C.mu,F(13),'right');});
 })();
 
 /* ---------- 8. Autoevaluación ---------- */
@@ -895,6 +959,8 @@ function redrawAll(){W.forEach(o=>o.draw(RM.matches?2.2:(performance.now()-T0)/1
   ['Una señal tiene una frecuencia de 60 Hz. ¿Cuál es su periodo?',['60 s','≈ 16,7 ms','≈ 377 ms','20 ms'],1,'T = 1/f = 1/60 ≈ 0,0167 s = 16,7 ms. (20 ms corresponde a 50 Hz.)'],
   ['En una bobina ideal conectada a alterna, la intensidad…',['va en fase con la tensión','va 90° adelantada','va 90° retrasada','no circula'],2,'La autoinducción se opone a los cambios de corriente: la intensidad queda 90° retrasada.'],
   ['Si se duplica la frecuencia, la reactancia de un condensador…',['se duplica','se reduce a la mitad','no cambia','se cuadruplica'],1,'X<sub>C</sub> = 1/(2πfC): es inversamente proporcional a f.'],
+  ['Un circuito RL en serie tiene R = 30 Ω y X<sub>L</sub> = 40 Ω. ¿Cuánto vale su impedancia?',['70 Ω','10 Ω','50 Ω','1 200 Ω'],2,'Z = √(R² + X<sub>L</sub>²) = √(900 + 1 600) = 50 Ω. Las oposiciones no se suman sin más: están desfasadas 90°.'],
+  ['En un circuito RLC en paralelo, ¿qué magnitud es la misma en todas las ramas?',['La intensidad','La tensión','La impedancia','La potencia'],1,'Todas las ramas están conectadas a los mismos dos puntos: reciben la misma tensión. Lo que cambia es la intensidad de cada rama.'],
   ['Un receptor consume P = 1 600 W y Q = 1 200 VAr. ¿Cuánto vale su factor de potencia?',['0,6','0,75','0,8','1,33'],2,'S = √(1 600² + 1 200²) = 2 000 VA; cos φ = P/S = 1 600/2 000 = 0,8.'],
   ['¿Para qué se conecta un condensador en paralelo con un motor?',['Para aumentar la potencia útil','Para mejorar el factor de potencia','Para subir la tensión','Para frenarlo'],1,'Compensa la reactiva inductiva: baja Q, S y la intensidad de línea, con la misma P.']];
   const box=$('quiz');let ok=0,done=0;
