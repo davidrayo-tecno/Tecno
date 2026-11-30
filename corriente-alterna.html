@@ -384,8 +384,8 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
     <ol>
       <li><a href="#monotri">La corriente alterna</a></li>
       <li><a href="#parametros">Parámetros y fasores</a></li>
-      <li><a href="#potencias">Balance de potencias</a></li>
       <li><a href="#ohm">Ley de Ohm en alterna</a></li>
+      <li><a href="#potencias">Balance de potencias</a></li>
       <li><a href="#resumen">Resumen y autoevaluación</a></li>
     </ol>
     <div class="tools">
@@ -443,9 +443,95 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
 </section>
 
 <!-- ===================== 3 ===================== -->
+<section id="ohm">
+  <h2><span class="n">3</span>La ley de Ohm en corriente alterna</h2>
+  <p>En corriente continua lo único que limita la corriente de un circuito es su resistencia. En alterna aparecen además las <strong>bobinas</strong> y los <strong>condensadores</strong>, que también se oponen al paso de la corriente, pero de otra manera. Por eso hacen falta dos conceptos nuevos.</p>
+  <p class="def">La <strong>impedancia</strong> (Z) es la oposición total que presenta un circuito al paso de la corriente alterna. Se mide en ohmios (Ω) y reúne el efecto de las resistencias, las bobinas y los condensadores.</p>
+  <p class="def">La <strong>reactancia</strong> (X) es la oposición que presentan las bobinas y los condensadores. También se mide en ohmios, pero a diferencia de la resistencia no convierte energía en calor: la almacena y la devuelve en cada ciclo. Depende de la frecuencia y provoca un desfase entre tensión e intensidad. Hay dos tipos: la <strong>reactancia inductiva</strong> (X<sub>L</sub>), de las bobinas, y la <strong>reactancia capacitiva</strong> (X<sub>C</sub>), de los condensadores.</p>
+  <p>Con la impedancia, la ley de Ohm se sigue cumpliendo. Se aplica con valores máximos o con valores eficaces, sin mezclarlos:</p>
+  <div class="f">V<sub>máx</sub> = Z · I<sub>máx</sub> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>ef</sub> = Z · I<sub>ef</sub></div>
+
+  <h3>¿Por qué hay bobinas y condensadores en los circuitos de alterna?</h3>
+  <p>Algunos están puestos a propósito y otros forman parte de los propios aparatos:</p>
+  <ul>
+    <li><b>Bobinas (inductancias):</b> cualquier cable enrollado es una bobina. Las llevan los <b>motores</b>, los <b>transformadores</b>, los electroimanes, los relés y contactores, las reactancias de los fluorescentes y las cocinas de inducción. Como estos aparatos están en casi todas las instalaciones, la mayoría de los circuitos reales son <b>inductivos</b>.</li>
+    <li><b>Condensadores:</b> se añaden para <b>corregir el factor de potencia</b> de las instalaciones con motores, para <b>arrancar</b> los motores monofásicos y para <b>filtrar</b> señales en fuentes de alimentación y aparatos electrónicos. Las líneas largas también se comportan en parte como condensadores.</li>
+  </ul>
+
+  <h3>Efectos que producen</h3>
+  <ul class="pw">
+    <li><b>Se oponen a la corriente</b><small>según la frecuencia</small>La bobina frena más cuanto mayor es la frecuencia; el condensador, cuanto menor es. En continua (f = 0) la bobina es como un cable y el condensador corta la corriente.</li>
+    <li><b>Desfasan la intensidad</b><small>±90° respecto de la tensión</small>En una bobina la intensidad va retrasada; en un condensador, adelantada. En un circuito real el desfase queda entre −90° y +90°.</li>
+    <li><b>Almacenan y devuelven energía</b><small>potencia reactiva</small>La bobina guarda energía en su campo magnético y el condensador en su campo eléctrico, y la devuelven a la red cada medio ciclo. Esa energía que va y viene es la potencia reactiva del apartado 4.</li>
+    <li><b>Sus efectos son opuestos</b><small>se compensan</small>Lo que retrasa una bobina lo adelanta un condensador. Por eso un condensador corrige el factor de potencia de un motor y, si las dos reactancias se igualan, hay resonancia.</li>
+  </ul>
+
+  <h3>Reactancia inductiva: la bobina</h3>
+  <p>Una bobina es un conductor arrollado. Cuando la corriente que la recorre cambia, cambia también su campo magnético y se induce en ella una tensión que se opone a ese cambio: es la <strong>autoinducción</strong>. Cuanto más rápido varía la corriente (más frecuencia), más se opone la bobina. Su oposición crece con la frecuencia y con el coeficiente de autoinducción L, que se mide en henrios (H):</p>
+  <div class="f">X<sub>L</sub> = ω · L = 2π · f · L<span>La intensidad queda <b>90° retrasada</b> respecto de la tensión.</span></div>
+
+  <h3>Reactancia capacitiva: el condensador</h3>
+  <p>Un condensador son dos placas conductoras separadas por un aislante (dieléctrico). Almacena carga: su capacidad es C = Q/V, en faradios (F). En alterna no hay corriente que atraviese el aislante, pero el condensador se carga y se descarga en cada ciclo, y esa carga y descarga es una corriente en el circuito. Cuanto más rápido ocurre (más frecuencia), más corriente deja pasar, es decir, menos se opone:</p>
+  <div class="f">X<sub>C</sub> = 1 / (ω · C) = 1 / (2π · f · C)<span>La intensidad queda <b>90° adelantada</b> respecto de la tensión.</span></div>
+
+  <p>Mueve los deslizadores para ver cómo cambian las dos reactancias con la frecuencia:</p>
+  <div class="viz" id="vXf">
+    <canvas id="cXf" aria-label="Reactancia inductiva y capacitiva en función de la frecuencia"></canvas>
+    <div class="ctl">
+      <label><span>L <output id="oXL"></output></span><input type="range" id="sXL" min="10" max="500" step="10" value="200"></label>
+      <label><span>C <output id="oXC"></output></span><input type="range" id="sXC" min="10" max="500" step="10" value="100"></label>
+      <label><span>f <output id="oXF"></output></span><input type="range" id="sXF" min="5" max="200" step="1" value="50"></label>
+    </div>
+    <dl class="out" id="xfOut"></dl>
+    <p class="cap" id="tXf"></p>
+  </div>
+
+  <p>Compara cómo quedan la tensión y la intensidad en cada componente:</p>
+  <div class="viz" id="vEl">
+    <div class="seg" role="group" aria-label="Componente">
+      <button type="button" data-e="R" aria-pressed="true">Resistencia</button>
+      <button type="button" data-e="L" aria-pressed="false">Bobina</button>
+      <button type="button" data-e="C" aria-pressed="false">Condensador</button>
+    </div>
+    <canvas id="cEl" aria-label="Tensión e intensidad en el componente elegido"></canvas>
+    <p class="cap" id="tEl"></p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Componente</th><th>Oposición a la corriente</th><th>Desfase de i respecto de v</th></tr></thead>
+    <tbody>
+      <tr><td>Resistencia (R)</td><td>R, no depende de la frecuencia</td><td>En fase (0°)</td></tr>
+      <tr><td>Bobina (L, en henrios)</td><td>Reactancia inductiva X<sub>L</sub> = ω · L, crece con la frecuencia</td><td>Retrasada 90°</td></tr>
+      <tr><td>Condensador (C, en faradios)</td><td>Reactancia capacitiva X<sub>C</sub> = 1/(ω · C), baja con la frecuencia</td><td>Adelantada 90°</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Circuito RLC en serie</h3>
+  <p>Con los tres componentes en serie, sus oposiciones no se suman sin más: R está «en el eje real» y las reactancias en el imaginario, con signos opuestos. Se forma el <strong>triángulo de impedancias</strong>:</p>
+  <div class="f">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) &nbsp;&nbsp;|&nbsp;&nbsp; cos φ = R/Z &nbsp;&nbsp;|&nbsp;&nbsp; φ = arc cos (R/Z)</div>
+  <div class="viz" id="vRLC">
+    <canvas id="cZ" aria-label="Triángulo de impedancias del circuito"></canvas>
+    <div class="ctl">
+      <label><span>R  <output id="oR"></output></span><input type="range" id="sR" min="1" max="200" step="1" value="40"></label>
+      <label><span>L  <output id="oL"></output></span><input type="range" id="sL" min="0" max="500" step="5" value="200"></label>
+      <label><span>C  <output id="oC"></output></span><input type="range" id="sC" min="5" max="500" step="5" value="100"></label>
+      <label><span>f  <output id="oF"></output></span><input type="range" id="sF" min="10" max="200" step="1" value="50"></label>
+      <label><span>V<sub>ef</sub>  <output id="oV"></output></span><input type="range" id="sV" min="10" max="400" step="5" value="230"></label>
+    </div>
+    <dl class="out" id="zOut"></dl>
+    <p class="cap" id="tZ"></p>
+  </div>
+  <ul>
+    <li><b>Inductivo</b> si X<sub>L</sub> &gt; X<sub>C</sub>: la intensidad va retrasada.</li>
+    <li><b>Capacitivo</b> si X<sub>C</sub> &gt; X<sub>L</sub>: la intensidad va adelantada.</li>
+    <li><b>Resistivo</b> si X<sub>L</sub> = X<sub>C</sub>: es la <em>resonancia</em>. Z = R es mínima y la intensidad, máxima. Ocurre a la frecuencia f<sub>0</sub> = 1/(2π√(L·C)). Prueba a buscarla con el deslizador de f.</li>
+  </ul>
+  <p>El desfase que provocan bobinas y condensadores tiene una consecuencia importante: no toda la potencia que llega al circuito se aprovecha. Es lo que se estudia en el apartado siguiente.</p>
+</section>
+
+
+<!-- ===================== 4 ===================== -->
 <section id="potencias">
-  <h2><span class="n">3</span>Balance de potencias</h2>
-  <p>En alterna, la potencia que «sale» del enchufe no se convierte entera en trabajo. Como tensión e intensidad pueden estar desfasadas, se distinguen tres potencias.</p>
+  <h2><span class="n">4</span>Balance de potencias</h2>
+  <p>En alterna, la potencia que «sale» del enchufe no se convierte entera en trabajo. Como las bobinas y los condensadores desfasan la intensidad respecto de la tensión (apartado 3), se distinguen tres potencias.</p>
   <ul class="pw">
     <li><b>Potencia activa · P</b><small>P = V · I · cos φ &nbsp;[W]</small>La que se transforma de verdad en calor, luz o trabajo mecánico. Es la que se paga y la que cuenta para el rendimiento.</li>
     <li><b>Potencia reactiva · Q</b><small>Q = V · I · sen φ &nbsp;[VAr]</small>La que necesitan bobinas y condensadores para crear sus campos magnéticos o eléctricos. Va y viene entre la red y el receptor sin hacer trabajo útil.</li>
@@ -481,59 +567,13 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
   </div>
 </section>
 
-<!-- ===================== 4 ===================== -->
-<section id="ohm">
-  <h2><span class="n">4</span>La ley de Ohm en corriente alterna</h2>
-  <p>La ley de Ohm se sigue cumpliendo, pero la «resistencia» se sustituye por la <strong>impedancia</strong> Z, que también se mide en ohmios. Se puede aplicar con valores máximos o con valores eficaces, sin mezclarlos:</p>
-  <div class="f">V<sub>máx</sub> = Z · I<sub>máx</sub> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>ef</sub> = Z · I<sub>ef</sub></div>
-  <p>Cada uno de los tres componentes básicos se comporta de una forma distinta. Elige uno para ver cómo quedan su tensión y su intensidad:</p>
-  <div class="viz" id="vEl">
-    <div class="seg" role="group" aria-label="Componente">
-      <button type="button" data-e="R" aria-pressed="true">Resistencia</button>
-      <button type="button" data-e="L" aria-pressed="false">Bobina</button>
-      <button type="button" data-e="C" aria-pressed="false">Condensador</button>
-    </div>
-    <canvas id="cEl" aria-label="Tensión e intensidad en el componente elegido"></canvas>
-    <p class="cap" id="tEl"></p>
-  </div>
-  <div class="tbl"><table>
-    <thead><tr><th>Componente</th><th>Oposición a la corriente</th><th>Desfase de i respecto de v</th></tr></thead>
-    <tbody>
-      <tr><td>Resistencia (R)</td><td>R, no depende de la frecuencia</td><td>En fase (0°)</td></tr>
-      <tr><td>Bobina (L, en henrios)</td><td>Reactancia inductiva X<sub>L</sub> = ω · L, crece con la frecuencia</td><td>Retrasada 90°</td></tr>
-      <tr><td>Condensador (C, en faradios)</td><td>Reactancia capacitiva X<sub>C</sub> = 1/(ω · C), baja con la frecuencia</td><td>Adelantada 90°</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note"><b>¿Por qué?</b> La bobina se opone a los cambios de corriente por autoinducción, y cuanto más rápidos son esos cambios (más frecuencia), más se opone. El condensador se carga y se descarga en cada ciclo, y cuanto más rápido ocurre, más corriente deja pasar. En continua (f = 0) la bobina es un cable y el condensador, un circuito abierto. La capacidad de un condensador es C = Q/V: la carga que almacena por cada voltio.</p>
-  <h3>Circuito RLC en serie</h3>
-  <p>Con los tres componentes en serie, sus oposiciones no se suman sin más: R está «en el eje real» y las reactancias en el imaginario, con signos opuestos. Se forma el <strong>triángulo de impedancias</strong>:</p>
-  <div class="f">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) &nbsp;&nbsp;|&nbsp;&nbsp; cos φ = R/Z &nbsp;&nbsp;|&nbsp;&nbsp; φ = arc cos (R/Z)</div>
-  <div class="viz" id="vRLC">
-    <canvas id="cZ" aria-label="Triángulo de impedancias del circuito"></canvas>
-    <div class="ctl">
-      <label><span>R  <output id="oR"></output></span><input type="range" id="sR" min="1" max="200" step="1" value="40"></label>
-      <label><span>L  <output id="oL"></output></span><input type="range" id="sL" min="0" max="500" step="5" value="200"></label>
-      <label><span>C  <output id="oC"></output></span><input type="range" id="sC" min="5" max="500" step="5" value="100"></label>
-      <label><span>f  <output id="oF"></output></span><input type="range" id="sF" min="10" max="200" step="1" value="50"></label>
-      <label><span>V<sub>ef</sub>  <output id="oV"></output></span><input type="range" id="sV" min="10" max="400" step="5" value="230"></label>
-    </div>
-    <dl class="out" id="zOut"></dl>
-    <p class="cap" id="tZ"></p>
-  </div>
-  <ul>
-    <li><b>Inductivo</b> si X<sub>L</sub> &gt; X<sub>C</sub>: la intensidad va retrasada.</li>
-    <li><b>Capacitivo</b> si X<sub>C</sub> &gt; X<sub>L</sub>: la intensidad va adelantada.</li>
-    <li><b>Resistivo</b> si X<sub>L</sub> = X<sub>C</sub>: es la <em>resonancia</em>. Z = R es mínima y la intensidad, máxima. Ocurre a la frecuencia f<sub>0</sub> = 1/(2π√(L·C)). Prueba a buscarla con el deslizador de f.</li>
-  </ul>
-</section>
-
 <!-- ===================== 8 ===================== -->
 <section id="resumen">
   <h2><span class="n">5</span>Resumen y autoevaluación</h2>
   <div class="sumgrid">
     <div><h3>Señal</h3><p>f = 1/T · ω = 2πf<br>V<sub>ef</sub> = V<sub>máx</sub>/√2<br>v = V<sub>máx</sub> sen(ωt)</p></div>
-    <div><h3>Potencias</h3><p>P = VI cos φ · Q = VI sen φ<br>S = VI = √(P² + Q²)<br>cos φ = P/S</p></div>
     <div><h3>Impedancias</h3><p>X<sub>L</sub> = ωL · X<sub>C</sub> = 1/(ωC)<br>Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)<br>V = Z · I &nbsp;·&nbsp; cos φ = R/Z</p></div>
+    <div><h3>Potencias</h3><p>P = VI cos φ · Q = VI sen φ<br>S = VI = √(P² + Q²)<br>cos φ = P/S</p></div>
   </div>
   <h3 id="test">Ponte a prueba</h3>
   <p>Elige una respuesta en cada pregunta. Verás al momento si es correcta y por qué.</p>
@@ -809,6 +849,26 @@ function redrawAll(){W.forEach(o=>o.draw(RM.matches?2.2:(performance.now()-T0)/1
     arr(x,ox,cy,ox+R*Math.cos(a),vy,C.cold,4);arr(x,ox,cy,ox+Ri*Math.cos(b),iy,C.hot,4);x.fillStyle=C.cold;x.beginPath();x.arc(pen,vy,5,0,TAU);x.fill();x.fillStyle=C.hot;x.beginPath();x.arc(pen,iy,5,0,TAU);x.fill();
     tx(x,'v',gx+gw-80,20,C.cold,FM(16));tx(x,'i',gx+gw-40,20,C.hot,FM(16));
     tx(x,e==='R'?'φ = 0°':e==='L'?'i retrasada 90°':'i adelantada 90°',ox,250,C.ink,F(15,600),'center');});
+})();
+
+/* ---------- Reactancias frente a la frecuencia ---------- */
+(function(){const K=canvas('cXf',720,300),x=K.x;
+  function vals(){const L=+$('sXL').value/1000,C=+$('sXC').value*1e-6,f=+$('sXF').value;return{L,C,f,XL:TAU*f*L,XC:1/(TAU*f*C),f0:1/(TAU*Math.sqrt(L*C))};}
+  function out(){const v=vals();$('oXL').textContent=nf(v.L*1000,0)+' mH';$('oXC').textContent=nf(v.C*1e6,0)+' µF';$('oXF').textContent=v.f+' Hz';
+    $('xfOut').innerHTML=[['X<sub>L</sub> = 2πfL',nf(v.XL,1)+' Ω'],['X<sub>C</sub> = 1/(2πfC)',nf(v.XC,1)+' Ω'],['Se igualan en',nf(v.f0,1)+' Hz']].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
+    $('tXf').innerHTML=Math.abs(v.XL-v.XC)<Math.max(1,v.XL*0.03)?'<b>Las dos reactancias son iguales:</b> sus efectos se anulan (resonancia).':v.XL>v.XC?'A '+v.f+' Hz domina la <b>bobina</b> (X<sub>L</sub> &gt; X<sub>C</sub>). Sube la frecuencia y X<sub>L</sub> crece todavía más.':'A '+v.f+' Hz domina el <b>condensador</b> (X<sub>C</sub> &gt; X<sub>L</sub>). Baja la frecuencia y X<sub>C</sub> se dispara.';}
+  ['sXL','sXC','sXF'].forEach(i=>$(i).addEventListener('input',()=>{out();redrawAll();}));out();
+  reg('cXf',()=>{const C=col(),v=vals(),gx=70,gy=255,gw=610,gh=220,fM=200,yM=300,X=f=>gx+f/fM*gw,Y=r=>gy-Math.min(r,yM)/yM*gh;x.clearRect(0,0,K.w,K.h);
+    ln(x,gx,gy,gx+gw+10,gy,C.mu,1);ln(x,gx,gy,gx,gy-gh-14,C.mu,1);
+    for(let f=0;f<=fM;f+=50){ln(x,X(f),gy,X(f),gy+5,C.mu,1);tx(x,f+'',X(f),gy+22,C.mu,F(13),'center');}
+    for(let r=0;r<=yM;r+=100){ln(x,gx-5,Y(r),gx,Y(r),C.mu,1);tx(x,r+'',gx-9,Y(r)+4,C.mu,F(13),'right');}
+    tx(x,'f (Hz)',gx+gw+8,gy-8,C.mu,F(13),'right');tx(x,'X (Ω)',gx+6,24,C.mu,F(13));
+    x.save();x.beginPath();x.rect(gx,gy-gh-2,gw+2,gh+2);x.clip();
+    curve(x,gx,gw,i=>Y(TAU*(i/gw*fM)*v.L),C.hot,3.5);curve(x,gx,gw,i=>{const f=Math.max(.5,i/gw*fM);return Y(1/(TAU*f*v.C));},C.cold,3.5);x.restore();
+    if(v.f0<=fM){const r=TAU*v.f0*v.L;x.fillStyle=C.ink;x.beginPath();x.arc(X(v.f0),Y(r),5,0,TAU);x.fill();tx(x,'resonancia',X(v.f0)+8,Y(r)-8,C.ink,F(13,600));}
+    ln(x,X(v.f),gy,X(v.f),gy-gh,C.ink,1.5,[5,5]);
+    x.fillStyle=C.hot;x.beginPath();x.arc(X(v.f),Y(v.XL),6,0,TAU);x.fill();x.fillStyle=C.cold;x.beginPath();x.arc(X(v.f),Y(v.XC),6,0,TAU);x.fill();
+    tx(x,'X_L (bobina)',gx+gw-4,Y(TAU*fM*v.L)+(TAU*fM*v.L>yM*0.9?20:-10),C.hot,FM(14),'right');{const fx=Math.min(190,Math.max(6,1/(TAU*v.C*yM*0.75)));tx(x,'X_C (condensador)',X(fx)+12,Y(1/(TAU*fx*v.C))-6,C.cold,FM(14));}});
 })();
 
 /* ---------- RLC en serie ---------- */
