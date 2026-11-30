@@ -213,6 +213,7 @@ details.prob > summary::after{margin-left:auto}
 
 .toc .tools a.tool-link{font-size:14px;color:var(--muted);padding:6px 10px;border-radius:6px;text-decoration:none}
 .toc .tools a.tool-link:hover{color:var(--ink);background:var(--surface)}
+.toc .tools a.tool-link::before{content:none}
 .units .tnum{display:inline-block;min-width:76px;font-size:14px;font-weight:700;color:var(--brand);margin-right:4px}
 .units li.sep{border-top:1px solid var(--line);margin:6px 4px;padding-top:4px;font-size:12px;color:var(--muted);padding-left:8px}
 /* ---------- Pie ---------- */
@@ -359,6 +360,7 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
       <ul class="quick">
         <li><a class="primary" href="#monotri">Empezar la unidad</a></li>
         <li><a href="corriente-alterna-presentacion.html">Presentación interactiva</a></li>
+        <li><a href="corriente-alterna-problemas.html">Problemas resueltos</a></li>
       </ul>
     </div>
     <figure aria-label="Tensión senoidal">
@@ -385,8 +387,10 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
       <li><a href="#parametros">Parámetros y fasores</a></li>
       <li><a href="#ohm">Ley de Ohm en alterna</a></li>
       <li><a href="#potencias">Balance de potencias</a></li>
+      <li><a href="#ir-problemas">Problemas</a></li>
     </ol>
     <div class="tools">
+      <a class="tool-link" href="corriente-alterna-problemas.html">Ir a los problemas</a>
       <a class="tool-link" href="corriente-alterna-presentacion.html">Presentación interactiva</a>
       <button type="button" data-act="print">Imprimir o guardar en PDF</button>
     </div>
@@ -588,6 +592,20 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
     <dl class="out" id="cpOut"></dl>
     <p class="err" id="cpErr"></p>
   </div>
+</section>
+
+<section id="ir-problemas">
+  <h2><span class="n">5</span>Problemas</h2>
+  <p>Los problemas resueltos de esta unidad están en su propia página: <span data-progress="corriente-alterna-problemas.html" data-total="34">34 problemas</span>, ordenados en seis bloques.</p>
+  <ol>
+    <li><a href="corriente-alterna-problemas.html#bloque1">Parámetros de la onda senoidal</a>: valor máximo, eficaz, pulsación, frecuencia y fase.</li>
+    <li><a href="corriente-alterna-problemas.html#bloque2">Datos de una gráfica senoidal</a>: leer la onda y escribir su expresión.</li>
+    <li><a href="corriente-alterna-problemas.html#bloque3">Datos de un diagrama de Fresnel</a>: de los fasores a las formas polar, binómica y temporal.</li>
+    <li><a href="corriente-alterna-problemas.html#bloque4">La señal en función del tiempo</a>: valores instantáneos y desfases.</li>
+    <li><a href="corriente-alterna-problemas.html#bloque5">Forma polar y forma binómica</a>: conversiones y operaciones.</li>
+    <li><a href="corriente-alterna-problemas.html#bloque6">Cálculo de impedancias</a>: reactancias, circuitos RL, RC, RLC y asociaciones.</li>
+  </ol>
+  <p><a class="tool-link" style="display:inline-block;background:var(--brand);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none" href="corriente-alterna-problemas.html">Ir a los problemas de corriente alterna</a></p>
 </section>
 
 </main>
