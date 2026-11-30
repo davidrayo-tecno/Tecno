@@ -359,7 +359,6 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
       <ul class="quick">
         <li><a class="primary" href="#monotri">Empezar la unidad</a></li>
         <li><a href="corriente-alterna-presentacion.html">Presentación interactiva</a></li>
-        <li><a href="#test">Ponte a prueba</a></li>
       </ul>
     </div>
     <figure aria-label="Tensión senoidal">
@@ -386,7 +385,6 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
       <li><a href="#parametros">Parámetros y fasores</a></li>
       <li><a href="#ohm">Ley de Ohm en alterna</a></li>
       <li><a href="#potencias">Balance de potencias</a></li>
-      <li><a href="#resumen">Resumen y autoevaluación</a></li>
     </ol>
     <div class="tools">
       <a class="tool-link" href="corriente-alterna-presentacion.html">Presentación interactiva</a>
@@ -592,19 +590,6 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
   </div>
 </section>
 
-<!-- ===================== 8 ===================== -->
-<section id="resumen">
-  <h2><span class="n">5</span>Resumen y autoevaluación</h2>
-  <div class="sumgrid">
-    <div><h3>Señal</h3><p>f = 1/T · ω = 2πf<br>V<sub>ef</sub> = V<sub>máx</sub>/√2<br>v = V<sub>máx</sub> sen(ωt)</p></div>
-    <div><h3>Impedancias</h3><p>X<sub>L</sub> = ωL · X<sub>C</sub> = 1/(ωC)<br>Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)<br>V = Z · I &nbsp;·&nbsp; cos φ = R/Z</p></div>
-    <div><h3>Potencias</h3><p>P = VI cos φ · Q = VI sen φ<br>S = VI = √(P² + Q²)<br>cos φ = P/S</p></div>
-  </div>
-  <h3 id="test">Ponte a prueba</h3>
-  <p>Elige una respuesta en cada pregunta. Verás al momento si es correcta y por qué.</p>
-  <div id="quiz"></div>
-  <p class="score" id="qScore" aria-live="polite"></p>
-</section>
 </main>
 </div>
 
@@ -951,26 +936,6 @@ function redrawAll(){W.forEach(o=>o.draw(RM.matches?2.2:(performance.now()-T0)/1
       tx(x,'V_R',ox+a/2,oy+20,C.work,FM(14),'center');if(yl>1)tx(x,'V_L',ox+8,oy-yl+14,C.hot,FM(14));if(yc>1)tx(x,'V_C',ox+8,oy+yc-4,C.cold,FM(14));tx(x,'V',ox+a+10,oy-ty+(ty>0?-6:16),C.ink,FM(16));}
     if(Math.abs(v.phi)>.03){x.strokeStyle=C.ink;x.lineWidth=1.5;x.beginPath();x.arc(ox,oy,34,0,k==='P'?v.phi:-v.phi,k==='P'?v.phi<0:v.phi>0);x.stroke();}
     tx(x,'Diagrama de fasores',ox+280,22,C.mu,F(13),'right');});
-})();
-
-/* ---------- 8. Autoevaluación ---------- */
-(function(){const Q=[
-  ['Un voltímetro marca 230 V en una red alterna. ¿Cuál es el valor máximo de la tensión?',['230 V','≈ 163 V','≈ 325 V','460 V'],2,'Los aparatos miden valores eficaces: V<sub>máx</sub> = 230 · √2 ≈ 325 V.'],
-  ['Una señal tiene una frecuencia de 60 Hz. ¿Cuál es su periodo?',['60 s','≈ 16,7 ms','≈ 377 ms','20 ms'],1,'T = 1/f = 1/60 ≈ 0,0167 s = 16,7 ms. (20 ms corresponde a 50 Hz.)'],
-  ['En una bobina ideal conectada a alterna, la intensidad…',['va en fase con la tensión','va 90° adelantada','va 90° retrasada','no circula'],2,'La autoinducción se opone a los cambios de corriente: la intensidad queda 90° retrasada.'],
-  ['Si se duplica la frecuencia, la reactancia de un condensador…',['se duplica','se reduce a la mitad','no cambia','se cuadruplica'],1,'X<sub>C</sub> = 1/(2πfC): es inversamente proporcional a f.'],
-  ['Un circuito RL en serie tiene R = 30 Ω y X<sub>L</sub> = 40 Ω. ¿Cuánto vale su impedancia?',['70 Ω','10 Ω','50 Ω','1 200 Ω'],2,'Z = √(R² + X<sub>L</sub>²) = √(900 + 1 600) = 50 Ω. Las oposiciones no se suman sin más: están desfasadas 90°.'],
-  ['En un circuito RLC en paralelo, ¿qué magnitud es la misma en todas las ramas?',['La intensidad','La tensión','La impedancia','La potencia'],1,'Todas las ramas están conectadas a los mismos dos puntos: reciben la misma tensión. Lo que cambia es la intensidad de cada rama.'],
-  ['Un receptor consume P = 1 600 W y Q = 1 200 VAr. ¿Cuánto vale su factor de potencia?',['0,6','0,75','0,8','1,33'],2,'S = √(1 600² + 1 200²) = 2 000 VA; cos φ = P/S = 1 600/2 000 = 0,8.'],
-  ['¿Para qué se conecta un condensador en paralelo con un motor?',['Para aumentar la potencia útil','Para mejorar el factor de potencia','Para subir la tensión','Para frenarlo'],1,'Compensa la reactiva inductiva: baja Q, S y la intensidad de línea, con la misma P.']];
-  const box=$('quiz');let ok=0,done=0;
-  Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
-    d.innerHTML='<p>'+(i+1)+'. '+q[0]+'</p>'+q[1].map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> <span>'+o+'</span></label>').join('')+'<p class="fb" hidden></p>';
-    box.appendChild(d);
-    d.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{
-      const j=+inp.value,right=j===q[2];d.querySelectorAll('label').forEach((l,k)=>{l.classList.toggle('ok',k===q[2]);l.classList.toggle('ko',k===j&&!right);});
-      d.querySelectorAll('input').forEach(n=>n.disabled=true);const fb=d.querySelector('.fb');fb.hidden=false;fb.innerHTML=(right?'<b>¡Correcto!</b> ':'<b>No es esa.</b> ')+q[3];
-      done++;if(right)ok++;$('qScore').textContent='Llevas '+ok+' de '+done+' correctas'+(done===Q.length?(ok===Q.length?'. ¡Pleno!':'. Repasa los apartados de las que has fallado.'):'.');}));});
 })();
 
 requestAnimationFrame(loop);
