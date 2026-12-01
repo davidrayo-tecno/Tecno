@@ -22,7 +22,7 @@
       renombrar: 'Nuevo nombre:', nombreUsado: 'Ya hay un objeto con ese nombre.', salir: 'Tienes cambios sin guardar.',
       unDisfraz: 'Un objeto necesita al menos un disfraz.', unFondo: 'El escenario necesita al menos un fondo.',
       soloEscenario: 'El escenario no tiene posición ni tamaño', resultado: 'Resultado',
-      practicas: 'Prácticas', practica: 'Práctica', capturar: 'Capturar práctica', capTit: 'Captura de la práctica', capNombre: 'Nombre y apellidos', capBoton: 'Descargar captura', capAlumno: 'Alumno/a', capFecha: 'Fecha', elegirPractica: 'Elige una práctica', reto: '⭐ Reto extra:',
+      practicas: 'Prácticas', practica: 'Práctica', capturar: 'Capturar práctica', capTit: 'Captura de la práctica', capNombre: 'Nombre y apellidos', capBoton: 'Grabar y descargar captura', capAlumno: 'Alumno/a', capFecha: 'Fecha', capGrabando: 'Grabando la escena…', capTerminar: 'Terminar', capEscena: 'Escena (se reproduce en bucle)', capCodigo: 'Código del programa', elegirPractica: 'Elige una práctica', reto: '⭐ Reto extra:',
       ayuda1: '💡 Ayuda 1', ayuda2: '💡 Ayuda 2', ayuda3: '🆘 Ayuda 3', primero1: 'Primero abre la ayuda 1.', primero2: 'Primero abre la ayuda 2.',
       nota0: 'Intenta resolverla sin ayuda. Si usas una ayuda, quedará anotado en tu proyecto.', nota1: 'Has usado 1 ayuda: quedará anotado en tu proyecto.',
       nota2: 'Has usado 2 ayudas: quedará anotado en tu proyecto.', nota3: 'Has usado 3 ayudas: quedará anotado en tu proyecto.',
@@ -44,7 +44,7 @@
       renombrar: 'New name:', nombreUsado: 'There is already a sprite with that name.', salir: 'You have unsaved changes.',
       unDisfraz: 'A sprite needs at least one costume.', unFondo: 'The stage needs at least one backdrop.',
       soloEscenario: 'The stage has no position or size', resultado: 'Result',
-      practicas: 'Activities', practica: 'Activity', capturar: 'Capture activity', capTit: 'Activity capture', capNombre: 'Full name', capBoton: 'Download capture', capAlumno: 'Student', capFecha: 'Date', elegirPractica: 'Choose an activity', reto: '⭐ Extra challenge:',
+      practicas: 'Activities', practica: 'Activity', capturar: 'Capture activity', capTit: 'Activity capture', capNombre: 'Full name', capBoton: 'Download capture', capAlumno: 'Student', capFecha: 'Date', capGrabando: 'Recording the stage…', capTerminar: 'Stop', capEscena: 'Stage (plays in a loop)', capCodigo: 'Program code', elegirPractica: 'Choose an activity', reto: '⭐ Extra challenge:',
       ayuda1: '💡 Help 1', ayuda2: '💡 Help 2', ayuda3: '🆘 Help 3', primero1: 'Open help 1 first.', primero2: 'Open help 2 first.',
       nota0: 'Try to solve it without help. If you use a help, it will be recorded in your project.', nota1: 'You have used 1 help: it will be recorded in your project.',
       nota2: 'You have used 2 helps: it will be recorded in your project.', nota3: 'You have used 3 helps: it will be recorded in your project.',
@@ -840,29 +840,112 @@
       campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') enviar(); });
     });
   }
+  var DURACION_CAPTURA = 20000;
+  /* Texto del programa, en el mismo orden que se ve en el editor */
+  function valorArgumento(b, a, vars) {
+    var nombre = a[0], tipo = a[1], v;
+    if (tipo === 'var') {
+      var id = b.fields && b.fields[nombre], vr = vars.filter(function (x) { return x.id === id; })[0];
+      return vr ? vr.nombre : String(id || '');
+    }
+    if (tipo === 'menu') {
+      v = b.fields && b.fields[nombre];
+      var opciones = a[2];
+      if (Array.isArray(opciones)) { var op = opciones.filter(function (o) { return o[0] === v; })[0]; if (op) return op[1]; }
+      return v === undefined ? '' : String(v);
+    }
+    if (tipo === 'img') return 'bandera verde';
+    var en = b.inputs && b.inputs[nombre];
+    if (en && en.block) return '(' + expresion(en.block, vars) + ')';
+    if (en && en.shadow && en.shadow.fields) { var val = Object.keys(en.shadow.fields).map(function (k) { return en.shadow.fields[k]; })[0]; return String(val); }
+    if (b.fields && b.fields[nombre] !== undefined) return String(b.fields[nombre]);
+    return a[2] === undefined ? '' : String(a[2]);
+  }
+  function plantilla(b, vars) {
+    var d = RBBloques.BLOQUES[b.type], args = d ? d.args : [];
+    var texto = d ? d.es : b.type;
+    return texto.replace(/%(\d+)/g, function (m, num) { var a = args[+num - 1]; return a ? valorArgumento(b, a, vars) : '…'; });
+  }
+  function expresion(b, vars) { return plantilla(b, vars); }
+  function lineasBloques(b, vars, nivel) {
+    var sangria = new Array(nivel + 1).join('    '), lineas = [];
+    while (b) {
+      lineas.push(sangria + plantilla(b, vars));
+      var subs = Object.keys(b.inputs || {}).filter(function (k) { return /^SUBSTACK/.test(k) && b.inputs[k].block; }).sort();
+      subs.forEach(function (k) {
+        if (k === 'SUBSTACK2') lineas.push(sangria + 'si no:');
+        lineasBloques(b.inputs[k].block, vars, nivel + 1).forEach(function (l) { lineas.push(l); });
+      });
+      b = b.next && b.next.block;
+    }
+    return lineas;
+  }
+  function codigoPrograma(proyecto) {
+    var vars = proyecto.variables || [], partes = [];
+    proyecto.objetos.forEach(function (o) {
+      var lista = o.bloques && o.bloques.blocks && o.bloques.blocks.blocks;
+      if (!lista || !lista.length) return;
+      partes.push((o.esEscenario ? 'Escenario' : 'Objeto: ' + o.nombre));
+      lista.forEach(function (b) { lineasBloques(b, vars, 1).forEach(function (l) { partes.push(l); }); partes.push(''); });
+    });
+    return partes.length ? partes.join('\n') : '(sin programas)';
+  }
+  function grabarEscena(alTerminar) {
+    var lienzo = $('#lienzo'), stream = lienzo.captureStream(25);
+    var tipo = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+    var rec = new MediaRecorder(stream, { mimeType: tipo }), trozos = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) trozos.push(e.data); };
+    rec.onstop = function () {
+      var blob = new Blob(trozos, { type: 'video/webm' }), lector = new FileReader();
+      lector.onload = function () { alTerminar(lector.result); };
+      lector.readAsDataURL(blob);
+    };
+    var caja = document.createElement('div');
+    caja.className = 'cap-estado';
+    caja.innerHTML = '<b>🔴 ' + esc(t('capGrabando')) + '</b> <button type="button" class="pr-b" id="cap-parar" style="width:auto;padding:0 8px">' + esc(t('capTerminar')) + '</button>';
+    document.body.appendChild(caja);
+    var terminado = false;
+    var fin = function () {
+      if (terminado) return; terminado = true;
+      clearTimeout(temporizador);
+      if (rec.state !== 'inactive') rec.stop();
+      $('#b-parar').click();
+      caja.remove();
+    };
+    var temporizador = setTimeout(fin, DURACION_CAPTURA);
+    caja.querySelector('#cap-parar').addEventListener('click', fin);
+    rec.start(250);
+    $('#b-bandera').click();
+  }
   function generarCaptura(nombre, k) {
-    var u = ayudas[k] || 0, W = 560, H = 580, c = document.createElement('canvas');
-    c.width = W; c.height = H;
-    var x = c.getContext('2d');
-    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
-    x.fillStyle = COLORES_AYUDA[u]; x.fillRect(0, 0, W, 98);
-    x.fillStyle = '#FFFFFF'; x.font = 'bold 22px sans-serif'; x.fillText('RayoBlocks · ' + t('practica') + ' ' + (k + 1), 24, 40);
-    x.font = '16px sans-serif'; x.fillText(L2(PRACTICAS[k].t).slice(0, 60), 24, 66);
-    x.fillText(TEXTOS_AYUDA[RB.lang === 'en' ? 'en' : 'es'][u], 24, 88);
-    x.fillStyle = '#1B2140'; x.font = '16px sans-serif';
-    x.fillText(t('capAlumno') + ': ' + nombre, 24, 126);
-    x.fillText(t('capFecha') + ': ' + new Date().toLocaleDateString(RB.lang === 'en' ? 'en-GB' : 'es-ES'), 24, 150);
-    x.drawImage($('#lienzo'), 40, 172, 480, 360);
-    x.strokeStyle = '#CFD6E4'; x.strokeRect(40, 172, 480, 360);
-    x.fillStyle = '#5B6280'; x.font = '13px sans-serif';
-    x.fillText('Ayudas usadas: ' + u + ' de 3', 40, 560);
-    c.toBlob(function (b) {
+    var u = ayudas[k] || 0, proyecto = proyectoJSON(), codigo = codigoPrograma(proyecto);
+    var fecha = new Date().toLocaleDateString(RB.lang === 'en' ? 'en-GB' : 'es-ES');
+    grabarEscena(function (video) {
+      var html = construirCaptura({
+        titulo: 'RayoBlocks · ' + t('practica') + ' ' + (k + 1) + ' · ' + L2(PRACTICAS[k].t),
+        alumno: nombre, fecha: fecha, ayudas: u, color: COLORES_AYUDA[u], texto: TEXTOS_AYUDA[RB.lang === 'en' ? 'en' : 'es'][u],
+        video: video, codigo: codigo
+      });
       var a = document.createElement('a');
-      a.href = URL.createObjectURL(b);
-      a.download = 'rayoblocks-practica-' + (k + 1) + '-' + nombre.replace(/[^\w\-]+/g, '_') + '.jpg';
+      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      a.download = 'rayoblocks-practica-' + (k + 1) + '-' + nombre.replace(/[^\w\-]+/g, '_') + '.html';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    }, 'image/jpeg', 0.92);
+    });
+  }
+  function construirCaptura(d) {
+    return '<!DOCTYPE html><html lang="' + (RB.lang === 'en' ? 'en' : 'es') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>' + esc(d.titulo) + ' · ' + esc(d.alumno) + '</title><style>' +
+      'body{font-family:system-ui,sans-serif;margin:0;background:#F3F5F9;color:#1B2140}' +
+      '.cab{background:' + d.color + ';color:#fff;padding:16px 22px}.cab h1{margin:0;font-size:20px}.cab p{margin:4px 0 0}' +
+      '.cuerpo{max-width:980px;margin:18px auto;padding:0 16px;display:grid;gap:18px}' +
+      '.caja{background:#fff;border:1px solid #DDE3EE;border-radius:12px;padding:14px}' +
+      'video{width:100%;max-width:480px;border-radius:8px;background:#000;display:block}' +
+      'pre{background:#0F1624;color:#E6ECF5;padding:14px;border-radius:10px;overflow:auto;font-size:14px;line-height:1.5;white-space:pre}' +
+      'h2{font-size:16px;margin:0 0 10px}</style></head><body>' +
+      '<header class="cab"><h1>' + esc(d.titulo) + '</h1><p>' + esc(d.alumno) + ' · ' + esc(d.fecha) + ' · ' + esc(d.texto) + '</p></header>' +
+      '<main class="cuerpo"><section class="caja"><h2>' + esc(t('capEscena')) + '</h2><video src="' + d.video + '" controls autoplay loop muted playsinline></video></section>' +
+      '<section class="caja"><h2>' + esc(t('capCodigo')) + '</h2><pre>' + esc(d.codigo) + '</pre></section></main></body></html>';
   }
   $('#pr-captura').addEventListener('click', capturarPractica);
 
