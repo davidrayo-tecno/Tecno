@@ -22,7 +22,7 @@
       renombrar: 'Nuevo nombre:', nombreUsado: 'Ya hay un objeto con ese nombre.', salir: 'Tienes cambios sin guardar.',
       unDisfraz: 'Un objeto necesita al menos un disfraz.', unFondo: 'El escenario necesita al menos un fondo.',
       soloEscenario: 'El escenario no tiene posición ni tamaño', resultado: 'Resultado',
-      practicas: 'Prácticas', practica: 'Práctica', elegirPractica: 'Elige una práctica', reto: '⭐ Reto extra:',
+      practicas: 'Prácticas', practica: 'Práctica', capturar: 'Capturar práctica', capTit: 'Captura de la práctica', capNombre: 'Nombre y apellidos', capBoton: 'Descargar captura', capAlumno: 'Alumno/a', capFecha: 'Fecha', elegirPractica: 'Elige una práctica', reto: '⭐ Reto extra:',
       ayuda1: '💡 Ayuda 1', ayuda2: '💡 Ayuda 2', ayuda3: '🆘 Ayuda 3', primero1: 'Primero abre la ayuda 1.', primero2: 'Primero abre la ayuda 2.',
       nota0: 'Intenta resolverla sin ayuda. Si usas una ayuda, quedará anotado en tu proyecto.', nota1: 'Has usado 1 ayuda: quedará anotado en tu proyecto.',
       nota2: 'Has usado 2 ayudas: quedará anotado en tu proyecto.', nota3: 'Has usado 3 ayudas: quedará anotado en tu proyecto.',
@@ -44,7 +44,7 @@
       renombrar: 'New name:', nombreUsado: 'There is already a sprite with that name.', salir: 'You have unsaved changes.',
       unDisfraz: 'A sprite needs at least one costume.', unFondo: 'The stage needs at least one backdrop.',
       soloEscenario: 'The stage has no position or size', resultado: 'Result',
-      practicas: 'Activities', practica: 'Activity', elegirPractica: 'Choose an activity', reto: '⭐ Extra challenge:',
+      practicas: 'Activities', practica: 'Activity', capturar: 'Capture activity', capTit: 'Activity capture', capNombre: 'Full name', capBoton: 'Download capture', capAlumno: 'Student', capFecha: 'Date', elegirPractica: 'Choose an activity', reto: '⭐ Extra challenge:',
       ayuda1: '💡 Help 1', ayuda2: '💡 Help 2', ayuda3: '🆘 Help 3', primero1: 'Open help 1 first.', primero2: 'Open help 2 first.',
       nota0: 'Try to solve it without help. If you use a help, it will be recorded in your project.', nota1: 'You have used 1 help: it will be recorded in your project.',
       nota2: 'You have used 2 helps: it will be recorded in your project.', nota3: 'You have used 3 helps: it will be recorded in your project.',
@@ -750,6 +750,7 @@
     $('#pr-num').textContent = t('practica') + ' ' + (practicaActual + 1);
     $('#pr-tit').textContent = L2(P.t);
     $('#pr-tit').title = L2(P.t);
+    sincronizarEscenario();
     $('#pr-desc').innerHTML = L2(P.d) + '<div class="hint" style="margin-top:6px;color:#5B6280;font-size:12.5px">' + esc(t('guardaPractica')) + '</div>';
     $('#pr-extra').innerHTML = '<b>' + esc(t('reto')) + '</b> ' + esc(L2(P.extra));
     $('#pr-ant').disabled = practicaActual === 0;
@@ -799,6 +800,71 @@
       c.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; cerrarVentana(); abrirPractica(+b.dataset.k); });
     });
   });
+
+  /* ------------------------------ Escenarios ------------------------------ */
+  function cambiarEscenario(nombre) {
+    var e = motor.escenario(); if (!e) return;
+    var lib = B.FONDOS.filter(function (f) { return f.nombre === nombre; })[0]; if (!lib) return;
+    var ya = e.disfraces.filter(function (d) { return d.nombre === nombre; })[0];
+    if (!ya) { ya = { nombre: lib.nombre, src: svgSrc(lib.svg) }; e.disfraces.push(ya); }
+    motor.prepararDisfraz(ya);
+    motor.ponerFondo(nombre); motor.redibujar = true; cambios = true;
+    sincronizarEscenario();
+  }
+  function sincronizarEscenario() {
+    var e = motor.escenario(), s = $('#pr-fondo');
+    if (e && e.disfraces[e.disfraz]) s.value = e.disfraces[e.disfraz].nombre;
+  }
+  (function llenarEscenarios() {
+    var s = $('#pr-fondo');
+    s.innerHTML = B.FONDOS.map(function (f) { return '<option value="' + esc(f.nombre) + '">' + esc(nombreLib(f.nombre)) + '</option>'; }).join('');
+    s.addEventListener('change', function () { cambiarEscenario(s.value); });
+  })();
+
+  /* ------------------------------ Captura ------------------------------ */
+  var COLORES_AYUDA = ['#22A06B', '#2563EB', '#7C3AED', '#DC2626'];
+  var TEXTOS_AYUDA = {
+    es: ['Práctica sin ayudas', 'Práctica con 1 ayuda', 'Práctica con 2 ayudas', 'Práctica con la solución: gran dificultad'],
+    en: ['Activity without help', 'Activity with 1 help', 'Activity with 2 helps', 'Activity with the solution: great difficulty']
+  };
+  function capturarPractica() {
+    if (practicaActual === null) return;
+    ventana(t('capTit'), '<div><label>' + esc(t('capNombre')) + '<input id="cap-nombre" maxlength="60" style="width:100%;margin-top:6px"></label>' +
+      '<p><button type="button" class="pr-b" id="cap-ok">' + esc(t('capBoton')) + '</button></p></div>', function () {
+      var campo = $('#cap-nombre'); campo.focus();
+      var enviar = function () {
+        var nombre = campo.value.trim(); if (!nombre) { campo.focus(); return; }
+        cerrarVentana(); generarCaptura(nombre, practicaActual);
+      };
+      $('#cap-ok').addEventListener('click', enviar);
+      campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') enviar(); });
+    });
+  }
+  function generarCaptura(nombre, k) {
+    var u = ayudas[k] || 0, W = 560, H = 580, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
+    x.fillStyle = COLORES_AYUDA[u]; x.fillRect(0, 0, W, 98);
+    x.fillStyle = '#FFFFFF'; x.font = 'bold 22px sans-serif'; x.fillText('RayoBlocks · ' + t('practica') + ' ' + (k + 1), 24, 40);
+    x.font = '16px sans-serif'; x.fillText(L2(PRACTICAS[k].t).slice(0, 60), 24, 66);
+    x.fillText(TEXTOS_AYUDA[RB.lang === 'en' ? 'en' : 'es'][u], 24, 88);
+    x.fillStyle = '#1B2140'; x.font = '16px sans-serif';
+    x.fillText(t('capAlumno') + ': ' + nombre, 24, 126);
+    x.fillText(t('capFecha') + ': ' + new Date().toLocaleDateString(RB.lang === 'en' ? 'en-GB' : 'es-ES'), 24, 150);
+    x.drawImage($('#lienzo'), 40, 172, 480, 360);
+    x.strokeStyle = '#CFD6E4'; x.strokeRect(40, 172, 480, 360);
+    x.fillStyle = '#5B6280'; x.font = '13px sans-serif';
+    x.fillText('Ayudas usadas: ' + u + ' de 3', 40, 560);
+    c.toBlob(function (b) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'rayoblocks-practica-' + (k + 1) + '-' + nombre.replace(/[^\w\-]+/g, '_') + '.jpg';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    }, 'image/jpeg', 0.92);
+  }
+  $('#pr-captura').addEventListener('click', capturarPractica);
 
   /* ------------------------------ Ayuda ------------------------------ */
   var AYUDA = {
