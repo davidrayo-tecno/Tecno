@@ -117,6 +117,7 @@ h2 .n{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--brand);
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2 .n{color:var(--cold)}}
 :root[data-theme="dark"] h2 .n{color:var(--cold)}
 h3{font-family:var(--display);font-weight:600;font-size:24px;margin:1.5em 0 .45em}
+h4{font-family:var(--display);font-weight:600;font-size:19px;margin:1.3em 0 .4em}
 p{margin:0 0 1em}
 ul{padding-left:1.2em}
 li{margin-bottom:4px}
@@ -488,22 +489,44 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
     <p class="cap" id="tXf"></p>
   </div>
 
-  <p>Compara cómo quedan la tensión y la intensidad en cada componente:</p>
+  <h3>Circuitos R, L y C puros</h3>
+  <p>Antes de combinar componentes conviene ver cómo se comporta cada uno <b>por separado</b>, conectado a una fuente de tensión v = V<sub>máx</sub> · sen(ωt). Son circuitos ideales: una bobina real siempre tiene algo de resistencia en su hilo, y entonces es un circuito RL. Pero entenderlos es la clave de todos los demás.</p>
+
+  <h4>Circuito resistivo puro (R)</h4>
+  <p>La resistencia se opone a la corriente igual que en continua, y su valor <b>no depende de la frecuencia</b>. La intensidad sube y baja al mismo tiempo que la tensión: van <b>en fase</b> (φ = 0°). Toda la energía que recibe la convierte en calor, así que su potencia es solo <b>activa</b>. Así se comportan las estufas, los hornos, los calentadores de agua y las lámparas incandescentes.</p>
+  <div class="f">Z = R∠0° = R &nbsp;&nbsp;|&nbsp;&nbsp; I = V / R &nbsp;&nbsp;|&nbsp;&nbsp; i = I<sub>máx</sub> · sen(ωt) &nbsp;&nbsp;|&nbsp;&nbsp; P = V · I = I² · R, Q = 0<span>Ejemplo: una estufa de 46 Ω a 230 V. I = 230/46 = 5 A, en fase con la tensión, y P = 230 · 5 = 1150 W.</span></div>
+
+  <h4>Circuito inductivo puro (L)</h4>
+  <p>La bobina se opone a la corriente con su reactancia X<sub>L</sub> = ω · L, que <b>crece con la frecuencia</b>. La intensidad va <b>90° retrasada</b> respecto de la tensión: la tensión es máxima cuando la intensidad pasa por cero, porque es justo cuando la corriente cambia más deprisa. Una bobina ideal no gasta energía: la guarda en su campo magnético durante un cuarto de ciclo y la devuelve en el siguiente. Su potencia es solo <b>reactiva</b>.</p>
+  <div class="f">Z = X<sub>L</sub>∠90° = X<sub>L</sub> j &nbsp;&nbsp;|&nbsp;&nbsp; I = V / X<sub>L</sub> &nbsp;&nbsp;|&nbsp;&nbsp; i = I<sub>máx</sub> · sen(ωt − 90°) &nbsp;&nbsp;|&nbsp;&nbsp; P = 0, Q<sub>L</sub> = V · I<span>Ejemplo: una bobina de 0,2 H a 230 V y 50 Hz. X<sub>L</sub> = 2π · 50 · 0,2 = 62,8 Ω e I = 230/62,8 = 3,66 A, retrasada 90°. En continua (f = 0) su reactancia sería nula y solo limitaría la corriente la resistencia del hilo: sería casi un cortocircuito.</span></div>
+
+  <h4>Circuito capacitivo puro (C)</h4>
+  <p>El condensador se opone con su reactancia X<sub>C</sub> = 1/(ω · C), que <b>baja con la frecuencia</b>. La intensidad va <b>90° adelantada</b> respecto de la tensión: la corriente de carga es máxima cuando la tensión pasa por cero y empieza a crecer, y se anula cuando la tensión llega a su máximo y el condensador está cargado. Tampoco gasta energía: la guarda en su campo eléctrico y la devuelve. Su potencia es solo <b>reactiva</b>, de signo contrario a la de la bobina.</p>
+  <div class="f">Z = X<sub>C</sub>∠−90° = −X<sub>C</sub> j &nbsp;&nbsp;|&nbsp;&nbsp; I = V / X<sub>C</sub> &nbsp;&nbsp;|&nbsp;&nbsp; i = I<sub>máx</sub> · sen(ωt + 90°) &nbsp;&nbsp;|&nbsp;&nbsp; P = 0, Q<sub>C</sub> = V · I<span>Ejemplo: un condensador de 50 µF a 230 V y 50 Hz. X<sub>C</sub> = 1/(2π · 50 · 50·10<sup>−6</sup>) = 63,7 Ω e I = 230/63,7 = 3,61 A, adelantada 90°. En continua el condensador se carga y deja de pasar corriente: es un circuito abierto.</span></div>
+  <p class="note"><b>Una regla para recordar el desfase:</b> «ELI the ICE man». En la bobina (L) la tensión E va antes que la intensidad I (<b>ELI</b>); en el condensador (C) la intensidad va antes que la tensión (<b>ICE</b>).</p>
+
+  <p>Elige el componente y cambia sus valores. Verás el fasor, las ondas de tensión e intensidad y los resultados:</p>
   <div class="viz" id="vEl">
     <div class="seg" role="group" aria-label="Componente">
-      <button type="button" data-e="R" aria-pressed="true">Resistencia</button>
-      <button type="button" data-e="L" aria-pressed="false">Bobina</button>
-      <button type="button" data-e="C" aria-pressed="false">Condensador</button>
+      <button type="button" data-e="R" aria-pressed="true">Circuito R</button>
+      <button type="button" data-e="L" aria-pressed="false">Circuito L</button>
+      <button type="button" data-e="C" aria-pressed="false">Circuito C</button>
     </div>
-    <canvas id="cEl" aria-label="Tensión e intensidad en el componente elegido"></canvas>
+    <canvas id="cEl" aria-label="Tensión e intensidad en el circuito elegido"></canvas>
+    <div class="ctl">
+      <label><span><span id="nEl">R</span> <output id="oEl"></output></span><input type="range" id="sEl" min="1" max="200" step="1" value="46"></label>
+      <label><span>f <output id="oEf"></output></span><input type="range" id="sEf" min="10" max="200" step="1" value="50"></label>
+      <label><span>V<sub>ef</sub> <output id="oEv"></output></span><input type="range" id="sEv" min="10" max="400" step="5" value="230"></label>
+    </div>
+    <dl class="out" id="elOut"></dl>
     <p class="cap" id="tEl"></p>
   </div>
   <div class="tbl"><table>
-    <thead><tr><th>Componente</th><th>Oposición a la corriente</th><th>Desfase de i respecto de v</th></tr></thead>
+    <thead><tr><th>Circuito</th><th>Oposición a la corriente</th><th>Impedancia (polar · binómica)</th><th>Desfase de i respecto de v</th><th>Potencia</th></tr></thead>
     <tbody>
-      <tr><td>Resistencia (R)</td><td>R, no depende de la frecuencia</td><td>En fase (0°)</td></tr>
-      <tr><td>Bobina (L, en henrios)</td><td>Reactancia inductiva X<sub>L</sub> = ω · L, crece con la frecuencia</td><td>Retrasada 90°</td></tr>
-      <tr><td>Condensador (C, en faradios)</td><td>Reactancia capacitiva X<sub>C</sub> = 1/(ω · C), baja con la frecuencia</td><td>Adelantada 90°</td></tr>
+      <tr><td><b>R</b> (resistencia)</td><td>R, no depende de la frecuencia</td><td>R∠0° · R</td><td>En fase (0°)</td><td>Solo activa: P = V·I</td></tr>
+      <tr><td><b>L</b> (bobina, en henrios)</td><td>X<sub>L</sub> = ω · L, crece con la frecuencia</td><td>X<sub>L</sub>∠90° · X<sub>L</sub> j</td><td>Retrasada 90°</td><td>Solo reactiva: Q<sub>L</sub> = V·I</td></tr>
+      <tr><td><b>C</b> (condensador, en faradios)</td><td>X<sub>C</sub> = 1/(ω · C), baja con la frecuencia</td><td>X<sub>C</sub>∠−90° · −X<sub>C</sub> j</td><td>Adelantada 90°</td><td>Solo reactiva: Q<sub>C</sub> = V·I</td></tr>
     </tbody>
   </table></div>
   <h3>Circuitos en serie: RL, RC y RLC</h3>
@@ -596,14 +619,14 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
 
 <section id="ir-problemas">
   <h2><span class="n">5</span>Problemas</h2>
-  <p>Los problemas resueltos de esta unidad están en su propia página: <span data-progress="corriente-alterna-problemas.html" data-total="34">34 problemas</span>, ordenados en seis bloques.</p>
+  <p>Los problemas resueltos de esta unidad están en su propia página: <span data-progress="corriente-alterna-problemas.html" data-total="37">37 problemas</span>, ordenados en seis bloques.</p>
   <ol>
     <li><a href="corriente-alterna-problemas.html#bloque1">Parámetros de la onda senoidal</a>: valor máximo, eficaz, pulsación, frecuencia y fase.</li>
     <li><a href="corriente-alterna-problemas.html#bloque2">Datos de una gráfica senoidal</a>: leer la onda y escribir su expresión.</li>
     <li><a href="corriente-alterna-problemas.html#bloque3">Datos de un diagrama de Fresnel</a>: de los fasores a las formas polar, binómica y temporal.</li>
     <li><a href="corriente-alterna-problemas.html#bloque4">La señal en función del tiempo</a>: valores instantáneos y desfases.</li>
     <li><a href="corriente-alterna-problemas.html#bloque5">Forma polar y forma binómica</a>: conversiones y operaciones.</li>
-    <li><a href="corriente-alterna-problemas.html#bloque6">Cálculo de impedancias</a>: reactancias, circuitos RL, RC, RLC y asociaciones.</li>
+    <li><a href="corriente-alterna-problemas.html#bloque6">Impedancias y ley de Ohm</a>: reactancias, ley de Ohm en circuitos R, L y C, circuitos RL, RC, RLC y asociaciones.</li>
   </ol>
   <p><a class="tool-link" style="display:inline-block;background:var(--brand);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none" href="corriente-alterna-problemas.html">Ir a los problemas de corriente alterna</a></p>
 </section>
@@ -863,13 +886,22 @@ function redrawAll(){W.forEach(o=>o.draw(RM.matches?2.2:(performance.now()-T0)/1
   $('cpOut').innerHTML=[['Q antes',nf(P*t1,0)+' VAr'],['Q después',nf(P*t2,0)+' VAr'],['Q del condensador',nf(Qc,0)+' VAr'],['Capacidad C',nf(Cf*1e6,1)+' µF'],['Intensidad antes → después',nf(I1,2)+' → '+nf(I2,2)+' A'],['Reducción de intensidad',nf((1-I2/I1)*100,1)+' %']].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');}
   ['cpP','cpV','cpF','cp1','cp2'].forEach(i=>$(i).addEventListener('input',calc));calc();})();
 
-/* ---------- 4. R, L y C ---------- */
+/* ---------- 4. Circuitos R, L y C puros ---------- */
 (function(){const K=canvas('cEl',720,260),x=K.x;let e='R';
-  const info={R:['<b>Resistencia:</b> tensión e intensidad van <b>en fase</b>. Su oposición, R, no depende de la frecuencia. Toda la potencia es activa.',0],
-    L:['<b>Bobina:</b> la intensidad va <b>90° retrasada</b>. Reactancia X<sub>L</sub> = ω·L: si se duplica la frecuencia, se duplica su oposición. Solo consume potencia reactiva.',90],
-    C:['<b>Condensador:</b> la intensidad va <b>90° adelantada</b>. Reactancia X<sub>C</sub> = 1/(ω·C): si se duplica la frecuencia, su oposición se reduce a la mitad. Solo consume potencia reactiva.',-90]};
-  seg(document.querySelector('#vEl .seg'),b=>{e=b.dataset.e;$('tEl').innerHTML=info[e][0];redrawAll();});$('tEl').innerHTML=info.R[0];
-  reg('cEl',t=>{const C=col(),ox=120,cy=130,R=95,Ri=62,gx=270,gw=430,w=TAU/5,s=gw/10,ph=info[e][1]*D2R;x.clearRect(0,0,K.w,K.h);
+  const cfg={R:{n:'R',min:1,max:200,step:1,v:46,ph:0},L:{n:'L',min:10,max:500,step:5,v:200,ph:90},C:{n:'C',min:5,max:500,step:5,v:50,ph:-90}},keep={R:46,L:200,C:50};
+  function setE(n){keep[e]=+$('sEl').value;e=n;const c=cfg[e],s=$('sEl');s.min=c.min;s.max=c.max;s.step=c.step;s.value=keep[e];$('nEl').textContent=c.n;out();redrawAll();}
+  seg(document.querySelector('#vEl .seg'),b=>setE(b.dataset.e));
+  function out(){const v=+$('sEl').value,f=+$('sEf').value,V=+$('sEv').value,w=TAU*f;
+    const Z=e==='R'?v:e==='L'?w*v/1000:1/(w*v*1e-6),I=V/Z;
+    $('oEl').textContent=e==='R'?v+' Ω':e==='L'?v+' mH':v+' µF';$('oEf').textContent=f+' Hz';$('oEv').textContent=V+' V';
+    const rows=[[e==='R'?'Resistencia R':e==='L'?'X<sub>L</sub> = 2πfL':'X<sub>C</sub> = 1/(2πfC)',nf(Z,1)+' Ω'],['Z en forma polar',nf(Z,1)+'∠'+String(cfg[e].ph).replace('-','−')+'° Ω'],['Z en forma binómica',(e==='C'?'−':'')+nf(Z,1)+(e==='R'?'':' j')+' Ω'],['Intensidad I<sub>ef</sub>',nf(I,2)+' A'],['I<sub>máx</sub>',nf(I*Math.SQRT2,2)+' A'],
+      ['Potencia activa P',nf(e==='R'?V*I:0,0)+' W'],['Potencia reactiva Q',nf(e==='R'?0:V*I,0)+' VAr']];
+    $('elOut').innerHTML=rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
+    $('tEl').innerHTML=e==='R'?'<b>Circuito R:</b> tensión e intensidad van <b>en fase</b>. Cambia la frecuencia: la intensidad no varía, porque R no depende de ella. Toda la potencia es activa.':
+      e==='L'?'<b>Circuito L:</b> la intensidad va <b>90° retrasada</b>. Sube la frecuencia: X<sub>L</sub> crece y la intensidad baja. La bobina no consume potencia activa: solo intercambia energía con la red.':
+      '<b>Circuito C:</b> la intensidad va <b>90° adelantada</b>. Sube la frecuencia: X<sub>C</sub> baja y la intensidad crece. El condensador no consume potencia activa: solo intercambia energía con la red.';}
+  ['sEl','sEf','sEv'].forEach(i=>$(i).addEventListener('input',out));out();
+  reg('cEl',t=>{const C=col(),ox=120,cy=130,R=95,Ri=62,gx=270,gw=430,w=TAU/5,s=gw/10,ph=cfg[e].ph*D2R;x.clearRect(0,0,K.w,K.h);
     x.strokeStyle=C.line;x.lineWidth=1.5;x.beginPath();x.arc(ox,cy,R,0,TAU);x.stroke();ln(x,ox-R-12,cy,ox+R+12,cy,C.mu,1);ln(x,ox,cy-R-12,ox,cy+R+12,C.mu,1);
     ln(x,gx,cy,gx+gw+8,cy,C.mu,1);ln(x,gx,cy-R-12,gx,cy+R+12,C.mu,1);
     const pen=sweep(x,gx,gw,t,10,u=>cy-R*Math.sin(w*u),C.cold,3.5);sweep(x,gx,gw,t,10,u=>cy-Ri*Math.sin(w*u-ph),C.hot,3);

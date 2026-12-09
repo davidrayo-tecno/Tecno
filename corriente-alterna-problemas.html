@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Problemas de corriente alterna · IES Palomares</title>
-<meta name="description" content="34 problemas resueltos de corriente alterna: parámetros de la señal senoidal, gráficas, diagramas de Fresnel, formas polar y binómica e impedancias.">
+<meta name="description" content="37 problemas resueltos de corriente alterna: parámetros de la señal senoidal, gráficas, diagramas de Fresnel, formas polar y binómica e impedancias.">
 <meta name="author" content="David Rayo Torres">
 <link rel="icon" href="logo-ies-palomares.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -450,7 +450,7 @@ ol.flow li{margin-bottom:8px}
     <div>
       <p class="crumbs"><a href="tecnologia-ingenieria.html">Tecnología e Ingeniería II</a> / <a href="corriente-alterna.html">Corriente alterna</a></p>
       <h1>Problemas de corriente alterna</h1>
-      <p class="lead">34 problemas resueltos paso a paso: parámetros de la señal senoidal, lectura de gráficas y diagramas de Fresnel, formas polar y binómica e impedancias.</p>
+      <p class="lead">37 problemas resueltos paso a paso: parámetros de la señal senoidal, lectura de gráficas y diagramas de Fresnel, formas polar y binómica e impedancias.</p>
       <ul class="quick">
         <li><a class="primary" href="#bloque1">Empezar por el problema 1.1</a></li>
         <li><a href="corriente-alterna.html">Repasar la teoría</a></li>
@@ -481,7 +481,7 @@ ol.flow li{margin-bottom:8px}
       <li><a href="#bloque3">Datos de un diagrama de Fresnel</a></li>
       <li><a href="#bloque4">La señal en función del tiempo</a></li>
       <li><a href="#bloque5">Forma polar y forma binómica</a></li>
-      <li><a href="#bloque6">Cálculo de impedancias</a></li>
+      <li><a href="#bloque6">Impedancias y ley de Ohm</a></li>
     </ol>
     <div class="tools">
       <button type="button" data-act="open">Mostrar todas las soluciones</button>
@@ -492,19 +492,19 @@ ol.flow li{margin-bottom:8px}
   <main id="contenido">
 <section id="problemas">
   <h2><span class="n">1</span>Antes de empezar</h2>
-  <p>Estos son 34 problemas de corriente alterna resueltos, ordenados en seis bloques de dificultad creciente. Cada solución explica qué se pide, desarrolla los cálculos y destaca el resultado.</p>
+  <p>Estos son 37 problemas de corriente alterna resueltos, ordenados en seis bloques de dificultad creciente. Cada solución explica qué se pide, desarrolla los cálculos y destaca el resultado.</p>
   <div class="pau">
     <h3>Criterios y fórmulas que se usan</h3>
     <ul>
       <li><b>Expresión temporal:</b> v(t) = V<sub>máx</sub> · sen(ωt + φ), con ω = 2πf y T = 1/f.</li>
       <li><b>Valores:</b> V<sub>ef</sub> = V<sub>máx</sub> / √2 y V<sub>pp</sub> = 2 · V<sub>máx</sub>.</li>
-      <li><b>Fasores:</b> el módulo es el <b>valor máximo</b>. V = V<sub>máx</sub>∠φ = a + jb, con a = V · cos φ y b = V · sen φ.</li>
+      <li><b>Fasores:</b> el módulo es el <b>valor máximo</b>. V = V<sub>máx</sub>∠φ = a + bj, con a = V · cos φ y b = V · sen φ.</li>
       <li><b>Operaciones:</b> sumar y restar en forma binómica; multiplicar y dividir en forma polar.</li>
-      <li><b>Impedancias:</b> X<sub>L</sub> = ωL, X<sub>C</sub> = 1/(ωC), Z = R + j(X<sub>L</sub> − X<sub>C</sub>) e I = V / Z.</li>
+      <li><b>Impedancias:</b> X<sub>L</sub> = ωL, X<sub>C</sub> = 1/(ωC), Z = R + (X<sub>L</sub> − X<sub>C</sub>)j e I = V / Z.</li>
     </ul>
   </div>
   <p>Intenta cada problema antes de abrir la solución y marca «Lo he resuelto» para seguir tu progreso. ¿Necesitas repasar? <a href="corriente-alterna.html">Vuelve a la teoría</a>.</p>
-  <nav class="rangos" aria-label="Ir a un problema"><a href="#p1">1.1</a><a href="#p2">1.2</a><a href="#p3">1.3</a><a href="#p4">1.4</a><a href="#p5">1.5</a><a href="#p6">1.6</a><a href="#p7">2.1</a><a href="#p8">2.2</a><a href="#p9">2.3</a><a href="#p10">3.1</a><a href="#p11">3.2</a><a href="#p12">3.3</a><a href="#p13">4.1</a><a href="#p14">4.2</a><a href="#p15">4.3</a><a href="#p16">4.4</a><a href="#p17">4.5</a><a href="#p18">4.6</a><a href="#p19">5.1</a><a href="#p20">5.2</a><a href="#p21">5.3</a><a href="#p22">5.4</a><a href="#p23">5.5</a><a href="#p24">5.6</a><a href="#p25">6.1</a><a href="#p26">6.2</a><a href="#p27">6.3</a><a href="#p28">6.4</a><a href="#p29">6.5</a><a href="#p30">6.6</a><a href="#p31">6.7</a><a href="#p32">6.8</a><a href="#p33">6.9</a><a href="#p34">6.10</a></nav>
+  <nav class="rangos" aria-label="Ir a un problema"><a href="#p1">1.1</a><a href="#p2">1.2</a><a href="#p3">1.3</a><a href="#p4">1.4</a><a href="#p5">1.5</a><a href="#p6">1.6</a><a href="#p7">2.1</a><a href="#p8">2.2</a><a href="#p9">2.3</a><a href="#p10">3.1</a><a href="#p11">3.2</a><a href="#p12">3.3</a><a href="#p13">4.1</a><a href="#p14">4.2</a><a href="#p15">4.3</a><a href="#p16">4.4</a><a href="#p17">4.5</a><a href="#p18">4.6</a><a href="#p19">5.1</a><a href="#p20">5.2</a><a href="#p21">5.3</a><a href="#p22">5.4</a><a href="#p23">5.5</a><a href="#p24">5.6</a><a href="#p25">6.1</a><a href="#p26">6.2</a><a href="#p35">6.3</a><a href="#p36">6.4</a><a href="#p37">6.5</a><a href="#p27">6.6</a><a href="#p28">6.7</a><a href="#p29">6.8</a><a href="#p30">6.9</a><a href="#p31">6.10</a><a href="#p32">6.11</a><a href="#p33">6.12</a><a href="#p34">6.13</a></nav>
 </section>
 
 
@@ -671,7 +671,7 @@ ol.flow li{margin-bottom:8px}
     <div class="ap">
       <h4><span>a)</span>Formas polar y binómica</h4>
       <p><span class="eq">V = 230∠30° V</span><span class="eq">a = 230 · cos 30° = 199,19 V; b = 230 · sen 30° = 115 V</span></p>
-      <p class="res">V = 230∠30° V = 199,19 + j115 V</p>
+      <p class="res">V = 230∠30° V = 199,19 + 115j V</p>
     </div>
     <div class="ap">
       <h4><span>b)</span>Valor eficaz</h4>
@@ -695,13 +695,13 @@ ol.flow li{margin-bottom:8px}
     </div>
     <div class="ap">
       <h4><span>b)</span>Polar y binómica</h4>
-      <p><span class="eq">V = 120∠0° = 120 V</span><span class="eq">I₁ = 4∠−60° = 4 · cos(−60°) + j4 · sen(−60°) = 2 − j3,46 A</span><span class="eq">I₂ = 3∠90° = j3 A</span></p>
-      <p class="res">V = 120 V; I₁ = 2 − j3,46 A; I₂ = j3 A</p>
+      <p><span class="eq">V = 120∠0° = 120 V</span><span class="eq">I₁ = 4∠−60° = 4 · cos(−60°) + 4j · sen(−60°) = 2 − 3,46j A</span><span class="eq">I₂ = 3∠90° = 3j A</span></p>
+      <p class="res">V = 120 V; I₁ = 2 − 3,46j A; I₂ = 3j A</p>
     </div>
     <div class="ap">
       <h4><span>c)</span>Corriente total</h4>
-      <p>Para sumar, la forma binómica.<span class="eq">I = (2 − j3,46) + j3 = 2 − j0,46 A</span><span class="eq">I = √(2² + 0,46²) = 2,05 A; φ = arctg(−0,46 / 2) = −13,06°</span></p>
-      <p class="res">I = 2 − j0,46 A = 2,05∠−13,06° A</p>
+      <p>Para sumar, la forma binómica.<span class="eq">I = (2 − 3,46j) + 3j = 2 − 0,46j A</span><span class="eq">I = √(2² + 0,46²) = 2,05 A; φ = arctg(−0,46 / 2) = −13,06°</span></p>
+      <p class="res">I = 2 − 0,46j A = 2,05∠−13,06° A</p>
     </div>
     <div class="ap">
       <h4><span>d)</span>Expresiones</h4>
@@ -716,7 +716,7 @@ ol.flow li{margin-bottom:8px}
     <div class="ap">
       <h4><span>a)</span>Forma binómica</h4>
       <p>La parte real se lee en el eje horizontal y la imaginaria en el vertical.</p>
-      <p class="res">A = −3 + j4 A; B = 4 − j2 A</p>
+      <p class="res">A = −3 + 4j A; B = 4 − 2j A</p>
     </div>
     <div class="ap">
       <h4><span>b)</span>Forma polar</h4>
@@ -730,8 +730,8 @@ ol.flow li{margin-bottom:8px}
     </div>
     <div class="ap">
       <h4><span>d)</span>Suma</h4>
-      <p><span class="eq">A + B = (−3 + 4) + j(4 − 2) = 1 + j2 A</span><span class="eq">|A + B| = 2,24 A; φ = arctg 2 = 63,43°</span></p>
-      <p class="res">A + B = 1 + j2 A = 2,24∠63,43° A</p>
+      <p><span class="eq">A + B = (−3 + 4) + (4 − 2)j = 1 + 2j A</span><span class="eq">|A + B| = 2,24 A; φ = arctg 2 = 63,43°</span></p>
+      <p class="res">A + B = 1 + 2j A = 2,24∠63,43° A</p>
     </div>
     <p class="note com">La calculadora no sabe en qué cuadrante está el fasor: si la parte real es negativa, hay que sumar o restar 180° al ángulo que da.</p>
   </details>
@@ -806,7 +806,7 @@ ol.flow li{margin-bottom:8px}
     <ol class="aps"><li class="q"><b>a)</b> Usando fasores, obtén la expresión de v(t) = v₁ + v₂.</li></ol>
     <div class="ap">
       <h4>Suma con fasores</h4>
-      <p><span class="eq">V₁ = 141,4∠0° = 141,4 V; V₂ = 141,4∠90° = j141,4 V</span><span class="eq">V = 141,4 + j141,4 = 200∠45° V</span></p>
+      <p><span class="eq">V₁ = 141,4∠0° = 141,4 V; V₂ = 141,4∠90° = 141,4j V</span><span class="eq">V = 141,4 + 141,4j = 200∠45° V</span></p>
       <p class="res">v(t) = 200 · sen(ωt + 45°) V</p>
     </div>
     <p class="note com">Las amplitudes no se suman directamente (141,4 + 141,4 ≠ 200) porque las ondas están desfasadas.</p>
@@ -841,30 +841,30 @@ ol.flow li{margin-bottom:8px}
     <div class="enun">Pasa a forma binómica: 10∠30°, 50∠−45°, 20∠120°, 8∠−90° y 15∠180°.</div>
     <div class="ap">
       <h4>Conversión</h4>
-      <p>Se aplica a = r · cos φ y b = r · sen φ.<span class="eq">10∠30° = 8,66 + j5</span><span class="eq">50∠−45° = 35,36 − j35,36</span><span class="eq">20∠120° = −10 + j17,32</span><span class="eq">8∠−90° = −j8</span><span class="eq">15∠180° = −15</span></p>
-      <p class="res">8,66 + j5 · 35,36 − j35,36 · −10 + j17,32 · −j8 · −15</p>
+      <p>Se aplica a = r · cos φ y b = r · sen φ.<span class="eq">10∠30° = 8,66 + 5j</span><span class="eq">50∠−45° = 35,36 − 35,36j</span><span class="eq">20∠120° = −10 + 17,32j</span><span class="eq">8∠−90° = −8j</span><span class="eq">15∠180° = −15</span></p>
+      <p class="res">8,66 + 5j · 35,36 − 35,36j · −10 + 17,32j · −8j · −15</p>
     </div>
   </details>
   <details class="prob" id="p20">
     <summary>5.2. De binómica a polar</summary>
-    <div class="enun">Pasa a forma polar: 3 + j4, 6 − j8, −5 + j5, −12 − j5 y j10.</div>
+    <div class="enun">Pasa a forma polar: 3 + 4j, 6 − 8j, −5 + 5j, −12 − 5j y 10j.</div>
     <div class="ap">
       <h4>Conversión</h4>
-      <p>Se calcula r = √(a² + b²) y φ = arctg(b / a), corrigiendo el cuadrante si a < 0.<span class="eq">3 + j4 = 5∠53,13°</span><span class="eq">6 − j8 = 10∠−53,13°</span><span class="eq">−5 + j5 = 7,07∠135° (arctg da −45°; +180°)</span><span class="eq">−12 − j5 = 13∠−157,38° (arctg da 22,62°; −180°)</span><span class="eq">j10 = 10∠90°</span></p>
+      <p>Se calcula r = √(a² + b²) y φ = arctg(b / a), corrigiendo el cuadrante si a < 0.<span class="eq">3 + 4j = 5∠53,13°</span><span class="eq">6 − 8j = 10∠−53,13°</span><span class="eq">−5 + 5j = 7,07∠135° (arctg da −45°; +180°)</span><span class="eq">−12 − 5j = 13∠−157,38° (arctg da 22,62°; −180°)</span><span class="eq">10j = 10∠90°</span></p>
       <p class="res">5∠53,13° · 10∠−53,13° · 7,07∠135° · 13∠−157,38° · 10∠90°</p>
     </div>
   </details>
   <details class="prob" id="p21">
     <summary>5.3. Operaciones</summary>
-    <div class="enun">Con Z₁ = 3 + j4 y Z₂ = 6 − j8, calcula Z₁ + Z₂, Z₁ − Z₂, Z₁ · Z₂ y Z₁ / Z₂.</div>
+    <div class="enun">Con Z₁ = 3 + 4j y Z₂ = 6 − 8j, calcula Z₁ + Z₂, Z₁ − Z₂, Z₁ · Z₂ y Z₁ / Z₂.</div>
     <div class="ap">
       <h4>Suma y resta (binómica)</h4>
-      <p><span class="eq">Z₁ + Z₂ = 9 − j4 = 9,85∠−23,96°</span><span class="eq">Z₁ − Z₂ = −3 + j12 = 12,37∠104,04°</span></p>
-      <p class="res">9 − j4 y −3 + j12</p>
+      <p><span class="eq">Z₁ + Z₂ = 9 − 4j = 9,85∠−23,96°</span><span class="eq">Z₁ − Z₂ = −3 + 12j = 12,37∠104,04°</span></p>
+      <p class="res">9 − 4j y −3 + 12j</p>
     </div>
     <div class="ap">
       <h4>Producto y cociente (polar)</h4>
-      <p><span class="eq">Z₁ = 5∠53,13°; Z₂ = 10∠−53,13°</span><span class="eq">Z₁ · Z₂ = 50∠0° = 50</span><span class="eq">Z₁ / Z₂ = 0,5∠106,26° = −0,14 + j0,48</span></p>
+      <p><span class="eq">Z₁ = 5∠53,13°; Z₂ = 10∠−53,13°</span><span class="eq">Z₁ · Z₂ = 50∠0° = 50</span><span class="eq">Z₁ / Z₂ = 0,5∠106,26° = −0,14 + 0,48j</span></p>
       <p class="res">Z₁ · Z₂ = 50; Z₁ / Z₂ = 0,5∠106,26°</p>
     </div>
     <p class="note com">Sumar y restar es más cómodo en binómica; multiplicar y dividir, en polar.</p>
@@ -876,12 +876,12 @@ ol.flow li{margin-bottom:8px}
     <div class="ap">
       <h4>Fasor</h4>
       <p>El módulo es el valor máximo y el ángulo, la fase inicial.<span class="eq">I = 7,07∠−30° A</span><span class="eq">a = 7,07 · cos(−30°) = 6,12; b = 7,07 · sen(−30°) = −3,54</span></p>
-      <p class="res">I = 7,07∠−30° A = 6,12 − j3,54 A</p>
+      <p class="res">I = 7,07∠−30° A = 6,12 − 3,54j A</p>
     </div>
   </details>
   <details class="prob" id="p23">
     <summary>5.5. Del fasor a la onda</summary>
-    <div class="enun">Una tensión tiene por fasor V = 120 + j160 V y su frecuencia es 60 Hz.</div>
+    <div class="enun">Una tensión tiene por fasor V = 120 + 160j V y su frecuencia es 60 Hz.</div>
     <ol class="aps"><li class="q"><b>a)</b> Exprésala en forma polar y escribe su expresión temporal.</li></ol>
     <div class="ap">
       <h4>Expresión</h4>
@@ -891,12 +891,12 @@ ol.flow li{margin-bottom:8px}
   </details>
   <details class="prob" id="p24">
     <summary>5.6. Ley de Ohm con fasores</summary>
-    <div class="enun">Se aplica V = 230∠0° V a un receptor de impedancia Z = 30 + j40 Ω.</div>
+    <div class="enun">Se aplica V = 230∠0° V a un receptor de impedancia Z = 30 + 40j Ω.</div>
     <ol class="aps"><li class="q"><b>a)</b> Calcula la corriente I = V / Z en forma polar y binómica.</li><li class="q"><b>b)</b> Escribe i(t) para 50 Hz. ¿Va adelantada o retrasada?</li></ol>
     <div class="ap">
       <h4><span>a)</span>Corriente</h4>
-      <p><span class="eq">Z = √(30² + 40²) = 50 Ω; φ = arctg(40 / 30) = 53,13° → Z = 50∠53,13° Ω</span><span class="eq">I = 230∠0° / 50∠53,13° = 4,6∠−53,13° A = 2,76 − j3,68 A</span></p>
-      <p class="res">I = 4,6∠−53,13° A = 2,76 − j3,68 A</p>
+      <p><span class="eq">Z = √(30² + 40²) = 50 Ω; φ = arctg(40 / 30) = 53,13° → Z = 50∠53,13° Ω</span><span class="eq">I = 230∠0° / 50∠53,13° = 4,6∠−53,13° A = 2,76 − 3,68j A</span></p>
+      <p class="res">I = 4,6∠−53,13° A = 2,76 − 3,68j A</p>
     </div>
     <div class="ap">
       <h4><span>b)</span>Expresión</h4>
@@ -907,8 +907,8 @@ ol.flow li{margin-bottom:8px}
 </section>
 
 <section id="bloque6">
-  <h2><span class="n">7</span>Cálculo de impedancias</h2>
-  <p>Calcula reactancias, expresa la impedancia en forma binómica y polar, deduce el carácter del circuito y aplica la ley de Ohm. Salvo que se indique otra cosa, f = 50 Hz (ω = 314,16 rad/s).</p>
+  <h2><span class="n">7</span>Impedancias y ley de Ohm</h2>
+  <p>Calcula reactancias, aplica la ley de Ohm a los circuitos R, L y C, expresa la impedancia en forma binómica y polar, deduce el carácter del circuito y resuelve circuitos RL, RC y RLC. Salvo que se indique otra cosa, f = 50 Hz (ω = 314,16 rad/s).</p>
   <details class="prob" id="p25">
     <summary>6.1. Reactancia de una bobina</summary>
     <div class="enun">Una bobina tiene una inductancia de 0,2 H.</div>
@@ -921,7 +921,7 @@ ol.flow li{margin-bottom:8px}
     <div class="ap">
       <h4><span>b)</span>Impedancia</h4>
       <p>La impedancia de una bobina ideal es imaginaria pura y positiva.</p>
-      <p class="res">Z = j62,83 Ω = 62,83∠90° Ω</p>
+      <p class="res">Z = 62,83j Ω = 62,83∠90° Ω</p>
     </div>
     <p class="note com">La reactancia de la bobina es proporcional a la frecuencia.</p>
   </details>
@@ -932,7 +932,7 @@ ol.flow li{margin-bottom:8px}
     <div class="ap">
       <h4><span>a)</span>Reactancia e impedancia</h4>
       <p><span class="eq">X<sub>C</sub> = 1 / (ω C) = 1 / (314,16 · 100·10⁻⁶) = 31,83 Ω</span></p>
-      <p class="res">Z = −j31,83 Ω = 31,83∠−90° Ω</p>
+      <p class="res">Z = −31,83j Ω = 31,83∠−90° Ω</p>
     </div>
     <div class="ap">
       <h4><span>b)</span>Frecuencia doble</h4>
@@ -940,14 +940,75 @@ ol.flow li{margin-bottom:8px}
       <p class="res">Se reduce a la mitad: 15,92 Ω</p>
     </div>
   </details>
+  <details class="prob" id="p35">
+    <summary>6.3. Ley de Ohm en un circuito R</summary>
+    <div class="enun">A una resistencia de 65 Ω se le aplica v(t) = 325 · sen(314 t) V.</div>
+    <ol class="aps"><li class="q"><b>a)</b> Escribe la impedancia en forma polar y binómica.</li><li class="q"><b>b)</b> Calcula el fasor de corriente.</li><li class="q"><b>c)</b> Escribe i(t), indica el desfase y calcula la potencia.</li></ol>
+    <div class="ap">
+      <h4><span>a)</span>Impedancia</h4>
+      <p>La impedancia de una resistencia es real pura.</p>
+      <p class="res">Z = 65∠0° Ω = 65 Ω</p>
+    </div>
+    <div class="ap">
+      <h4><span>b)</span>Corriente</h4>
+      <p><span class="eq">V = 325∠0° V</span><span class="eq">I = V / Z = 325∠0° / 65∠0° = 5∠0° A</span></p>
+      <p class="res">I = 5∠0° A = 5 A</p>
+    </div>
+    <div class="ap">
+      <h4><span>c)</span>Expresión y potencia</h4>
+      <p>Tensión e intensidad van en fase: toda la potencia es activa.<span class="eq">P = V<sub>ef</sub> · I<sub>ef</sub> = (325 / √2) · (5 / √2) = 812,5 W</span></p>
+      <p class="res">i(t) = 5 · sen(314 t) A; φ = 0°; P = 812,5 W</p>
+    </div>
+  </details>
+  <details class="prob" id="p36">
+    <summary>6.4. Ley de Ohm en un circuito L</summary>
+    <div class="enun">A una bobina ideal de 0,5 H se le aplica v(t) = 311 · sen(314 t) V.</div>
+    <ol class="aps"><li class="q"><b>a)</b> Calcula la impedancia en forma polar y binómica.</li><li class="q"><b>b)</b> Calcula el fasor de corriente.</li><li class="q"><b>c)</b> Escribe i(t), indica el desfase y calcula las potencias.</li></ol>
+    <div class="ap">
+      <h4><span>a)</span>Impedancia</h4>
+      <p>De la expresión se lee ω = 314 rad/s.<span class="eq">X<sub>L</sub> = ω L = 314 · 0,5 = 157 Ω</span></p>
+      <p class="res">Z = 157∠90° Ω = 157j Ω</p>
+    </div>
+    <div class="ap">
+      <h4><span>b)</span>Corriente</h4>
+      <p><span class="eq">V = 311∠0° V</span><span class="eq">I = V / Z = 311∠0° / 157∠90° = 1,98∠−90° A</span></p>
+      <p class="res">I = 1,98∠−90° A = −1,98j A</p>
+    </div>
+    <div class="ap">
+      <h4><span>c)</span>Expresión y potencias</h4>
+      <p>Una bobina ideal no consume potencia activa: solo intercambia energía con la red.<span class="eq">Q<sub>L</sub> = V<sub>ef</sub>² / X<sub>L</sub> = (311 / √2)² / 157 = 308 VAr</span></p>
+      <p class="res">i(t) = 1,98 · sen(314 t − 90°) A; se retrasa 90°; P = 0 W y Q<sub>L</sub> = 308 VAr</p>
+    </div>
+    <p class="note com">Al dividir entre una impedancia de ángulo +90°, el ángulo de la corriente baja 90°: va retrasada.</p>
+  </details>
+  <details class="prob" id="p37">
+    <summary>6.5. Ley de Ohm en un circuito C</summary>
+    <div class="enun">A un condensador de 20 µF se le aplica v(t) = 311 · sen(314 t) V.</div>
+    <ol class="aps"><li class="q"><b>a)</b> Calcula la impedancia en forma polar y binómica.</li><li class="q"><b>b)</b> Calcula el fasor de corriente.</li><li class="q"><b>c)</b> Escribe i(t), indica el desfase y calcula las potencias.</li></ol>
+    <div class="ap">
+      <h4><span>a)</span>Impedancia</h4>
+      <p><span class="eq">X<sub>C</sub> = 1 / (ω C) = 1 / (314 · 20·10⁻⁶) = 159,24 Ω</span></p>
+      <p class="res">Z = 159,24∠−90° Ω = −159,24j Ω</p>
+    </div>
+    <div class="ap">
+      <h4><span>b)</span>Corriente</h4>
+      <p><span class="eq">V = 311∠0° V</span><span class="eq">I = V / Z = 311∠0° / 159,24∠−90° = 1,95∠90° A</span></p>
+      <p class="res">I = 1,95∠90° A = 1,95j A</p>
+    </div>
+    <div class="ap">
+      <h4><span>c)</span>Expresión y potencias</h4>
+      <p>Un condensador tampoco consume potencia activa.<span class="eq">Q<sub>C</sub> = V<sub>ef</sub>² / X<sub>C</sub> = (311 / √2)² / 159,24 = 304 VAr</span></p>
+      <p class="res">i(t) = 1,95 · sen(314 t + 90°) A; se adelanta 90°; P = 0 W y Q<sub>C</sub> = 304 VAr</p>
+    </div>
+  </details>
   <details class="prob" id="p27">
-    <summary>6.3. Circuito RL serie</summary>
+    <summary>6.6. Circuito RL serie</summary>
     <div class="enun">Una resistencia de 40 Ω está en serie con una bobina de 0,1 H.</div>
     <ol class="aps"><li class="q"><b>a)</b> Calcula la impedancia en forma binómica y polar.</li><li class="q"><b>b)</b> ¿Qué carácter tiene el circuito?</li></ol>
     <div class="ap">
       <h4><span>a)</span>Impedancia</h4>
-      <p><span class="eq">X<sub>L</sub> = 314,16 · 0,1 = 31,42 Ω</span><span class="eq">Z = 40 + j31,42 Ω</span><span class="eq">Z = √(40² + 31,42²) = 50,86 Ω; φ = arctg(31,42 / 40) = 38,15°</span></p>
-      <p class="res">Z = 40 + j31,42 Ω = 50,86∠38,15° Ω</p>
+      <p><span class="eq">X<sub>L</sub> = 314,16 · 0,1 = 31,42 Ω</span><span class="eq">Z = 40 + 31,42j Ω</span><span class="eq">Z = √(40² + 31,42²) = 50,86 Ω; φ = arctg(31,42 / 40) = 38,15°</span></p>
+      <p class="res">Z = 40 + 31,42j Ω = 50,86∠38,15° Ω</p>
     </div>
     <div class="ap">
       <h4><span>b)</span>Carácter</h4>
@@ -956,23 +1017,23 @@ ol.flow li{margin-bottom:8px}
     </div>
   </details>
   <details class="prob" id="p28">
-    <summary>6.4. Circuito RC serie</summary>
+    <summary>6.7. Circuito RC serie</summary>
     <div class="enun">Una resistencia de 30 Ω está en serie con un condensador de 80 µF.</div>
     <ol class="aps"><li class="q"><b>a)</b> Calcula la impedancia en las dos formas e indica el carácter.</li></ol>
     <div class="ap">
       <h4>Impedancia</h4>
-      <p><span class="eq">X<sub>C</sub> = 1 / (314,16 · 80·10⁻⁶) = 39,79 Ω</span><span class="eq">Z = 30 − j39,79 Ω = 49,83∠−52,98° Ω</span>El ángulo es negativo.</p>
+      <p><span class="eq">X<sub>C</sub> = 1 / (314,16 · 80·10⁻⁶) = 39,79 Ω</span><span class="eq">Z = 30 − 39,79j Ω = 49,83∠−52,98° Ω</span>El ángulo es negativo.</p>
       <p class="res">Z = 49,83∠−52,98° Ω; capacitivo</p>
     </div>
   </details>
   <details class="prob" id="p29">
-    <summary>6.5. Circuito RLC serie</summary>
+    <summary>6.8. Circuito RLC serie</summary>
     <div class="enun">Un circuito RLC serie tiene R = 20 Ω, L = 0,15 H y C = 50 µF.</div>
     <ol class="aps"><li class="q"><b>a)</b> Calcula X<sub>L</sub>, X<sub>C</sub> y la impedancia total.</li><li class="q"><b>b)</b> ¿Es inductivo o capacitivo?</li><li class="q"><b>c)</b> ¿A qué frecuencia se igualarían X<sub>L</sub> y X<sub>C</sub>?</li></ol>
     <div class="ap">
       <h4><span>a)</span>Impedancia</h4>
-      <p><span class="eq">X<sub>L</sub> = 314,16 · 0,15 = 47,12 Ω; X<sub>C</sub> = 1 / (314,16 · 50·10⁻⁶) = 63,66 Ω</span><span class="eq">Z = 20 + j(47,12 − 63,66) = 20 − j16,54 Ω</span><span class="eq">Z = 25,95∠−39,59° Ω</span></p>
-      <p class="res">Z = 20 − j16,54 Ω = 25,95∠−39,59° Ω</p>
+      <p><span class="eq">X<sub>L</sub> = 314,16 · 0,15 = 47,12 Ω; X<sub>C</sub> = 1 / (314,16 · 50·10⁻⁶) = 63,66 Ω</span><span class="eq">Z = 20 + (47,12 − 63,66)j = 20 − 16,54j Ω</span><span class="eq">Z = 25,95∠−39,59° Ω</span></p>
+      <p class="res">Z = 20 − 16,54j Ω = 25,95∠−39,59° Ω</p>
     </div>
     <div class="ap">
       <h4><span>b)</span>Carácter</h4>
@@ -986,13 +1047,13 @@ ol.flow li{margin-bottom:8px}
     </div>
   </details>
   <details class="prob" id="p30">
-    <summary>6.6. De la impedancia a la bobina</summary>
+    <summary>6.9. De la impedancia a la bobina</summary>
     <div class="enun">Un receptor tiene una impedancia Z = 50∠36,87° Ω.</div>
     <ol class="aps"><li class="q"><b>a)</b> Pásala a forma binómica e identifica R y la reactancia.</li><li class="q"><b>b)</b> Calcula el valor del componente reactivo.</li></ol>
     <div class="ap">
       <h4><span>a)</span>Forma binómica</h4>
       <p><span class="eq">R = 50 · cos 36,87° = 40 Ω; X = 50 · sen 36,87° = 30 Ω</span></p>
-      <p class="res">Z = 40 + j30 Ω</p>
+      <p class="res">Z = 40 + 30j Ω</p>
     </div>
     <div class="ap">
       <h4><span>b)</span>Componente</h4>
@@ -1001,8 +1062,8 @@ ol.flow li{margin-bottom:8px}
     </div>
   </details>
   <details class="prob" id="p31">
-    <summary>6.7. Del condensador a la capacidad</summary>
-    <div class="enun">Un receptor tiene Z = 10 − j10 Ω.</div>
+    <summary>6.10. Del condensador a la capacidad</summary>
+    <div class="enun">Un receptor tiene Z = 10 − 10j Ω.</div>
     <ol class="aps"><li class="q"><b>a)</b> Exprésala en forma polar y calcula el valor del componente reactivo.</li></ol>
     <div class="ap">
       <h4>Cálculo</h4>
@@ -1011,17 +1072,17 @@ ol.flow li{margin-bottom:8px}
     </div>
   </details>
   <details class="prob" id="p32">
-    <summary>6.8. Ley de Ohm en un RL</summary>
+    <summary>6.11. Ley de Ohm en un RL</summary>
     <div class="enun">A una resistencia de 60 Ω en serie con una bobina de 255 mH se le aplica v(t) = 311 · sen(314 t) V.</div>
     <ol class="aps"><li class="q"><b>a)</b> Calcula la impedancia (toma X<sub>L</sub> ≈ 80 Ω).</li><li class="q"><b>b)</b> Calcula el fasor de corriente.</li><li class="q"><b>c)</b> Escribe i(t) e indica el desfase.</li></ol>
     <div class="ap">
       <h4><span>a)</span>Impedancia</h4>
-      <p><span class="eq">X<sub>L</sub> = 314 · 0,255 ≈ 80 Ω</span><span class="eq">Z = 60 + j80 Ω = 100∠53,13° Ω</span></p>
+      <p><span class="eq">X<sub>L</sub> = 314 · 0,255 ≈ 80 Ω</span><span class="eq">Z = 60 + 80j Ω = 100∠53,13° Ω</span></p>
       <p class="res">Z = 100∠53,13° Ω</p>
     </div>
     <div class="ap">
       <h4><span>b)</span>Corriente</h4>
-      <p><span class="eq">V = 311∠0° V</span><span class="eq">I = 311∠0° / 100∠53,13° = 3,11∠−53,13° A = 1,87 − j2,49 A</span></p>
+      <p><span class="eq">V = 311∠0° V</span><span class="eq">I = 311∠0° / 100∠53,13° = 3,11∠−53,13° A = 1,87 − 2,49j A</span></p>
       <p class="res">I = 3,11∠−53,13° A</p>
     </div>
     <div class="ap">
@@ -1031,22 +1092,22 @@ ol.flow li{margin-bottom:8px}
     </div>
   </details>
   <details class="prob" id="p33">
-    <summary>6.9. Resistencia y bobina en paralelo</summary>
+    <summary>6.12. Resistencia y bobina en paralelo</summary>
     <div class="enun">Una resistencia de 50 Ω está en paralelo con una bobina de reactancia 50 Ω.</div>
     <ol class="aps"><li class="q"><b>a)</b> Calcula la impedancia equivalente en las dos formas.</li></ol>
     <div class="ap">
       <h4>Impedancia equivalente</h4>
-      <p><span class="eq">Z = Z₁ · Z₂ / (Z₁ + Z₂) = 50 · j50 / (50 + j50)</span><span class="eq">Z = 2500∠90° / 70,71∠45° = 35,36∠45° Ω</span></p>
-      <p class="res">Z = 35,36∠45° Ω = 25 + j25 Ω</p>
+      <p><span class="eq">Z = Z₁ · Z₂ / (Z₁ + Z₂) = 50 · 50j / (50 + 50j)</span><span class="eq">Z = 2500∠90° / 70,71∠45° = 35,36∠45° Ω</span></p>
+      <p class="res">Z = 35,36∠45° Ω = 25 + 25j Ω</p>
     </div>
   </details>
   <details class="prob" id="p34">
-    <summary>6.10. Asociación mixta</summary>
-    <div class="enun">Una impedancia Z₁ = 10 + j10 Ω está en serie con un paralelo formado por Z₂ = 20 Ω y Z₃ = −j20 Ω.</div>
+    <summary>6.13. Asociación mixta</summary>
+    <div class="enun">Una impedancia Z₁ = 10 + 10j Ω está en serie con un paralelo formado por Z₂ = 20 Ω y Z₃ = −20j Ω.</div>
     <ol class="aps"><li class="q"><b>a)</b> Calcula la impedancia total. ¿Qué carácter tiene el conjunto?</li></ol>
     <div class="ap">
       <h4>Impedancia total</h4>
-      <p><span class="eq">Z₂ ∥ Z₃ = 20 · (−j20) / (20 − j20) = 400∠−90° / 28,28∠−45° = 14,14∠−45° = 10 − j10 Ω</span><span class="eq">Z = (10 + j10) + (10 − j10) = 20 Ω</span></p>
+      <p><span class="eq">Z₂ ∥ Z₃ = 20 · (−20j) / (20 − 20j) = 400∠−90° / 28,28∠−45° = 14,14∠−45° = 10 − 10j Ω</span><span class="eq">Z = (10 + 10j) + (10 − 10j) = 20 Ω</span></p>
       <p class="res">Z = 20∠0° Ω: resistivo</p>
     </div>
     <p class="note com">Las reactancias inductiva y capacitiva se compensan exactamente.</p>
