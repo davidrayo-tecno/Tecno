@@ -387,7 +387,7 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
       <li><a href="#monotri">La corriente alterna</a></li>
       <li><a href="#parametros">Parámetros y fasores</a></li>
       <li><a href="#ohm">Ley de Ohm en alterna</a></li>
-      <li><a href="#potencias">Balance de potencias</a></li>
+      <li><a href="#potencias">Potencia activa, reactiva y aparente</a></li>
       <li><a href="#ir-problemas">Problemas</a></li>
     </ol>
     <div class="tools">
@@ -580,14 +580,50 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
 
 <!-- ===================== 4 ===================== -->
 <section id="potencias">
-  <h2><span class="n">4</span>Balance de potencias</h2>
+  <h2><span class="n">4</span>Potencia activa, reactiva y aparente</h2>
   <p>En alterna, la potencia que «sale» del enchufe no se convierte entera en trabajo. Como las bobinas y los condensadores desfasan la intensidad respecto de la tensión (apartado 3), se distinguen tres potencias.</p>
-  <ul class="pw">
-    <li><b>Potencia activa · P</b><small>P = V · I · cos φ &nbsp;[W]</small>La que se transforma de verdad en calor, luz o trabajo mecánico. Es la que se paga y la que cuenta para el rendimiento.</li>
-    <li><b>Potencia reactiva · Q</b><small>Q = V · I · sen φ &nbsp;[VAr]</small>La que necesitan bobinas y condensadores para crear sus campos magnéticos o eléctricos. Va y viene entre la red y el receptor sin hacer trabajo útil.</li>
-    <li><b>Potencia aparente · S</b><small>S = V · I = √(P² + Q²) &nbsp;[VA]</small>La total que debe suministrar la red. Sirve para dimensionar cables, transformadores y generadores.</li>
+  <h3>La potencia instantánea</h3>
+  <p>En cada instante, la potencia que entra en un receptor es el producto de la tensión y la intensidad de ese instante. Como las dos son senoidales, la potencia también oscila, y lo hace al <b>doble de frecuencia</b> que la red:</p>
+  <div class="f">p = v · i = V · I · cos φ − V · I · cos(2ωt − φ)<span>V e I son valores eficaces. El primer término no cambia: es el valor medio. El segundo oscila y su media es cero.</span></div>
+  <p>Cuando p es <b>positiva</b>, el receptor toma energía de la red; cuando es <b>negativa</b>, se la devuelve. Lo que importa a la larga es el <b>valor medio</b> de p, que es la potencia activa: P = V · I · cos φ.</p>
+  <ul>
+    <li><b>Resistencia</b> (φ = 0°): v e i tienen siempre el mismo signo, así que p nunca es negativa. Toda la energía se consume.</li>
+    <li><b>Bobina o condensador puros</b> (φ = ±90°): p es positiva medio ciclo y negativa el otro medio. La energía que toman la devuelven entera: la media es cero.</li>
+    <li><b>Circuito real</b>, como un motor: p es negativa solo una parte del ciclo. Se consume una parte de la energía y el resto va y viene entre la red y el receptor.</li>
   </ul>
-  <p>Las tres forman el <strong>triángulo de potencias</strong>: P en el eje real, Q en el imaginario y S como hipotenusa. El ángulo entre P y S es el desfase φ.</p>
+  <p>Mueve el desfase y fíjate en las zonas en que la potencia es positiva (verde) y negativa (rojo):</p>
+  <div class="viz" id="vPi">
+    <div class="seg" role="group" aria-label="Tipo de receptor">
+      <button type="button" data-p="0" aria-pressed="false">Resistencia</button>
+      <button type="button" data-p="37" aria-pressed="true">Motor</button>
+      <button type="button" data-p="90" aria-pressed="false">Bobina</button>
+      <button type="button" data-p="-90" aria-pressed="false">Condensador</button>
+    </div>
+    <canvas id="cPi" aria-label="Tensión, intensidad y potencia instantánea"></canvas>
+    <div class="ctl">
+      <label><span>Desfase φ <output id="oPi"></output></span><input type="range" id="sPi" min="-90" max="90" step="1" value="37"></label>
+    </div>
+    <dl class="out" id="piOut"></dl>
+    <p class="cap" id="tPi"></p>
+  </div>
+
+  <h3>Las tres potencias</h3>
+  <p>De la potencia instantánea salen las tres potencias con las que se trabaja en alterna:</p>
+  <ul class="pw">
+    <li><b>Potencia activa · P</b><small>P = V · I · cos φ &nbsp;[W]</small>El valor medio de la potencia instantánea. Es la que se transforma de verdad en calor, luz o trabajo mecánico, la que se paga y la que cuenta para el rendimiento. Solo la consumen las resistencias.</li>
+    <li><b>Potencia reactiva · Q</b><small>Q = V · I · sen φ &nbsp;[VAr]</small>La que necesitan bobinas y condensadores para crear sus campos magnéticos o eléctricos. Va y viene entre la red y el receptor sin hacer trabajo útil, pero circula por los cables.</li>
+    <li><b>Potencia aparente · S</b><small>S = V · I = √(P² + Q²) &nbsp;[VA]</small>La total que debe suministrar la red. Sirve para dimensionar cables, transformadores y generadores: por eso sus placas de características indican kVA y no kW.</li>
+  </ul>
+  <p>Si se conocen los componentes del circuito, cada potencia se puede calcular también con la parte de la impedancia que le corresponde:</p>
+  <div class="f">P = I² · R = V<sub>R</sub> · I<br>Q = I² · X = V<sub>X</sub> · I<br>S = I² · Z = V² / Z<span>R, X y Z son la resistencia, la reactancia y la impedancia del circuito. Sus múltiplos habituales son kW, kVAr y kVA.</span></div>
+  <ul>
+    <li>La <b>reactiva de una bobina es positiva</b> (Q<sub>L</sub> = I² · X<sub>L</sub>) y la de un <b>condensador, negativa</b> (Q<sub>C</sub> = −I² · X<sub>C</sub>). En un mismo circuito se restan: Q = Q<sub>L</sub> − |Q<sub>C</sub>|. Mientras la bobina toma energía, el condensador la devuelve, y se la intercambian entre ellos.</li>
+    <li>Un circuito con <b>Q &gt; 0</b> es inductivo (φ &gt; 0) y uno con <b>Q &lt; 0</b>, capacitivo (φ &lt; 0).</li>
+    <li>P, Q y S <b>no se suman como números</b>: S = √(P² + Q²), nunca P + Q.</li>
+  </ul>
+  <p>Las tres forman el <strong>triángulo de potencias</strong>: P en el eje real, Q en el imaginario y S como hipotenusa. El ángulo entre P y S es el desfase φ. Es el triángulo de impedancias multiplicado por I² (R · I², X · I² y Z · I²), así que tiene la misma forma y el mismo ángulo.</p>
+  <p>Como es un triángulo en el plano complejo, la potencia aparente se puede escribir como un número complejo, la <strong>potencia compleja</strong>:</p>
+  <div class="f">S = P + Qj = S∠φ &nbsp;&nbsp;|&nbsp;&nbsp; cos φ = P/S &nbsp;&nbsp;|&nbsp;&nbsp; sen φ = Q/S &nbsp;&nbsp;|&nbsp;&nbsp; tg φ = Q/P<span>La parte real es la potencia activa, la imaginaria la reactiva y el módulo la aparente.</span></div>
   <div class="viz" id="vPot">
     <canvas id="cPot" aria-label="Triángulo de potencias"></canvas>
     <div class="ctl">
@@ -599,6 +635,30 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
     <div class="meter" aria-hidden="true"><i id="potBar"></i></div>
     <p class="cap" id="tPot"></p>
   </div>
+  <h4>Ejemplo resuelto</h4>
+  <p>Un motor monofásico conectado a 230 V consume 10 A con un cos φ = 0,8. Calcula sus potencias.</p>
+  <ol class="steps">
+    <li>Desfase: φ = arc cos 0,8 = 36,87°, y sen φ = 0,6. Es inductivo, así que φ es positivo.</li>
+    <li>Potencia aparente: S = V · I = 230 · 10 = <b>2300 VA</b>.</li>
+    <li>Potencia activa: P = S · cos φ = 2300 · 0,8 = <b>1840 W</b>.</li>
+    <li>Potencia reactiva: Q = S · sen φ = 2300 · 0,6 = <b>1380 VAr</b>.</li>
+    <li>Comprobación y forma compleja: √(1840² + 1380²) = 2300 VA ✓. S = 1840 + 1380j VA = 2300∠36,87° VA.</li>
+  </ol>
+  <p>El motor convierte 1840 W en trabajo y calor, pero la red tiene que suministrar 2300 VA, y los cables deben llevar los 10 A completos.</p>
+
+  <h3>Varios receptores: teorema de Boucherot</h3>
+  <p>En una vivienda o una nave hay muchos receptores conectados a la vez, en paralelo. Para hallar las potencias de toda la instalación se usa el <strong>teorema de Boucherot</strong>: la potencia activa total es la suma de las activas, y la reactiva total es la suma de las reactivas, cada una con su signo.</p>
+  <div class="f">P<sub>T</sub> = ΣP &nbsp;&nbsp;|&nbsp;&nbsp; Q<sub>T</sub> = ΣQ &nbsp;&nbsp;|&nbsp;&nbsp; S<sub>T</sub> = √(P<sub>T</sub>² + Q<sub>T</sub>²) &nbsp;&nbsp;|&nbsp;&nbsp; cos φ<sub>T</sub> = P<sub>T</sub> / S<sub>T</sub> &nbsp;&nbsp;|&nbsp;&nbsp; I<sub>T</sub> = S<sub>T</sub> / V<span>Las potencias aparentes no se suman: S<sub>T</sub> ≠ ΣS, porque cada receptor tiene un desfase distinto.</span></div>
+  <p><b>Ejemplo.</b> A una red de 230 V se conectan una estufa de 2000 W y un motor de 1500 W con cos φ = 0,75.</p>
+  <ol class="steps">
+    <li>Estufa (resistiva): P<sub>1</sub> = 2000 W, Q<sub>1</sub> = 0 y S<sub>1</sub> = 2000 VA.</li>
+    <li>Motor: φ<sub>2</sub> = arc cos 0,75 = 41,41°. Q<sub>2</sub> = P<sub>2</sub> · tg φ<sub>2</sub> = 1500 · 0,882 = 1322,9 VAr y S<sub>2</sub> = P<sub>2</sub> / cos φ<sub>2</sub> = 2000 VA.</li>
+    <li>Totales: P<sub>T</sub> = 2000 + 1500 = <b>3500 W</b> y Q<sub>T</sub> = 0 + 1322,9 = <b>1322,9 VAr</b>.</li>
+    <li>S<sub>T</sub> = √(3500² + 1322,9²) = <b>3741,7 VA</b>, no 2000 + 2000 = 4000 VA.</li>
+    <li>cos φ<sub>T</sub> = 3500 / 3741,7 = <b>0,935</b> e I<sub>T</sub> = 3741,7 / 230 = <b>16,27 A</b>.</li>
+  </ol>
+  <p class="note">La estufa mejora el factor de potencia de la instalación: aporta activa sin añadir reactiva. Si hubiera un condensador, su reactiva negativa se restaría de la del motor. Esa es la idea de la corrección del factor de potencia.</p>
+
   <p class="def">El <strong>factor de potencia</strong> es el cociente entre la potencia activa y la aparente: f.d.p. = cos φ = P/S. Indica qué parte de la potencia suministrada se aprovecha. Su valor ideal es 1.</p>
   <p>Un factor de potencia bajo es un problema. Para dar la misma potencia activa hace falta más intensidad, y con ella cables más gruesos, más pérdidas por efecto Joule y generadores y transformadores más grandes. Por eso las compañías penalizan la energía reactiva.</p>
   <h3>Corrección del factor de potencia</h3>
@@ -619,7 +679,7 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
 
 <section id="ir-problemas">
   <h2><span class="n">5</span>Problemas</h2>
-  <p>Los problemas resueltos de esta unidad están en su propia página: <span data-progress="corriente-alterna-problemas.html" data-total="37">37 problemas</span>, ordenados en seis bloques.</p>
+  <p>Los problemas resueltos de esta unidad están en su propia página: <span data-progress="corriente-alterna-problemas.html" data-total="47">47 problemas</span>, ordenados en siete bloques.</p>
   <ol>
     <li><a href="corriente-alterna-problemas.html#bloque1">Parámetros de la onda senoidal</a>: valor máximo, eficaz, pulsación, frecuencia y fase.</li>
     <li><a href="corriente-alterna-problemas.html#bloque2">Datos de una gráfica senoidal</a>: leer la onda y escribir su expresión.</li>
@@ -627,6 +687,7 @@ ul.pw small{font-family:var(--mono);font-size:13px;color:var(--muted);display:bl
     <li><a href="corriente-alterna-problemas.html#bloque4">La señal en función del tiempo</a>: valores instantáneos y desfases.</li>
     <li><a href="corriente-alterna-problemas.html#bloque5">Forma polar y forma binómica</a>: conversiones y operaciones.</li>
     <li><a href="corriente-alterna-problemas.html#bloque6">Impedancias y ley de Ohm</a>: reactancias, ley de Ohm en circuitos R, L y C, circuitos RL, RC, RLC y asociaciones.</li>
+    <li><a href="corriente-alterna-problemas.html#bloque7">Problemas de posible inclusión en la PAU</a>: los diez problemas de la Ponencia de Andalucía, con circuitos, potencias y corrección del factor de potencia.</li>
   </ol>
   <p><a class="tool-link" style="display:inline-block;background:var(--brand);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none" href="corriente-alterna-problemas.html">Ir a los problemas de corriente alterna</a></p>
 </section>
@@ -876,6 +937,29 @@ function redrawAll(){W.forEach(o=>o.draw(RM.matches?2.2:(performance.now()-T0)/1
     tx(x,'P = '+nf(v.P,0)+' W',ox+P/2,oy+(v.p<0?-12:26),C.work,FM(15),'center');
     if(Math.abs(Q)>14)tx(x,'Q = '+nf(v.Q,0)+' VAr',ox+P+12,oy-Q/2+5,C.hot,FM(15));
     tx(x,'S = '+nf(v.S,0)+' VA',ox+P/2-14,oy-Q/2+(v.p>=0?-12:24),C.cold,FM(15),'right');});
+})();
+
+/* ---------- Potencia instantánea ---------- */
+(function(){const K=canvas('cPi',720,300),x=K.x,sl=$('sPi'),sg=document.querySelector('#vPi .seg');
+  seg(sg,b=>{sl.value=b.dataset.p;out();redrawAll();});
+  function out(){const p=+sl.value,c=Math.cos(p*D2R),S=2300;$('oPi').textContent=p+'°';
+    [...sg.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===p));
+    const neg=Math.abs(p)/180;
+    $('piOut').innerHTML=[['cos φ',nf(c,3)],['Parte del ciclo con p &lt; 0',nf(neg*100,0)+' %'],['P (230 V, 10 A)',nf(S*c,0)+' W'],['Q (230 V, 10 A)',nf(S*Math.sin(p*D2R),0)+' VAr']].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
+    $('tPi').innerHTML=p===0?'<b>Resistencia:</b> la potencia nunca es negativa. Toda la energía se consume y la media P es máxima.':
+      Math.abs(p)===90?'<b>'+(p>0?'Bobina pura':'Condensador puro')+':</b> las zonas verde y roja son iguales. Devuelve toda la energía que toma y la potencia media es <b>cero</b>.':
+      'La potencia es negativa el <b>'+nf(neg*100,0)+' %</b> del ciclo: en esos instantes el receptor devuelve energía a la red. La línea discontinua es la media, P = V · I · cos φ.';}
+  sl.addEventListener('input',()=>{out();redrawAll();});out();
+  reg('cPi',t=>{const C=col(),ph=+sl.value*D2R,gx=50,gw=640,cy=170,Av=70,Ai=50,Ap=55,Tw=10,w=TAU/5,
+      v=u=>Math.sin(w*u),i=u=>Math.sin(w*u-ph),pp=u=>v(u)*i(u)*2,X=u=>gx+u/Tw*gw;x.clearRect(0,0,K.w,K.h);
+    ln(x,gx,cy,gx+gw+8,cy,C.mu,1);ln(x,gx,cy-Ap*2-14,gx,cy+Av+14,C.mu,1);
+    for(let k=0;k<gw;k+=2){const u=k/gw*Tw,q=pp(u);x.fillStyle=q>=0?C.work:C.hot;x.globalAlpha=.22;x.fillRect(gx+k,Math.min(cy,cy-Ap*q),2,Math.abs(Ap*q));}
+    x.globalAlpha=1;
+    const Pm=Math.cos(ph);ln(x,gx,cy-Ap*Pm,gx+gw,cy-Ap*Pm,C.work,2,[7,6]);tx(x,'P (media)',gx+gw,cy-Ap*Pm-8,C.work,F(13,600),'right');
+    sweep(x,gx,gw,t,Tw,u=>cy-Av*v(u),C.cold,2.2);sweep(x,gx,gw,t,Tw,u=>cy-Ai*i(u),C.hot,2.2);const pen=sweep(x,gx,gw,t,Tw,u=>cy-Ap*pp(u),C.ink,3.5);
+    const u=((t%Tw)+Tw)%Tw;x.fillStyle=C.ink;x.beginPath();x.arc(pen,cy-Ap*pp(u),5,0,TAU);x.fill();
+    tx(x,'v',gx+10,22,C.cold,FM(16));tx(x,'i',gx+40,22,C.hot,FM(16));tx(x,'p = v · i',gx+70,22,C.ink,FM(16));
+    tx(x,'toma energía',gx+gw,22,C.work,F(13,600),'right');tx(x,'devuelve energía',gx+gw,40,C.hot,F(13,600),'right');});
 })();
 
 /* ---------- Compensación del factor de potencia ---------- */
